@@ -28,13 +28,13 @@ def test_core_domain_has_zero_external_dependencies() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert not alias.name.startswith(
-                        f"{pkg_name}.adapters"
-                    ), f"Domain file {py_file.name} illegally imports adapter: {alias.name}"
+                    assert not alias.name.startswith(f"{pkg_name}.adapters"), (
+                        f"Domain file {py_file.name} illegally imports adapter: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert not node.module.startswith(
-                    f"{pkg_name}.adapters"
-                ), f"Domain file {py_file.name} illegally imports adapter: {node.module}"
+                assert not node.module.startswith(f"{pkg_name}.adapters"), (
+                    f"Domain file {py_file.name} illegally imports adapter: {node.module}"
+                )
 
 
 def test_dependencies_point_strictly_inward() -> None:
@@ -48,13 +48,13 @@ def test_dependencies_point_strictly_inward() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert not alias.name.startswith(
-                        f"{pkg_name}.adapters"
-                    ), f"Core file {py_file.name} illegally imports adapter: {alias.name}"
+                    assert not alias.name.startswith(f"{pkg_name}.adapters"), (
+                        f"Core file {py_file.name} illegally imports adapter: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert not node.module.startswith(
-                    f"{pkg_name}.adapters"
-                ), f"Core file {py_file.name} illegally imports adapter: {node.module}"
+                assert not node.module.startswith(f"{pkg_name}.adapters"), (
+                    f"Core file {py_file.name} illegally imports adapter: {node.module}"
+                )
 
 
 def test_ports_are_abstract_protocols_or_abcs() -> None:
@@ -97,13 +97,13 @@ def test_port_signatures_use_pure_dtos_and_primitives() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert not alias.name.startswith(
-                        f"{pkg_name}.adapters"
-                    ), f"Port file {py_file.name} imports adapter type: {alias.name}"
+                    assert not alias.name.startswith(f"{pkg_name}.adapters"), (
+                        f"Port file {py_file.name} imports adapter type: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert not node.module.startswith(
-                    f"{pkg_name}.adapters"
-                ), f"Port file {py_file.name} imports adapter type: {node.module}"
+                assert not node.module.startswith(f"{pkg_name}.adapters"), (
+                    f"Port file {py_file.name} imports adapter type: {node.module}"
+                )
 
 
 def test_domain_and_use_cases_have_zero_lifecycle_pollution() -> None:
@@ -118,13 +118,13 @@ def test_domain_and_use_cases_have_zero_lifecycle_pollution() -> None:
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
-                        assert (
-                            alias.name not in forbidden_modules
-                        ), f"Core file {py_file.name} imports lifecycle module: {alias.name}"
+                        assert alias.name not in forbidden_modules, (
+                            f"Core file {py_file.name} imports lifecycle module: {alias.name}"
+                        )
                 elif isinstance(node, ast.ImportFrom) and node.module:
-                    assert (
-                        node.module.split(".")[0] not in forbidden_modules
-                    ), f"Core file {py_file.name} imports lifecycle module: {node.module}"
+                    assert node.module.split(".")[0] not in forbidden_modules, (
+                        f"Core file {py_file.name} imports lifecycle module: {node.module}"
+                    )
                 elif isinstance(node, ast.Call):
                     # Flag asyncio.run()
                     if (
@@ -149,19 +149,19 @@ def test_domain_never_imports_ports_or_use_cases() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert not alias.name.startswith(
-                        f"{pkg_name}.core.ports"
-                    ), f"Domain file {py_file.name} illegally imports port: {alias.name}"
-                    assert not alias.name.startswith(
-                        f"{pkg_name}.core.use_cases"
-                    ), f"Domain file {py_file.name} illegally imports use case: {alias.name}"
+                    assert not alias.name.startswith(f"{pkg_name}.core.ports"), (
+                        f"Domain file {py_file.name} illegally imports port: {alias.name}"
+                    )
+                    assert not alias.name.startswith(f"{pkg_name}.core.use_cases"), (
+                        f"Domain file {py_file.name} illegally imports use case: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert not node.module.startswith(
-                    f"{pkg_name}.core.ports"
-                ), f"Domain file {py_file.name} illegally imports port: {node.module}"
-                assert not node.module.startswith(
-                    f"{pkg_name}.core.use_cases"
-                ), f"Domain file {py_file.name} illegally imports use case: {node.module}"
+                assert not node.module.startswith(f"{pkg_name}.core.ports"), (
+                    f"Domain file {py_file.name} illegally imports port: {node.module}"
+                )
+                assert not node.module.startswith(f"{pkg_name}.core.use_cases"), (
+                    f"Domain file {py_file.name} illegally imports use case: {node.module}"
+                )
 
 
 def test_domain_exceptions_inherit_from_domain_error() -> None:
@@ -179,9 +179,9 @@ def test_domain_exceptions_inherit_from_domain_error() -> None:
                 for b in node.bases:
                     if isinstance(b, ast.Attribute):
                         base_names.add(b.attr)
-                assert (
-                    "DomainError" in base_names
-                ), f"Domain exception {node.name} in {py_file.name} must inherit from DomainError"
+                assert "DomainError" in base_names, (
+                    f"Domain exception {node.name} in {py_file.name} must inherit from DomainError"
+                )
 
 
 def test_domain_has_zero_global_mutable_state() -> None:
@@ -237,9 +237,9 @@ def test_domain_entities_are_self_validating() -> None:
                 is_enum = "StrEnum" in base_names or "Enum" in base_names
                 is_dataclass = "dataclass" in decorator_names
 
-                assert (
-                    is_enum or is_dataclass
-                ), f"Domain type {node.name} in {py_file.name} must be a dataclass or Enum"
+                assert is_enum or is_dataclass, (
+                    f"Domain type {node.name} in {py_file.name} must be a dataclass or Enum"
+                )
 
                 if is_dataclass:
                     method_names = {
@@ -247,9 +247,9 @@ def test_domain_entities_are_self_validating() -> None:
                         for item in node.body
                         if isinstance(item, ast.FunctionDef | ast.AsyncFunctionDef)
                     }
-                    assert (
-                        "__post_init__" in method_names
-                    ), f"Dataclass {node.name} in {py_file.name} must define __post_init__ guard"
+                    assert "__post_init__" in method_names, (
+                        f"Dataclass {node.name} in {py_file.name} must define __post_init__ guard"
+                    )
     assert entities_audited > 0, "No domain models found in core.domain"
 
 
@@ -280,19 +280,19 @@ def test_use_cases_follow_lexical_and_structural_conventions() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.ClassDef):
                 use_cases_audited += 1
-                assert node.name.endswith(
-                    "UseCase"
-                ), f"Class {node.name} in {py_file.name} must end with 'UseCase'"
-                assert node.name.startswith(
-                    allowed_verb_prefixes
-                ), f"Use case {node.name} in {py_file.name} must start with an imperative verb"
+                assert node.name.endswith("UseCase"), (
+                    f"Class {node.name} in {py_file.name} must end with 'UseCase'"
+                )
+                assert node.name.startswith(allowed_verb_prefixes), (
+                    f"Use case {node.name} in {py_file.name} must start with an imperative verb"
+                )
 
                 method_names = {
                     item.name for item in node.body if isinstance(item, ast.FunctionDef)
                 }
-                assert (
-                    "__init__" in method_names
-                ), f"Use case {node.name} in {py_file.name} must define constructor __init__"
+                assert "__init__" in method_names, (
+                    f"Use case {node.name} in {py_file.name} must define constructor __init__"
+                )
     assert use_cases_audited > 0, "No use case classes found in core.use_cases"
 
 
@@ -307,13 +307,13 @@ def test_use_cases_do_not_instantiate_concrete_adapters() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert not alias.name.startswith(
-                        f"{pkg_name}.adapters"
-                    ), f"Use case {py_file.name} illegally imports adapter: {alias.name}"
+                    assert not alias.name.startswith(f"{pkg_name}.adapters"), (
+                        f"Use case {py_file.name} illegally imports adapter: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert not node.module.startswith(
-                    f"{pkg_name}.adapters"
-                ), f"Use case {py_file.name} illegally imports adapter: {node.module}"
+                assert not node.module.startswith(f"{pkg_name}.adapters"), (
+                    f"Use case {py_file.name} illegally imports adapter: {node.module}"
+                )
 
 
 def test_use_cases_are_transport_and_framework_agnostic() -> None:
@@ -327,13 +327,13 @@ def test_use_cases_are_transport_and_framework_agnostic() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert (
-                        alias.name.split(".")[0] not in forbidden_transport
-                    ), f"Use case {py_file.name} imports transport module: {alias.name}"
+                    assert alias.name.split(".")[0] not in forbidden_transport, (
+                        f"Use case {py_file.name} imports transport module: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert (
-                    node.module.split(".")[0] not in forbidden_transport
-                ), f"Use case {py_file.name} imports transport module: {node.module}"
+                assert node.module.split(".")[0] not in forbidden_transport, (
+                    f"Use case {py_file.name} imports transport module: {node.module}"
+                )
 
 
 def test_use_cases_are_stateless_interactors() -> None:
@@ -374,13 +374,13 @@ def test_use_cases_do_not_bypass_ports_with_direct_io() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    assert (
-                        alias.name.split(".")[0] not in forbidden_io
-                    ), f"Use case {py_file.name} imports direct I/O library: {alias.name}"
+                    assert alias.name.split(".")[0] not in forbidden_io, (
+                        f"Use case {py_file.name} imports direct I/O library: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.module:
-                assert (
-                    node.module.split(".")[0] not in forbidden_io
-                ), f"Use case {py_file.name} imports direct I/O library: {node.module}"
+                assert node.module.split(".")[0] not in forbidden_io, (
+                    f"Use case {py_file.name} imports direct I/O library: {node.module}"
+                )
 
 
 def test_ports_have_zero_implementation_code() -> None:
@@ -440,14 +440,14 @@ def test_ports_follow_technology_agnostic_nomenclature() -> None:
             if isinstance(node, ast.ClassDef):
                 if node.name in ("DataTransferObject",) or node.name.endswith("DTO"):
                     continue
-                assert node.name.endswith(
-                    "Port"
-                ), f"Port class {node.name} in {py_file.name} must end with 'Port'"
+                assert node.name.endswith("Port"), (
+                    f"Port class {node.name} in {py_file.name} must end with 'Port'"
+                )
 
                 for tech in forbidden_tech:
-                    assert (
-                        tech not in node.name
-                    ), f"Port class {node.name} contains technology keyword '{tech}'"
+                    assert tech not in node.name, (
+                        f"Port class {node.name} contains technology keyword '{tech}'"
+                    )
 
 
 def test_ports_adhere_to_strict_import_whitelist() -> None:
@@ -471,9 +471,9 @@ def test_ports_adhere_to_strict_import_whitelist() -> None:
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     root_mod = alias.name.split(".")[0]
-                    assert (
-                        root_mod in allowed_modules
-                    ), f"Port file {py_file.name} imports unauthorized module: {alias.name}"
+                    assert root_mod in allowed_modules, (
+                        f"Port file {py_file.name} imports unauthorized module: {alias.name}"
+                    )
             elif isinstance(node, ast.ImportFrom):
                 if node.level and node.level > 0:
                     continue  # relative imports within core.ports are permitted
@@ -481,9 +481,9 @@ def test_ports_adhere_to_strict_import_whitelist() -> None:
                     root_mod = node.module.split(".")[0]
                     is_domain = node.module.startswith(f"{pkg_name}.core.domain")
                     is_ports = node.module.startswith(f"{pkg_name}.core.ports")
-                    assert (
-                        root_mod in allowed_modules or is_domain or is_ports
-                    ), f"Port file {py_file.name} imports unauthorized module: {node.module}"
+                    assert root_mod in allowed_modules or is_domain or is_ports, (
+                        f"Port file {py_file.name} imports unauthorized module: {node.module}"
+                    )
 
 
 def test_composition_root_isolation() -> None:
@@ -503,15 +503,15 @@ def test_composition_root_isolation() -> None:
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
-                        assert not alias.name.startswith(
-                            f"{pkg_name}.bootstrap"
-                        ), f"File {py_file.name} illegally imports bootstrap: {alias.name}"
+                        assert not alias.name.startswith(f"{pkg_name}.bootstrap"), (
+                            f"File {py_file.name} illegally imports bootstrap: {alias.name}"
+                        )
                 elif isinstance(node, ast.ImportFrom):
                     # Check absolute imports
                     if node.module:
-                        assert not node.module.startswith(
-                            f"{pkg_name}.bootstrap"
-                        ), f"File {py_file.name} illegally imports bootstrap: {node.module}"
+                        assert not node.module.startswith(f"{pkg_name}.bootstrap"), (
+                            f"File {py_file.name} illegally imports bootstrap: {node.module}"
+                        )
                     # Check relative imports crossing into bootstrap
                     if node.level and node.level > 1 and node.module and "bootstrap" in node.module:
                         err = f"File {py_file.name} illegally imports bootstrap: {node.module}"
@@ -537,9 +537,9 @@ def test_driving_ports_directional_integrity_and_exclusivity() -> None:
                 for b in node.bases:
                     if isinstance(b, ast.Attribute):
                         base_names.add(b.attr)
-                assert (
-                    "DrivingPort" in base_names
-                ), f"Driving port {node.name} in {py_file.name} must inherit from DrivingPort"
+                assert "DrivingPort" in base_names, (
+                    f"Driving port {node.name} in {py_file.name} must inherit from DrivingPort"
+                )
 
     # Assert adapters never implement driving ports
     for py_file in adapters_dir.rglob("*.py"):
@@ -578,9 +578,9 @@ def test_driven_ports_inversion_and_injection_governance() -> None:
                 for b in node.bases:
                     if isinstance(b, ast.Attribute):
                         base_names.add(b.attr)
-                assert (
-                    "DrivenPort" in base_names
-                ), f"Driven port {node.name} in {py_file.name} must inherit from DrivenPort"
+                assert "DrivenPort" in base_names, (
+                    f"Driven port {node.name} in {py_file.name} must inherit from DrivenPort"
+                )
 
     # Assert use cases never implement driven ports
     for py_file in use_cases_dir.rglob("*.py"):
@@ -632,9 +632,9 @@ def test_outbound_infrastructure_exception_masking() -> None:
             # Verify any direct raise raises a domain-oriented exception, not raw Exception
             if isinstance(node, ast.Raise) and node.exc:
                 if isinstance(node.exc, ast.Call) and isinstance(node.exc.func, ast.Name):
-                    assert (
-                        node.exc.func.id != "Exception"
-                    ), f"Driven adapter {py_file.name} raises generic Exception directly"
+                    assert node.exc.func.id != "Exception", (
+                        f"Driven adapter {py_file.name} raises generic Exception directly"
+                    )
 
 
 def test_driven_ports_return_type_encapsulation() -> None:

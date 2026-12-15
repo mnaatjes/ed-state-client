@@ -1,4 +1,4 @@
-name: Downstream Hexagonal Boundary & Quality CI
+name: CI Quality & Architecture Gates
 
 on:
   push:
@@ -7,8 +7,8 @@ on:
     branches: [main]
 
 jobs:
-  verify:
-    name: Verify Hexagonal Architecture & Test Suite
+  hexagonal-core:
+    name: Hexagonal Core & Quality Gates
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -22,10 +22,124 @@ jobs:
       - name: Install Astral uv
         uses: astral-sh/setup-uv@v3
 
-      - name: Synchronize Virtual Environment & Install Package
-        run: |
-          uv sync --all-extras
-          uv pip install -e .
+      - name: Sync Environment
+        run: uv sync --all-extras
 
-      - name: Run Deterministic Verification Runner
-        run: uv run python scripts/verify.py
+      - name: Ruff Lint & Format Check
+        run: |
+          uv run ruff check src/ tests/ scripts/
+          uv run ruff format --check src/ tests/ scripts/
+
+      - name: Import-Linter Boundary Contracts
+        run: uv run lint-imports
+
+      - name: MyPy Strict Static Typing
+        run: uv run mypy --strict src/ tests/architecture/
+
+      - name: Hexagonal Boundary & Core Unit Tests
+        run: >
+          uv run pytest tests/
+          --ignore=tests/architecture/test_derivation_invariants.py
+          --ignore=tests/architecture/test_staging_invariants.py
+          --ignore=tests/architecture/test_wheel_isolation.py
+
+  derivation-pipelines:
+    name: Derivation Pipelines & Drift Gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Sync Environment
+        run: uv sync --all-extras
+
+      - name: Derivation Architecture & Invariant Tests
+        run: uv run pytest tests/architecture/test_derivation_invariants.py
+
+      - name: Run Read-Only Derivation CLI Drift Gates
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys, tomllib
+          from pathlib import Path
+
+          tools_dir = Path("tools")
+          if tools_dir.exists():
+              for tool_dir in sorted(tools_dir.iterdir()):
+                  if not tool_dir.is_dir() or tool_dir.name == "ed-data-sync" or tool_dir.name.startswith("."):
+                      continue
+                  pyproject = tool_dir / "pyproject.toml"
+                  if not pyproject.exists():
+                      continue
+                  data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+                  for cli_name in sorted(data.get("project", {}).get("scripts", {}).keys()):
+                      print(f"[CHECK] uv run {cli_name} check")
+                      res = subprocess.run(["uv", "run", cli_name, "check"])
+                      if res.returncode != 0:
+                          sys.exit(res.returncode)
+          PY
+
+      - name: Verify Read-Only CI Execution (INV-UNI-06)
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "ERROR: Derivation check mutated tracked files in CI!"
+            git status --short
+            exit 1
+          fi
+
+  staging-data-sync:
+    name: Staging (ed-data-sync) & Hygiene Gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Sync Environment
+        run: uv sync --all-extras
+
+      - name: Staging & .local Hygiene Invariant Tests
+        run: uv run pytest tests/architecture/test_staging_invariants.py
+
+      - name: Run ed-data-sync Unit Tests (When Present)
+        run: |
+          if [ -d "tools/ed-data-sync/tests" ]; then
+            uv run pytest tools/ed-data-sync/tests/
+          else
+            echo "tools/ed-data-sync/tests not yet present; skipping."
+          fi
+
+  wheel-isolation:
+    name: Wheel Packaging Isolation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Sync Environment
+        run: uv sync --all-extras
+
+      - name: Build Wheel & Verify Zero Dev Tooling Leakage
+        run: uv run pytest tests/architecture/test_wheel_isolation.py
