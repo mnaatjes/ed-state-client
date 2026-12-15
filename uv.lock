@@ -6,6 +6,12 @@ resolution-markers = [
     "python_full_version < '3.15'",
 ]
 
+[manifest]
+members = [
+    "ed-data-sync",
+    "ed-state-client",
+]
+
 [[package]]
 name = "ast-serialize"
 version = "0.13.1"
@@ -201,6 +207,17 @@ sdist = { url = "https://files.pythonhosted.org/packages/45/30/f92307340139a1313
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl", hash = "sha256:5ecb9de421959c555a9c322614685c4584c5875030047663ae54042ffca80a61", size = 474094, upload-time = "2026-12-10T09:04:46.775Z" },
 ]
+
+[[package]]
+name = "ed-data-sync"
+version = "0.1.0"
+source = { editable = "tools/ed-data-sync" }
+dependencies = [
+    { name = "rich" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
 
 [[package]]
 name = "ed-state-client"

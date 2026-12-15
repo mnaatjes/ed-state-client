@@ -23,7 +23,7 @@ jobs:
         uses: astral-sh/setup-uv@v3
 
       - name: Sync Environment
-        run: uv sync --all-extras
+        run: uv sync --all-extras --all-packages
 
       - name: Ruff Lint & Format Check
         run: |
@@ -59,7 +59,7 @@ jobs:
         uses: astral-sh/setup-uv@v3
 
       - name: Sync Environment
-        run: uv sync --all-extras
+        run: uv sync --all-extras --all-packages
 
       - name: Derivation Architecture & Invariant Tests
         run: uv run pytest tests/architecture/test_derivation_invariants.py
@@ -110,7 +110,7 @@ jobs:
         uses: astral-sh/setup-uv@v3
 
       - name: Sync Environment
-        run: uv sync --all-extras
+        run: uv sync --all-extras --all-packages
 
       - name: Staging & .local Hygiene Invariant Tests
         run: uv run pytest tests/architecture/test_staging_invariants.py
