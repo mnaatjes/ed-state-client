@@ -424,7 +424,7 @@
         "bases": [
           "JournalEvent"
         ],
-        "category": "journal_event",
+        "category": "domain_submodel",
         "fields": [
           {
             "has_default": false,
@@ -3028,7 +3028,7 @@
         "bases": [
           "JournalEvent"
         ],
-        "category": "journal_event",
+        "category": "domain_submodel",
         "fields": [
           {
             "has_default": false,
@@ -8420,7 +8420,7 @@
       },
       "JournalEvent": {
         "bases": [],
-        "category": "journal_event",
+        "category": "base_model",
         "fields": [
           {
             "has_default": false,
@@ -16368,7 +16368,7 @@
         "bases": [
           "JournalEvent"
         ],
-        "category": "journal_event",
+        "category": "domain_submodel",
         "fields": [
           {
             "has_default": false,
@@ -18988,7 +18988,7 @@
         "bases": [
           "JournalEvent"
         ],
-        "category": "status_telemetry",
+        "category": "snapshot_model",
         "fields": [
           {
             "has_default": false,
@@ -19140,7 +19140,7 @@
       },
       "StatusDestination": {
         "bases": [],
-        "category": "status_telemetry",
+        "category": "domain_submodel",
         "fields": [
           {
             "has_default": true,
@@ -19166,7 +19166,7 @@
       },
       "StatusFuel": {
         "bases": [],
-        "category": "status_telemetry",
+        "category": "domain_submodel",
         "fields": [
           {
             "has_default": true,
@@ -21242,7 +21242,7 @@
           "type_str": "float | int | None"
         },
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -21414,7 +21414,7 @@
       ],
       "Balance": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -21637,13 +21637,6 @@
           "type_str": "str | None"
         },
         {
-          "category": "status_telemetry",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusDestination",
-          "type_str": "float | int | None"
-        },
-        {
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
@@ -21846,7 +21839,7 @@
           "type_str": "str | None"
         },
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -22171,7 +22164,7 @@
       ],
       "Cargo": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -22986,13 +22979,6 @@
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
-          "model_name": "BackpackItem",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
           "model_name": "BuyDrones",
           "type_str": "int | None"
         },
@@ -23008,13 +22994,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "CargoDepot",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ChangedBackpackItem",
           "type_str": "int | None"
         },
         {
@@ -23141,13 +23120,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "SellDrones",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ShipLockerItem",
           "type_str": "int | None"
         },
         {
@@ -23372,7 +23344,7 @@
       ],
       "Destination": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24146,7 +24118,7 @@
       ],
       "FireGroup": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24155,7 +24127,7 @@
       ],
       "Flags": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24164,7 +24136,7 @@
       ],
       "Flags2": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24227,7 +24199,7 @@
       ],
       "Fuel": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24280,13 +24252,6 @@
           "is_nullable": true,
           "model_name": "ReservoirReplenished",
           "type_str": "float | None"
-        },
-        {
-          "category": "status_telemetry",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusFuel",
-          "type_str": "float | None"
         }
       ],
       "FuelReservoir": [
@@ -24295,13 +24260,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "ReservoirReplenished",
-          "type_str": "float | None"
-        },
-        {
-          "category": "status_telemetry",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusFuel",
           "type_str": "float | None"
         }
       ],
@@ -24368,7 +24326,7 @@
       ],
       "Gravity": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24386,7 +24344,7 @@
       ],
       "GuiFocus": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24402,7 +24360,7 @@
           "type_str": "float | int | None"
         },
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24425,7 +24383,7 @@
           "type_str": "float | int | None"
         },
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24965,7 +24923,7 @@
           "type_str": "float | int | None"
         },
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -24981,7 +24939,7 @@
       ],
       "LegalState": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -25244,7 +25202,7 @@
           "type_str": "float | int | None"
         },
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -25787,21 +25745,7 @@
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
-          "model_name": "BackpackItem",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
           "model_name": "CargoDepot",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ChangedBackpackItem",
           "type_str": "int | None"
         },
         {
@@ -25851,13 +25795,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "MissionRedirected",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ShipLockerItem",
           "type_str": "int | None"
         }
       ],
@@ -26121,13 +26058,6 @@
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
-          "model_name": "BackpackItem",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
           "model_name": "BuySuit",
           "type_str": "str | None"
         },
@@ -26150,13 +26080,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "CarrierStats",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ChangedBackpackItem",
           "type_str": "str | None"
         },
         {
@@ -26387,20 +26310,6 @@
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
-          "model_name": "ShipLockerItem",
-          "type_str": "str | None"
-        },
-        {
-          "category": "status_telemetry",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusDestination",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
           "model_name": "Synthesis",
           "type_str": "str | None"
         },
@@ -26452,13 +26361,6 @@
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
-          "model_name": "BackpackItem",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
           "model_name": "BuySuit",
           "type_str": "str | None"
         },
@@ -26467,13 +26369,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "BuyWeapon",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ChangedBackpackItem",
           "type_str": "str | None"
         },
         {
@@ -26572,13 +26467,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "SellWeapon",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ShipLockerItem",
           "type_str": "str | None"
         },
         {
@@ -27069,20 +26957,6 @@
           "category": "journal_event",
           "has_default": true,
           "is_nullable": true,
-          "model_name": "BackpackItem",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ChangedBackpackItem",
-          "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
           "model_name": "CollectItems",
           "type_str": "int | None"
         },
@@ -27092,18 +26966,11 @@
           "is_nullable": true,
           "model_name": "DropItems",
           "type_str": "int | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ShipLockerItem",
-          "type_str": "int | None"
         }
       ],
       "Oxygen": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -27341,7 +27208,7 @@
       ],
       "Pips": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -27350,7 +27217,7 @@
       ],
       "PlanetRadius": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -28329,7 +28196,7 @@
       ],
       "SelectedWeapon": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -28338,7 +28205,7 @@
       ],
       "SelectedWeapon_Localised": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -30497,13 +30364,6 @@
           "is_nullable": true,
           "model_name": "ShipyardTransfer",
           "type_str": "str | None"
-        },
-        {
-          "category": "status_telemetry",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusDestination",
-          "type_str": "float | int | None"
         }
       ],
       "SystemAddress": [
@@ -31294,7 +31154,7 @@
       ],
       "Temperature": [
         {
-          "category": "status_telemetry",
+          "category": "snapshot_model",
           "has_default": true,
           "is_nullable": true,
           "model_name": "Status",
@@ -31650,13 +31510,6 @@
           "has_default": true,
           "is_nullable": true,
           "model_name": "BuyDrones",
-          "type_str": "str | None"
-        },
-        {
-          "category": "journal_event",
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "ChangedBackpackItem",
           "type_str": "str | None"
         },
         {
@@ -32695,13 +32548,14 @@
       }
     ],
     "summary": {
-      "domain_submodels": 137,
-      "journal_events": 262,
-      "shared_properties": 244,
-      "snapshot_models": 9,
+      "base_models": 1,
+      "domain_submodels": 142,
+      "journal_events": 258,
+      "shared_properties": 242,
+      "snapshot_models": 10,
       "status_flags2_bits": 20,
       "status_flags_bits": 32,
-      "status_telemetry_models": 4,
+      "status_telemetry_models": 1,
       "total_models": 412,
       "unique_properties": 558
     }

@@ -12,27 +12,32 @@ from ed_schema_catalog.models import (
 ENVELOPE_FIELDS: frozenset[str] = frozenset({"timestamp", "event"})
 SNAPSHOT_MODEL_NAMES: frozenset[str] = frozenset(
     {
+        "Backpack",
         "Cargo",
+        "FCMaterials",
         "Market",
         "ModuleInfo",
         "ModulesInfo",
         "NavRoute",
         "Outfitting",
-        "Shipyard",
         "ShipLocker",
-        "Backpack",
-        "FCMaterials",
+        "Shipyard",
+        "Status",
     }
 )
 
 
 def classify_model(model: ModelInfo) -> str:
     """Assign a canonical domain category to an extracted ed-models dataclass."""
-    if model.name == "StatusTelemetry" or "status" in model.module.split("."):
+    if model.name == "JournalEvent":
+        return "base_model"
+    if model.name == "StatusTelemetry":
         return "status_telemetry"
     if model.name in SNAPSHOT_MODEL_NAMES:
         return "snapshot_model"
-    if "JournalEvent" in model.bases or model.name == "JournalEvent":
+    if model.name.endswith("Item"):
+        return "domain_submodel"
+    if "JournalEvent" in model.bases:
         return "journal_event"
     return "domain_submodel"
 
@@ -46,9 +51,6 @@ def resolve_catalog(extracted: ExtractedCatalog) -> ResolvedCatalog:
         cat = classify_model(model)
         categories[model.name] = cat
 
-        # Exclude abstract base JournalEvent from candidate writers
-        if model.name == "JournalEvent":
-            continue
         if cat not in {"journal_event", "status_telemetry", "snapshot_model"}:
             continue
 
@@ -71,6 +73,7 @@ def resolve_catalog(extracted: ExtractedCatalog) -> ResolvedCatalog:
     }
 
     summary: dict[str, int] = {
+        "base_models": sum(1 for c in categories.values() if c == "base_model"),
         "domain_submodels": sum(1 for c in categories.values() if c == "domain_submodel"),
         "journal_events": sum(1 for c in categories.values() if c == "journal_event"),
         "shared_properties": sum(1 for ws in sorted_writers.values() if len(ws) > 1),
