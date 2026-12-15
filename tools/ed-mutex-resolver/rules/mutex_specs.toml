@@ -1,0 +1,39 @@
+[groups.vehicle_mode]
+bitmask = "StatusFlags"
+description = "Commander can only occupy one primary craft at a time."
+flags = ["IN_MAIN_SHIP", "IN_FIGHTER", "IN_SRV"]
+
+[groups.flight_station_regime]
+bitmask = "StatusFlags"
+description = "Docked, landed, and supercruise are mutually exclusive flight regimes."
+flags = ["DOCKED", "LANDED", "SUPERCRUISE"]
+
+[groups.fsd_charge_vs_cooldown]
+bitmask = "StatusFlags"
+description = "FSD cannot charge and cool down simultaneously."
+flags = ["FSD_CHARGING", "FSD_COOLDOWN"]
+
+[groups.srv_turret_state]
+bitmask = "StatusFlags"
+description = "SRV turret cannot be actively used while retracted."
+flags = ["SRV_USING_TURRET", "SRV_TURRET_RETRACTED"]
+
+[groups.on_foot_temperature]
+bitmask = "StatusFlags2"
+description = "Odyssey thermal hazard bands are mutually exclusive."
+flags = ["COLD", "HEAT", "VERY_COLD", "VERY_HEAT"]
+
+[groups.multicrew_mode]
+bitmask = "StatusFlags2"
+description = "Telepresence and physical multicrew are mutually exclusive."
+flags = ["TELEPRESENCE_MULTICREW", "PHYSICAL_MULTICREW"]
+
+[groups.on_foot_planet_vs_station]
+bitmask = "StatusFlags2"
+description = "Commander on foot cannot simultaneously be on a planet and in a station."
+flags = ["ON_FOOT_IN_STATION", "ON_FOOT_ON_PLANET"]
+
+[groups.on_foot_hangar_vs_social]
+bitmask = "StatusFlags2"
+description = "Commander on foot cannot simultaneously be in hangar and social space."
+flags = ["ON_FOOT_IN_HANGAR", "ON_FOOT_SOCIAL_SPACE"]

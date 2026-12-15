@@ -11,6 +11,7 @@ members = [
     "ed-corpus-miner",
     "ed-data-sync",
     "ed-fidelity-matrix",
+    "ed-mutex-resolver",
     "ed-schema-catalog",
     "ed-state-client",
 ]
@@ -248,6 +249,17 @@ requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
 name = "ed-models"
 version = "0.2.1"
 source = { git = "https://github.com/mnaatjes/ed-models.git?rev=v0.2.1#a2daf9a1018070bce6d3de8a221f15e912947423" }
+
+[[package]]
+name = "ed-mutex-resolver"
+version = "0.1.0"
+source = { editable = "tools/ed-mutex-resolver" }
+dependencies = [
+    { name = "rich" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
 
 [[package]]
 name = "ed-schema-catalog"

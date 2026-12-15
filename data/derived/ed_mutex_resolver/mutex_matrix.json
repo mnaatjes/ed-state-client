@@ -1,0 +1,653 @@
+{
+  "input_fingerprints": {
+    "data/derived/ed_corpus_miner/empirical_profile.json": "sha256:27dca688cb0b05c003b1fedb3f428a4bc9f13fc1cbd4bac462f9ea0675a9cb72",
+    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
+    "tools/ed-mutex-resolver/rules/mutex_specs.toml": "sha256:4210c6b27c37e04a2fed9c74a4f990bfc2ef8037c743086e0f936f0ca719c2e6"
+  },
+  "payload": {
+    "candidate_pairs": [
+      {
+        "bit_a": 0,
+        "bit_b": 6,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 387,
+        "flag_a": "DOCKED",
+        "flag_b": "HARDPOINTS_DEPLOYED"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 17,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 47,
+        "flag_a": "DOCKED",
+        "flag_b": "FSD_CHARGING"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 18,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 32,
+        "flag_a": "DOCKED",
+        "flag_b": "FSD_COOLDOWN"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 20,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 11,
+        "flag_a": "DOCKED",
+        "flag_b": "OVERHEATING"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 14,
+        "flag_a": "DOCKED",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 22,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 377,
+        "flag_a": "DOCKED",
+        "flag_b": "IS_IN_DANGER"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 14,
+        "flag_a": "DOCKED",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 0,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 94,
+        "count_b": 18,
+        "flag_a": "DOCKED",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 4,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 167,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "SUPERCRUISE"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 6,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 387,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "HARDPOINTS_DEPLOYED"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 17,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 47,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "FSD_CHARGING"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 18,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 32,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "FSD_COOLDOWN"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 20,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 11,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "OVERHEATING"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 14,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 22,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 377,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "IS_IN_DANGER"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 14,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 2,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 105,
+        "count_b": 18,
+        "flag_a": "LANDING_GEAR_DOWN",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 4,
+        "bit_b": 6,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 387,
+        "flag_a": "SUPERCRUISE",
+        "flag_b": "HARDPOINTS_DEPLOYED"
+      },
+      {
+        "bit_a": 4,
+        "bit_b": 16,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 167,
+        "flag_a": "SUPERCRUISE",
+        "flag_b": "FSD_MASS_LOCKED"
+      },
+      {
+        "bit_a": 6,
+        "bit_b": 16,
+        "bitmask": "StatusFlags",
+        "count_a": 387,
+        "count_b": 167,
+        "flag_a": "HARDPOINTS_DEPLOYED",
+        "flag_b": "FSD_MASS_LOCKED"
+      },
+      {
+        "bit_a": 6,
+        "bit_b": 17,
+        "bitmask": "StatusFlags",
+        "count_a": 387,
+        "count_b": 47,
+        "flag_a": "HARDPOINTS_DEPLOYED",
+        "flag_b": "FSD_CHARGING"
+      },
+      {
+        "bit_a": 6,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 387,
+        "count_b": 14,
+        "flag_a": "HARDPOINTS_DEPLOYED",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 6,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 387,
+        "count_b": 14,
+        "flag_a": "HARDPOINTS_DEPLOYED",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 6,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 387,
+        "count_b": 18,
+        "flag_a": "HARDPOINTS_DEPLOYED",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 16,
+        "bit_b": 17,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 47,
+        "flag_a": "FSD_MASS_LOCKED",
+        "flag_b": "FSD_CHARGING"
+      },
+      {
+        "bit_a": 16,
+        "bit_b": 18,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 32,
+        "flag_a": "FSD_MASS_LOCKED",
+        "flag_b": "FSD_COOLDOWN"
+      },
+      {
+        "bit_a": 16,
+        "bit_b": 20,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 11,
+        "flag_a": "FSD_MASS_LOCKED",
+        "flag_b": "OVERHEATING"
+      },
+      {
+        "bit_a": 16,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 14,
+        "flag_a": "FSD_MASS_LOCKED",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 16,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 14,
+        "flag_a": "FSD_MASS_LOCKED",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 16,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 167,
+        "count_b": 18,
+        "flag_a": "FSD_MASS_LOCKED",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 17,
+        "bit_b": 20,
+        "bitmask": "StatusFlags",
+        "count_a": 47,
+        "count_b": 11,
+        "flag_a": "FSD_CHARGING",
+        "flag_b": "OVERHEATING"
+      },
+      {
+        "bit_a": 17,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 47,
+        "count_b": 14,
+        "flag_a": "FSD_CHARGING",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 17,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 47,
+        "count_b": 14,
+        "flag_a": "FSD_CHARGING",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 18,
+        "bit_b": 20,
+        "bitmask": "StatusFlags",
+        "count_a": 32,
+        "count_b": 11,
+        "flag_a": "FSD_COOLDOWN",
+        "flag_b": "OVERHEATING"
+      },
+      {
+        "bit_a": 18,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 32,
+        "count_b": 14,
+        "flag_a": "FSD_COOLDOWN",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 18,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 32,
+        "count_b": 14,
+        "flag_a": "FSD_COOLDOWN",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 18,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 32,
+        "count_b": 18,
+        "flag_a": "FSD_COOLDOWN",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 20,
+        "bit_b": 21,
+        "bitmask": "StatusFlags",
+        "count_a": 11,
+        "count_b": 14,
+        "flag_a": "OVERHEATING",
+        "flag_b": "HAS_LAT_LONG"
+      },
+      {
+        "bit_a": 20,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 11,
+        "count_b": 14,
+        "flag_a": "OVERHEATING",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 20,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 11,
+        "count_b": 18,
+        "flag_a": "OVERHEATING",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 21,
+        "bit_b": 22,
+        "bitmask": "StatusFlags",
+        "count_a": 14,
+        "count_b": 377,
+        "flag_a": "HAS_LAT_LONG",
+        "flag_b": "IS_IN_DANGER"
+      },
+      {
+        "bit_a": 21,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 14,
+        "count_b": 18,
+        "flag_a": "HAS_LAT_LONG",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 22,
+        "bit_b": 29,
+        "bitmask": "StatusFlags",
+        "count_a": 377,
+        "count_b": 14,
+        "flag_a": "IS_IN_DANGER",
+        "flag_b": "ALTITUDE_FROM_AVERAGE_RADIUS"
+      },
+      {
+        "bit_a": 22,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 377,
+        "count_b": 18,
+        "flag_a": "IS_IN_DANGER",
+        "flag_b": "FSD_JUMP"
+      },
+      {
+        "bit_a": 29,
+        "bit_b": 30,
+        "bitmask": "StatusFlags",
+        "count_a": 14,
+        "count_b": 18,
+        "flag_a": "ALTITUDE_FROM_AVERAGE_RADIUS",
+        "flag_b": "FSD_JUMP"
+      }
+    ],
+    "groups": {
+      "flight_station_regime": {
+        "bit_indices": [
+          0,
+          1,
+          4
+        ],
+        "bitmask": "StatusFlags",
+        "clear_masks": {
+          "DOCKED": 18,
+          "LANDED": 17,
+          "SUPERCRUISE": 3
+        },
+        "description": "Docked, landed, and supercruise are mutually exclusive flight regimes.",
+        "flags": [
+          "DOCKED",
+          "LANDED",
+          "SUPERCRUISE"
+        ],
+        "group_mask": 19,
+        "name": "flight_station_regime",
+        "observed_member_count": 2
+      },
+      "fsd_charge_vs_cooldown": {
+        "bit_indices": [
+          17,
+          18
+        ],
+        "bitmask": "StatusFlags",
+        "clear_masks": {
+          "FSD_CHARGING": 262144,
+          "FSD_COOLDOWN": 131072
+        },
+        "description": "FSD cannot charge and cool down simultaneously.",
+        "flags": [
+          "FSD_CHARGING",
+          "FSD_COOLDOWN"
+        ],
+        "group_mask": 393216,
+        "name": "fsd_charge_vs_cooldown",
+        "observed_member_count": 2
+      },
+      "multicrew_mode": {
+        "bit_indices": [
+          17,
+          18
+        ],
+        "bitmask": "StatusFlags2",
+        "clear_masks": {
+          "PHYSICAL_MULTICREW": 131072,
+          "TELEPRESENCE_MULTICREW": 262144
+        },
+        "description": "Telepresence and physical multicrew are mutually exclusive.",
+        "flags": [
+          "TELEPRESENCE_MULTICREW",
+          "PHYSICAL_MULTICREW"
+        ],
+        "group_mask": 393216,
+        "name": "multicrew_mode",
+        "observed_member_count": 0
+      },
+      "on_foot_hangar_vs_social": {
+        "bit_indices": [
+          13,
+          14
+        ],
+        "bitmask": "StatusFlags2",
+        "clear_masks": {
+          "ON_FOOT_IN_HANGAR": 16384,
+          "ON_FOOT_SOCIAL_SPACE": 8192
+        },
+        "description": "Commander on foot cannot simultaneously be in hangar and social space.",
+        "flags": [
+          "ON_FOOT_IN_HANGAR",
+          "ON_FOOT_SOCIAL_SPACE"
+        ],
+        "group_mask": 24576,
+        "name": "on_foot_hangar_vs_social",
+        "observed_member_count": 0
+      },
+      "on_foot_planet_vs_station": {
+        "bit_indices": [
+          3,
+          4
+        ],
+        "bitmask": "StatusFlags2",
+        "clear_masks": {
+          "ON_FOOT_IN_STATION": 16,
+          "ON_FOOT_ON_PLANET": 8
+        },
+        "description": "Commander on foot cannot simultaneously be on a planet and in a station.",
+        "flags": [
+          "ON_FOOT_IN_STATION",
+          "ON_FOOT_ON_PLANET"
+        ],
+        "group_mask": 24,
+        "name": "on_foot_planet_vs_station",
+        "observed_member_count": 0
+      },
+      "on_foot_temperature": {
+        "bit_indices": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "bitmask": "StatusFlags2",
+        "clear_masks": {
+          "COLD": 3584,
+          "HEAT": 3328,
+          "VERY_COLD": 2816,
+          "VERY_HEAT": 1792
+        },
+        "description": "Odyssey thermal hazard bands are mutually exclusive.",
+        "flags": [
+          "COLD",
+          "HEAT",
+          "VERY_COLD",
+          "VERY_HEAT"
+        ],
+        "group_mask": 3840,
+        "name": "on_foot_temperature",
+        "observed_member_count": 0
+      },
+      "srv_turret_state": {
+        "bit_indices": [
+          13,
+          14
+        ],
+        "bitmask": "StatusFlags",
+        "clear_masks": {
+          "SRV_TURRET_RETRACTED": 8192,
+          "SRV_USING_TURRET": 16384
+        },
+        "description": "SRV turret cannot be actively used while retracted.",
+        "flags": [
+          "SRV_USING_TURRET",
+          "SRV_TURRET_RETRACTED"
+        ],
+        "group_mask": 24576,
+        "name": "srv_turret_state",
+        "observed_member_count": 0
+      },
+      "vehicle_mode": {
+        "bit_indices": [
+          24,
+          25,
+          26
+        ],
+        "bitmask": "StatusFlags",
+        "clear_masks": {
+          "IN_FIGHTER": 83886080,
+          "IN_MAIN_SHIP": 100663296,
+          "IN_SRV": 50331648
+        },
+        "description": "Commander can only occupy one primary craft at a time.",
+        "flags": [
+          "IN_MAIN_SHIP",
+          "IN_FIGHTER",
+          "IN_SRV"
+        ],
+        "group_mask": 117440512,
+        "name": "vehicle_mode",
+        "observed_member_count": 1
+      }
+    },
+    "status_flags2_clear_masks": {
+      "COLD": 3584,
+      "HEAT": 3328,
+      "ON_FOOT_IN_HANGAR": 16384,
+      "ON_FOOT_IN_STATION": 16,
+      "ON_FOOT_ON_PLANET": 8,
+      "ON_FOOT_SOCIAL_SPACE": 8192,
+      "PHYSICAL_MULTICREW": 131072,
+      "TELEPRESENCE_MULTICREW": 262144,
+      "VERY_COLD": 2816,
+      "VERY_HEAT": 1792
+    },
+    "status_flags_clear_masks": {
+      "DOCKED": 18,
+      "FSD_CHARGING": 262144,
+      "FSD_COOLDOWN": 131072,
+      "IN_FIGHTER": 83886080,
+      "IN_MAIN_SHIP": 100663296,
+      "IN_SRV": 50331648,
+      "LANDED": 17,
+      "SRV_TURRET_RETRACTED": 8192,
+      "SRV_USING_TURRET": 16384,
+      "SUPERCRUISE": 3
+    },
+    "summary": {
+      "candidate_mutex_pairs": 45,
+      "declared_groups": 8,
+      "empirical_contradictions": 0,
+      "status_flags2_clear_rules": 10,
+      "status_flags2_groups": 4,
+      "status_flags_clear_rules": 10,
+      "status_flags_groups": 4,
+      "unmapped_observed_bits": 2
+    },
+    "unmapped_observed_bits": [
+      {
+        "bit_index": 20,
+        "bitmask": "StatusFlags2",
+        "observed_count": 11,
+        "value": 1048576
+      },
+      {
+        "bit_index": 21,
+        "bitmask": "StatusFlags2",
+        "observed_count": 87,
+        "value": 2097152
+      }
+    ]
+  },
+  "pipeline_name": "ed_mutex_resolver",
+  "schema_version": "1.0",
+  "source_evidence": {
+    "corpus_cache": {
+      "adapter": "sqlite_backup",
+      "format": "sqlite",
+      "max_timestamp_utc": "2026-12-14T22:10:20.774798+00:00",
+      "min_timestamp_utc": "2026-12-14T01:56:21.696943+00:00",
+      "producer_versions": [
+        "1.1.0"
+      ],
+      "row_count": 3271,
+      "sha256": "21c8c5643423b12d26ba2627d49e328cb093dc733b341a8a5f80cf91d96e2dba",
+      "snapshot_id": "corpus_cache_20261215T040554Z_21c8c564",
+      "source": "corpus_cache"
+    }
+  },
+  "upstream_versions": {
+    "ed-models": "0.2.1",
+    "telemetry_producer": [
+      "1.1.0"
+    ]
+  }
+}

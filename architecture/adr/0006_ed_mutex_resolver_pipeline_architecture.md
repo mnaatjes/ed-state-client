@@ -1,6 +1,6 @@
 ---
 title: "ADR 0006: Pipeline 4 — Mutual-Exclusivity & Clearing Invariants (`tools/ed-mutex-resolver/`)"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "ed-mutex-resolver", "derivation-pipeline", "layer-2", "rfc-0001", "rfc-0002"]
 created_at: "2026-12-15"
 last_updated_at: "2026-12-15"
