@@ -1,0 +1,18 @@
+[project]
+name = "ed-mutex-resolver"
+version = "0.1.0"
+description = "Pipeline 4: Mutual-exclusivity and bitmask clearing invariant resolver (ADR 0006)"
+requires-python = ">=3.13"
+dependencies = [
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+ed-mutex-resolve = "ed_mutex_resolver.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ed_mutex_resolver"]
