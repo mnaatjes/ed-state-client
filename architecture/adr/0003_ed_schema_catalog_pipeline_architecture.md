@@ -1,6 +1,6 @@
 ---
 title: "ADR 0003: Pipeline 1 — Static Schema & Structural Catalog (`tools/ed-schema-catalog/`)"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "ed-schema-catalog", "derivation-pipeline", "static-analysis", "rfc-0001", "rfc-0002"]
 created_at: "2026-12-15"
 last_updated_at: "2026-12-15"
