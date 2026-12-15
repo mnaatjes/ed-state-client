@@ -1,0 +1,19 @@
+[project]
+name = "ed-schema-catalog"
+version = "0.1.0"
+description = "Pipeline 1: Static schema and structural catalog generator over ed-models (ADR 0003)"
+requires-python = ">=3.13"
+dependencies = [
+    "ed-models",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+ed-schema-catalog = "ed_schema_catalog.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ed_schema_catalog"]
