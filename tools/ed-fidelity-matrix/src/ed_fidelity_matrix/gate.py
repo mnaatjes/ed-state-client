@@ -64,6 +64,12 @@ def _load_override_rules(repo_root: Path) -> tuple[OverrideRules, str]:
     if not isinstance(ignored_names, list) or not all(isinstance(n, str) for n in ignored_names):
         raise FidelityError(f"Invalid [ignored_properties].names in {OVERRIDES_REL}")
 
+    aliases_section = parsed.get("property_aliases", {})
+    if not isinstance(aliases_section, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) for k, v in aliases_section.items()
+    ):
+        raise FidelityError(f"Invalid [property_aliases] table in {OVERRIDES_REL}")
+
     overrides_section = parsed.get("primary_overrides", {})
     if not isinstance(overrides_section, dict) or not all(
         isinstance(k, str) and isinstance(v, str) for k, v in overrides_section.items()
@@ -79,6 +85,7 @@ def _load_override_rules(repo_root: Path) -> tuple[OverrideRules, str]:
     return (
         OverrideRules(
             ignored_properties=frozenset(ignored_names),
+            property_aliases=dict(sorted(aliases_section.items())),
             primary_overrides=dict(sorted(overrides_section.items())),
             mapped_state_paths=dict(sorted(mapped_section.items())),
         ),

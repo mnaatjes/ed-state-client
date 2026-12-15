@@ -38,25 +38,30 @@ def load_foundation(inputs: ValidatedInputs) -> ExtractedFoundation:
     if not isinstance(raw_writers, dict):
         raise FidelityError("Schema catalog missing 'property_writers' object.")
 
-    property_writers: dict[str, tuple[CandidateWriterInput, ...]] = {}
+    aliases = inputs.rules.property_aliases
+    merged_writers: dict[str, dict[tuple[str, str], CandidateWriterInput]] = {}
     for prop_name, raw_list in sorted(raw_writers.items()):
         if not isinstance(prop_name, str) or not isinstance(raw_list, list):
             continue
-        candidates: list[CandidateWriterInput] = []
+        canonical_prop = aliases.get(prop_name, prop_name)
+        bucket = merged_writers.setdefault(canonical_prop, {})
         for item in raw_list:
             if not isinstance(item, dict):
                 continue
-            candidates.append(
-                CandidateWriterInput(
-                    model_name=str(item["model_name"]),
-                    category=str(item["category"]),
-                    type_str=str(item["type_str"]),
-                    is_nullable=bool(item["is_nullable"]),
-                    has_default=bool(item["has_default"]),
-                )
+            cand = CandidateWriterInput(
+                model_name=str(item["model_name"]),
+                category=str(item["category"]),
+                type_str=str(item["type_str"]),
+                is_nullable=bool(item["is_nullable"]),
+                has_default=bool(item["has_default"]),
             )
-        if candidates:
-            property_writers[prop_name] = tuple(candidates)
+            bucket.setdefault((cand.model_name, cand.category), cand)
+
+    property_writers: dict[str, tuple[CandidateWriterInput, ...]] = {
+        prop: tuple(sorted(bucket.values(), key=lambda c: (c.model_name, c.category)))
+        for prop, bucket in sorted(merged_writers.items())
+        if bucket
+    }
 
     event_metrics = _parse_metrics_map(inputs.empirical_payload.get("event_stats"), "event_stats")
     snapshot_metrics = _parse_metrics_map(

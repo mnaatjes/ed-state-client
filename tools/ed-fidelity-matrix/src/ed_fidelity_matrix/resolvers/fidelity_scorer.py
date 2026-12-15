@@ -49,13 +49,28 @@ def _lookup_empirical_metric(
     return foundation.event_metrics.get(writer.model_name)
 
 
-def _lookup_field_presence_rate(prop_name: str, rates: dict[str, float]) -> float:
+# StatusTelemetry fields nested inside parent dicts in raw Status.json
+STATUS_NESTED_PARENT_KEYS: dict[str, str] = {
+    "FuelMain": "Fuel",
+    "FuelReservoir": "Fuel",
+}
+
+
+def _lookup_field_presence_rate(
+    prop_name: str,
+    writer_category: str,
+    rates: dict[str, float],
+) -> float:
     if prop_name in rates:
         return rates[prop_name]
     normalized = prop_name.replace("_", "").lower()
     for key, val in rates.items():
         if key.replace("_", "").lower() == normalized:
             return val
+    if writer_category == "status_telemetry":
+        parent_key = STATUS_NESTED_PARENT_KEYS.get(prop_name)
+        if parent_key is not None and parent_key in rates:
+            return rates[parent_key]
     return 0.0
 
 
@@ -77,13 +92,14 @@ def _score_candidate(
         observed = True
         observed_count = metric.count
         cadence = metric.cadence_per_hour
-        rate = _lookup_field_presence_rate(prop_name, metric.field_presence_rates)
+        rate = _lookup_field_presence_rate(prop_name, writer.category, metric.field_presence_rates)
         presence_rate: float | None = rate
         s_presence = rate
+        effective_cadence = max(0.0, cadence) * s_presence
         s_cadence = round(
             min(
                 1.0,
-                math.log1p(max(0.0, cadence)) / math.log1p(CADENCE_SATURATION_PER_HOUR),
+                math.log1p(effective_cadence) / math.log1p(CADENCE_SATURATION_PER_HOUR),
             ),
             6,
         )

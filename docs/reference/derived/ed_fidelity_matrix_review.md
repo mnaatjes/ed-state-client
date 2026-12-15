@@ -13,14 +13,14 @@ snapshot_id: "corpus_cache_20261215T040554Z_21c8c564"
 
 | Metric | Count |
 | :--- | ---: |
-| `empirically_backed_properties` | 302 |
-| `ignored_properties` | 0 |
+| `empirically_backed_properties` | 281 |
+| `ignored_properties` | 1 |
 | `mapped_properties` | 0 |
-| `multi_writer_properties` | 242 |
+| `multi_writer_properties` | 256 |
 | `overrides_applied` | 0 |
-| `single_writer_properties` | 316 |
-| `total_ranked_properties` | 558 |
-| `unmapped_properties` | 558 |
+| `single_writer_properties` | 281 |
+| `total_ranked_properties` | 537 |
+| `unmapped_properties` | 537 |
 | `unobserved_only_properties` | 256 |
 
 ## Top Multi-Writer Properties (Contested Sources)
@@ -42,8 +42,8 @@ snapshot_id: "corpus_cache_20261215T040554Z_21c8c564"
 | `CarrierID` | 15 | 3 | `CarrierLocation` | 0.5407 | `CarrierStats` (0.5388) |
 | `Power` | 14 | 1 | `Interdicted` | 0.4050 | `Interdiction` (0.4050) |
 | `CarrierType` | 13 | 3 | `CarrierLocation` | 0.5407 | `CarrierStats` (0.5388) |
-| `Ship` | 13 | 3 | `ShipTargeted` | 0.5783 | `Loadout` (0.5388) |
-| `Faction` | 12 | 6 | `ShipTargeted` | 0.5783 | `MissionAccepted` (0.5346) |
+| `Ship` | 13 | 3 | `ShipTargeted` | 0.5676 | `Loadout` (0.5388) |
+| `Faction` | 12 | 6 | `ShipTargeted` | 0.5676 | `MissionAccepted` (0.5346) |
 | `Multicrew` | 12 | 8 | `SupercruiseExit` | 0.5541 | `SupercruiseEntry` (0.5511) |
 | `StationType` | 12 | 8 | `Market` | 0.5721 | `Docked` (0.5479) |
 | `Taxi` | 12 | 8 | `StartJump` | 0.5556 | `SupercruiseExit` (0.5541) |
@@ -56,14 +56,14 @@ snapshot_id: "corpus_cache_20261215T040554Z_21c8c564"
 | `SquadronName` | 9 | 1 | `SquadronStartup` | 0.5346 | `AppliedToSquadron` (0.4050) |
 | `SuitID` | 9 | 0 | `BuySuit` | 0.4050 | `CreateSuitLoadout` (0.4050) |
 | `Crew` | 8 | 2 | `CarrierStats` | 0.5388 | `Statistics` (0.5346) |
+| `Latitude` | 8 | 3 | `ApproachSettlement` | 0.4050 | `CodexEntry` (0.4050) |
+| `Longitude` | 8 | 3 | `ApproachSettlement` | 0.4050 | `CodexEntry` (0.4050) |
 | `MissionID` | 8 | 2 | `MissionAccepted` | 0.5346 | `MissionCompleted` (0.5346) |
 | `Reward` | 8 | 4 | `FactionKillBond` | 0.5346 | `MissionAccepted` (0.5346) |
 | `ShipType_Localised` | 8 | 1 | `ShipyardSwap` | 0.5346 | `ShipRedeemed` (0.4050) |
 | `SquadronID` | 8 | 2 | `SquadronStartup` | 0.5346 | `JoinedSquadron` (0.4050) |
+| `BodyName` | 7 | 2 | `ApproachSettlement` | 0.4050 | `FSSBodySignals` (0.4050) |
 | `Category` | 7 | 1 | `MaterialCollected` | 0.5346 | `CodexEntry` (0.4050) |
-| `Latitude` | 7 | 2 | `Status` | 0.5119 | `ApproachSettlement` (0.4050) |
-| `Longitude` | 7 | 2 | `Status` | 0.5119 | `ApproachSettlement` (0.4050) |
-| `BodyName` | 6 | 1 | `Status` | 0.5119 | `ApproachSettlement` (0.4050) |
 | `LoadoutID` | 6 | 0 | `CreateSuitLoadout` | 0.4050 | `DeleteSuitLoadout` (0.4050) |
 | `LoadoutName` | 6 | 0 | `CreateSuitLoadout` | 0.4050 | `DeleteSuitLoadout` (0.4050) |
 | `SellPrice` | 6 | 0 | `MarketSell` | 0.4050 | `ModuleBuy` (0.4050) |

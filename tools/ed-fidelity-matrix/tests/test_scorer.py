@@ -69,3 +69,58 @@ def test_scorer_applies_valid_override_and_rejects_invalid_override(tmp_path: Pa
     )
     with pytest.raises(FidelityError, match="not a schema candidate writer"):
         resolve_fidelity_matrix(load_foundation(validate_inputs(repo_root=repo_bad)))
+
+
+def test_property_aliases_merge_and_effective_cadence(tmp_path: Path) -> None:
+    import json
+
+    repo = _setup_layer1_repo(
+        tmp_path,
+        overrides_toml=(
+            '[ignored_properties]\nnames = ["event"]\n\n'
+            '[property_aliases]\nhealth = "Health"\n\n'
+            "[primary_overrides]\n\n"
+            "[mapped_state_paths]\n"
+        ),
+    )
+
+    # Inject Health (HullDamage, 100% presence) and health (StatusTelemetry, 0% presence at 60/hr)
+    sc_path = repo / "data" / "derived" / "ed_schema_catalog" / "schema_catalog.json"
+    sc = json.loads(sc_path.read_text(encoding="utf-8"))
+    sc["payload"]["property_writers"]["Health"] = [
+        {
+            "model_name": "HullDamage",
+            "category": "journal_event",
+            "type_str": "float",
+            "is_nullable": False,
+            "has_default": False,
+        }
+    ]
+    sc["payload"]["property_writers"]["health"] = [
+        {
+            "model_name": "StatusTelemetry",
+            "category": "status_telemetry",
+            "type_str": "float | None",
+            "is_nullable": True,
+            "has_default": True,
+        }
+    ]
+    sc_path.write_text(json.dumps(sc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    ep_path = repo / "data" / "derived" / "ed_corpus_miner" / "empirical_profile.json"
+    ep = json.loads(ep_path.read_text(encoding="utf-8"))
+    ep["payload"]["event_stats"]["HullDamage"] = {
+        "count": 2,
+        "cadence_per_hour": 0.5,
+        "median_interval_sec": 1200.0,
+        "field_presence_rates": {"Health": 1.0},
+    }
+    ep_path.write_text(json.dumps(ep, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    matrix = resolve_fidelity_matrix(load_foundation(validate_inputs(repo_root=repo)))
+    assert "health" not in matrix.rankings
+    health = matrix.rankings["Health"]
+    assert health.candidate_count == 2
+    assert health.primary.model_name == "HullDamage"
+    assert health.fallbacks[0].model_name == "StatusTelemetry"
+    assert health.fallbacks[0].score_cadence == 0.0

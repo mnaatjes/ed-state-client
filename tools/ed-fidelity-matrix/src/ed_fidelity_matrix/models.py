@@ -15,6 +15,7 @@ class OverrideRules:
     """Declarative Class-2 rules loaded from rules/overrides.toml."""
 
     ignored_properties: frozenset[str]
+    property_aliases: dict[str, str]
     primary_overrides: dict[str, str]
     mapped_state_paths: dict[str, str]
 

@@ -2,10 +2,12 @@
   "input_fingerprints": {
     "data/derived/ed_corpus_miner/empirical_profile.json": "sha256:27dca688cb0b05c003b1fedb3f428a4bc9f13fc1cbd4bac462f9ea0675a9cb72",
     "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
-    "tools/ed-fidelity-matrix/rules/overrides.toml": "sha256:50d71becea6dd9a60694df019ab792a0afcc2031be44175705467edb8d645ade"
+    "tools/ed-fidelity-matrix/rules/overrides.toml": "sha256:9918091bf24dcadda0ca8f9672091b60b001a8862afd969bc87500b326499a31"
   },
   "payload": {
-    "ignored_properties": [],
+    "ignored_properties": [
+      "additional_fields"
+    ],
     "properties": {
       "Abandoned": {
         "candidate_count": 1,
@@ -61,7 +63,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.297903,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -69,7 +71,7 @@
           "model_name": "Docked",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -203,40 +205,56 @@
         "state_path": "*unmapped*"
       },
       "Altitude": {
-        "candidate_count": 2,
+        "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.0,
-            "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
+            "cadence_per_hour": 49.572324,
+            "category": "status_telemetry",
+            "composite_score": 0.384074,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
             "has_default": true,
             "is_nullable": true,
-            "model_name": "Screenshot",
-            "observed_count": 0,
-            "score_authority": 0.7,
-            "score_cadence": 0.0,
-            "score_presence": 0.5,
+            "model_name": "StatusTelemetry",
+            "observed_count": 1003,
+            "score_authority": 1.0,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.346574,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
             "score_schema": 0.35,
             "type_str": "float | int | None"
           }
         ],
-        "observed_writer_count": 1,
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.511869,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
+          "cadence_per_hour": 0.0,
+          "category": "journal_event",
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
-          "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
+          "model_name": "Screenshot",
+          "observed_count": 0,
+          "score_authority": 0.7,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "float | int | None"
         },
@@ -582,7 +600,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -590,7 +608,7 @@
             "model_name": "FactionKillBond",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -647,7 +665,7 @@
         "primary": {
           "cadence_per_hour": 49.572324,
           "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "composite_score": 0.757192,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
@@ -655,7 +673,7 @@
           "model_name": "Status",
           "observed_count": 1003,
           "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -1570,24 +1588,8 @@
         "state_path": "*unmapped*"
       },
       "BodyName": {
-        "candidate_count": 6,
+        "candidate_count": 7,
         "fallbacks": [
-          {
-            "cadence_per_hour": 0.0,
-            "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "ApproachSettlement",
-            "observed_count": 0,
-            "score_authority": 0.7,
-            "score_cadence": 0.0,
-            "score_presence": 0.5,
-            "score_schema": 0.35,
-            "type_str": "str | None"
-          },
           {
             "cadence_per_hour": 0.0,
             "category": "journal_event",
@@ -1651,23 +1653,55 @@
             "score_presence": 0.5,
             "score_schema": 0.35,
             "type_str": "str | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "status_telemetry",
+            "composite_score": 0.384074,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "StatusTelemetry",
+            "observed_count": 1003,
+            "score_authority": 1.0,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "str | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.346574,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "str | None"
           }
         ],
-        "observed_writer_count": 1,
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.511869,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
+          "cadence_per_hour": 0.0,
+          "category": "journal_event",
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
-          "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
+          "model_name": "ApproachSettlement",
+          "observed_count": 0,
+          "score_authority": 0.7,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "str | None"
         },
@@ -1753,7 +1787,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -1761,7 +1795,7 @@
           "model_name": "Location",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -1816,7 +1850,7 @@
         "primary": {
           "cadence_per_hour": 0.148272,
           "category": "journal_event",
-          "composite_score": 0.286726,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -1824,7 +1858,7 @@
           "model_name": "FSDJump",
           "observed_count": 3,
           "score_authority": 0.7,
-          "score_cadence": 0.033632,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "int | None"
@@ -1881,25 +1915,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 7.512456,
-            "category": "journal_event",
-            "composite_score": 0.384189,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "ShipTargeted",
-            "observed_count": 152,
-            "score_authority": 0.7,
-            "score_cadence": 0.520943,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "int | None"
-          },
-          {
             "cadence_per_hour": 0.148272,
             "category": "journal_event",
-            "composite_score": 0.286726,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -1907,7 +1925,23 @@
             "model_name": "CommitCrime",
             "observed_count": 3,
             "score_authority": 0.7,
-            "score_cadence": 0.033632,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "int | None"
+          },
+          {
+            "cadence_per_hour": 7.512456,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "ShipTargeted",
+            "observed_count": 152,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -1971,7 +2005,7 @@
           {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -1979,7 +2013,7 @@
             "model_name": "RedeemVoucher",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | None"
@@ -2297,7 +2331,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -2305,7 +2339,7 @@
             "model_name": "Statistics",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "StatisticsCQC | None"
@@ -2451,25 +2485,42 @@
         "state_path": "*unmapped*"
       },
       "Cargo": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.757192,
+            "empirical_observed": true,
+            "field_presence_rate": 0.996012,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.953444,
+            "score_presence": 0.996012,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
-          "score_schema": 0.35,
-          "type_str": "float | int | None"
+          "score_schema": 0.7,
+          "type_str": "int"
         },
         "state_path": "*unmapped*"
       },
@@ -2590,7 +2641,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "snapshot_model",
-          "composite_score": 0.322086,
+          "composite_score": 0.3175,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -2598,7 +2649,7 @@
           "model_name": "Market",
           "observed_count": 2,
           "score_authority": 0.85,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -3354,7 +3405,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.297903,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -3362,7 +3413,7 @@
           "model_name": "Docked",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -3604,7 +3655,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -3612,7 +3663,7 @@
             "model_name": "MissionAccepted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -3620,7 +3671,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -3628,7 +3679,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -3662,7 +3713,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -3670,7 +3721,7 @@
           "model_name": "MissionCompleted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "list[MissionCompletedCommodityRewardItem] | None"
@@ -3699,7 +3750,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -3707,7 +3758,7 @@
             "model_name": "MissionAccepted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -3715,7 +3766,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -3723,7 +3774,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -3816,25 +3867,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "list[FSDJumpConflictsItem] | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -3842,10 +3877,26 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "list[CarrierJumpConflictsItem] | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "list[FSDJumpConflictsItem] | None"
           }
         ],
         "observed_writer_count": 3,
@@ -4050,25 +4101,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "str | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -4076,7 +4111,23 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "str | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -4715,7 +4766,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -4723,7 +4774,7 @@
             "model_name": "MissionAccepted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -4731,7 +4782,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -4739,7 +4790,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -5189,7 +5240,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -5197,7 +5248,7 @@
           "model_name": "SquadronStartup",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -5298,7 +5349,7 @@
         "primary": {
           "cadence_per_hour": 49.572324,
           "category": "snapshot_model",
-          "composite_score": 0.740433,
+          "composite_score": 0.736883,
           "empirical_observed": true,
           "field_presence_rate": 0.928215,
           "has_default": true,
@@ -5306,7 +5357,7 @@
           "model_name": "Status",
           "observed_count": 1003,
           "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_cadence": 0.936648,
           "score_presence": 0.928215,
           "score_schema": 0.35,
           "type_str": "StatusDestination | None"
@@ -5359,7 +5410,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -5367,7 +5418,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -5378,7 +5429,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -5386,7 +5437,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -5742,7 +5793,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -5750,7 +5801,7 @@
           "model_name": "MissionCompleted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -5763,7 +5814,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -5771,7 +5822,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | str | None"
@@ -5782,7 +5833,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -5790,7 +5841,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -6737,7 +6788,7 @@
           {
             "cadence_per_hour": 0.444816,
             "category": "journal_event",
-            "composite_score": 0.297903,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -6745,7 +6796,7 @@
             "model_name": "Bounty",
             "observed_count": 9,
             "score_authority": 0.7,
-            "score_cadence": 0.089514,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -6753,7 +6804,7 @@
           {
             "cadence_per_hour": 0.148272,
             "category": "journal_event",
-            "composite_score": 0.286726,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -6761,7 +6812,7 @@
             "model_name": "CommitCrime",
             "observed_count": 3,
             "score_authority": 0.7,
-            "score_cadence": 0.033632,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -6769,7 +6820,7 @@
           {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -6777,7 +6828,7 @@
             "model_name": "RedeemVoucher",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -6788,7 +6839,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.578268,
+          "composite_score": 0.567569,
           "empirical_observed": true,
           "field_presence_rate": 0.776316,
           "has_default": true,
@@ -6796,7 +6847,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.467449,
           "score_presence": 0.776316,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -6848,7 +6899,7 @@
           {
             "cadence_per_hour": 0.444816,
             "category": "journal_event",
-            "composite_score": 0.297903,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -6856,7 +6907,7 @@
             "model_name": "Bounty",
             "observed_count": 9,
             "score_authority": 0.7,
-            "score_cadence": 0.089514,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -7156,7 +7207,7 @@
           {
             "cadence_per_hour": 0.148272,
             "category": "journal_event",
-            "composite_score": 0.286726,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -7164,7 +7215,7 @@
             "model_name": "CommitCrime",
             "observed_count": 3,
             "score_authority": 0.7,
-            "score_cadence": 0.033632,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | None"
@@ -7191,71 +7242,122 @@
         "state_path": "*unmapped*"
       },
       "FireGroup": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.757192,
+            "empirical_observed": true,
+            "field_presence_rate": 0.996012,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.953444,
+            "score_presence": 0.996012,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
-          "score_schema": 0.35,
-          "type_str": "float | int | None"
+          "score_schema": 0.7,
+          "type_str": "int"
         },
         "state_path": "*unmapped*"
       },
       "Flags": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.758379,
+            "empirical_observed": true,
+            "field_presence_rate": 1.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.954397,
+            "score_presence": 1.0,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.758379,
+          "category": "status_telemetry",
+          "composite_score": 0.900879,
           "empirical_observed": true,
           "field_presence_rate": 1.0,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
+          "score_authority": 1.0,
           "score_cadence": 0.954397,
           "score_presence": 1.0,
-          "score_schema": 0.35,
-          "type_str": "float | int | None"
+          "score_schema": 0.7,
+          "type_str": "StatusFlags"
         },
         "state_path": "*unmapped*"
       },
       "Flags2": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.757192,
+            "empirical_observed": true,
+            "field_presence_rate": 0.996012,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.953444,
+            "score_presence": 0.996012,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
-          "score_schema": 0.35,
-          "type_str": "float | int | None"
+          "score_schema": 0.7,
+          "type_str": "StatusFlags2"
         },
         "state_path": "*unmapped*"
       },
@@ -7382,7 +7484,7 @@
         "primary": {
           "cadence_per_hour": 5.881462,
           "category": "journal_event",
-          "composite_score": 0.539807,
+          "composite_score": 0.52333,
           "empirical_observed": true,
           "field_presence_rate": 0.663866,
           "has_default": true,
@@ -7390,7 +7492,7 @@
           "model_name": "ReceiveText",
           "observed_count": 119,
           "score_authority": 0.7,
-          "score_cadence": 0.469202,
+          "score_cadence": 0.386816,
           "score_presence": 0.663866,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -7405,7 +7507,7 @@
         "primary": {
           "cadence_per_hour": 49.572324,
           "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "composite_score": 0.757192,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
@@ -7413,7 +7515,7 @@
           "model_name": "Status",
           "observed_count": 1003,
           "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
           "score_schema": 0.35,
           "type_str": "StatusFuel | None"
@@ -7517,48 +7619,82 @@
         "state_path": "*unmapped*"
       },
       "FuelMain": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 0.24712,
+            "category": "journal_event",
+            "composite_score": 0.540744,
+            "empirical_observed": true,
+            "field_presence_rate": 1.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "ReservoirReplenished",
+            "observed_count": 5,
+            "score_authority": 0.7,
+            "score_cadence": 0.05372,
+            "score_presence": 1.0,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 0.24712,
-          "category": "journal_event",
-          "composite_score": 0.540744,
+          "cadence_per_hour": 49.572324,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
-          "field_presence_rate": 1.0,
+          "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "ReservoirReplenished",
-          "observed_count": 5,
-          "score_authority": 0.7,
-          "score_cadence": 0.05372,
-          "score_presence": 1.0,
-          "score_schema": 0.35,
-          "type_str": "float | None"
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
+          "observed_count": 1003,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
+          "score_presence": 0.996012,
+          "score_schema": 0.7,
+          "type_str": "float"
         },
         "state_path": "*unmapped*"
       },
       "FuelReservoir": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 0.24712,
+            "category": "journal_event",
+            "composite_score": 0.540744,
+            "empirical_observed": true,
+            "field_presence_rate": 1.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "ReservoirReplenished",
+            "observed_count": 5,
+            "score_authority": 0.7,
+            "score_cadence": 0.05372,
+            "score_presence": 1.0,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 0.24712,
-          "category": "journal_event",
-          "composite_score": 0.540744,
+          "cadence_per_hour": 49.572324,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
-          "field_presence_rate": 1.0,
+          "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "ReservoirReplenished",
-          "observed_count": 5,
-          "score_authority": 0.7,
-          "score_cadence": 0.05372,
-          "score_presence": 1.0,
-          "score_schema": 0.35,
-          "type_str": "float | None"
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
+          "observed_count": 1003,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
+          "score_presence": 0.996012,
+          "score_schema": 0.7,
+          "type_str": "float"
         },
         "state_path": "*unmapped*"
       },
@@ -7718,25 +7854,42 @@
         "state_path": "*unmapped*"
       },
       "Gravity": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.3175,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.508379,
+          "category": "status_telemetry",
+          "composite_score": 0.355,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
-          "type_str": "float | int | None"
+          "type_str": "float | None"
         },
         "state_path": "*unmapped*"
       },
@@ -7748,7 +7901,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -7756,7 +7909,7 @@
           "model_name": "LoadGame",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -7764,87 +7917,104 @@
         "state_path": "*unmapped*"
       },
       "GuiFocus": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.757192,
+            "empirical_observed": true,
+            "field_presence_rate": 0.996012,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.953444,
+            "score_presence": 0.996012,
+            "score_schema": 0.35,
+            "type_str": "int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
-          "score_schema": 0.35,
-          "type_str": "int | None"
+          "score_schema": 0.7,
+          "type_str": "int"
         },
         "state_path": "*unmapped*"
       },
       "Heading": {
-        "candidate_count": 2,
+        "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.0,
-            "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
+            "cadence_per_hour": 49.572324,
+            "category": "status_telemetry",
+            "composite_score": 0.384074,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
             "has_default": true,
             "is_nullable": true,
-            "model_name": "Screenshot",
-            "observed_count": 0,
-            "score_authority": 0.7,
-            "score_cadence": 0.0,
-            "score_presence": 0.5,
+            "model_name": "StatusTelemetry",
+            "observed_count": 1003,
+            "score_authority": 1.0,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.346574,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
             "score_schema": 0.35,
             "type_str": "float | int | None"
           }
         ],
-        "observed_writer_count": 1,
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.511869,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
+          "cadence_per_hour": 0.0,
+          "category": "journal_event",
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
-          "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
+          "model_name": "Screenshot",
+          "observed_count": 0,
+          "score_authority": 0.7,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "float | int | None"
         },
         "state_path": "*unmapped*"
       },
       "Health": {
-        "candidate_count": 3,
+        "candidate_count": 4,
         "fallbacks": [
-          {
-            "cadence_per_hour": 49.572324,
-            "category": "snapshot_model",
-            "composite_score": 0.508379,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "Status",
-            "observed_count": 1003,
-            "score_authority": 0.85,
-            "score_cadence": 0.954397,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "float | int | None"
-          },
           {
             "cadence_per_hour": 0.0,
             "category": "journal_event",
@@ -7860,9 +8030,41 @@
             "score_presence": 0.5,
             "score_schema": 0.35,
             "type_str": "float | int | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "status_telemetry",
+            "composite_score": 0.355,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "StatusTelemetry",
+            "observed_count": 1003,
+            "score_authority": 1.0,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.3175,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
           }
         ],
-        "observed_writer_count": 2,
+        "observed_writer_count": 3,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 0.049424,
@@ -7950,7 +8152,7 @@
           {
             "cadence_per_hour": 0.197696,
             "category": "journal_event",
-            "composite_score": 0.288777,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -7958,7 +8160,7 @@
             "model_name": "Loadout",
             "observed_count": 4,
             "score_authority": 0.7,
-            "score_cadence": 0.043884,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "bool | None"
@@ -8009,7 +8211,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.573333,
+          "composite_score": 0.561567,
           "empirical_observed": true,
           "field_presence_rate": 0.756579,
           "has_default": true,
@@ -8017,7 +8219,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.462111,
           "score_presence": 0.756579,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -8269,7 +8471,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -8277,7 +8479,7 @@
           "model_name": "Location",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -8612,7 +8814,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.620057,
+          "composite_score": 0.61067,
           "empirical_observed": true,
           "field_presence_rate": 0.813291,
           "has_default": true,
@@ -8620,7 +8822,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.636736,
           "score_presence": 0.813291,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -8635,7 +8837,7 @@
         "primary": {
           "cadence_per_hour": 0.049424,
           "category": "journal_event",
-          "composite_score": 0.282347,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -8643,7 +8845,7 @@
           "model_name": "Repair",
           "observed_count": 1,
           "score_authority": 0.7,
-          "score_cadence": 0.011735,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -8658,7 +8860,7 @@
         "primary": {
           "cadence_per_hour": 0.049424,
           "category": "journal_event",
-          "composite_score": 0.282347,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -8666,7 +8868,7 @@
           "model_name": "Repair",
           "observed_count": 1,
           "score_authority": 0.7,
-          "score_cadence": 0.011735,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -8928,7 +9130,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -8936,7 +9138,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -8947,7 +9149,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -8955,7 +9157,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "int | None"
@@ -9118,24 +9320,8 @@
         "state_path": "*unmapped*"
       },
       "Latitude": {
-        "candidate_count": 7,
+        "candidate_count": 8,
         "fallbacks": [
-          {
-            "cadence_per_hour": 0.0,
-            "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "ApproachSettlement",
-            "observed_count": 0,
-            "score_authority": 0.7,
-            "score_cadence": 0.0,
-            "score_presence": 0.5,
-            "score_schema": 0.35,
-            "type_str": "float | int | None"
-          },
           {
             "cadence_per_hour": 0.0,
             "category": "journal_event",
@@ -9201,9 +9387,41 @@
             "type_str": "float | int | None"
           },
           {
+            "cadence_per_hour": 49.572324,
+            "category": "status_telemetry",
+            "composite_score": 0.384074,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "StatusTelemetry",
+            "observed_count": 1003,
+            "score_authority": 1.0,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.346574,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          },
+          {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -9211,52 +9429,69 @@
             "model_name": "Location",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | None"
           }
         ],
-        "observed_writer_count": 2,
+        "observed_writer_count": 3,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.511869,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
+          "cadence_per_hour": 0.0,
+          "category": "journal_event",
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
-          "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
+          "model_name": "ApproachSettlement",
+          "observed_count": 0,
+          "score_authority": 0.7,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "float | int | None"
         },
         "state_path": "*unmapped*"
       },
       "LegalState": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.757192,
+            "empirical_observed": true,
+            "field_presence_rate": 0.996012,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.953444,
+            "score_presence": 0.996012,
+            "score_schema": 0.35,
+            "type_str": "LegalState | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
-          "score_schema": 0.35,
-          "type_str": "LegalState | None"
+          "score_schema": 0.7,
+          "type_str": "str"
         },
         "state_path": "*unmapped*"
       },
@@ -9268,7 +9503,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.573333,
+          "composite_score": 0.561567,
           "empirical_observed": true,
           "field_presence_rate": 0.756579,
           "has_default": true,
@@ -9276,7 +9511,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.462111,
           "score_presence": 0.756579,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -9786,24 +10021,8 @@
         "state_path": "*unmapped*"
       },
       "Longitude": {
-        "candidate_count": 7,
+        "candidate_count": 8,
         "fallbacks": [
-          {
-            "cadence_per_hour": 0.0,
-            "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "ApproachSettlement",
-            "observed_count": 0,
-            "score_authority": 0.7,
-            "score_cadence": 0.0,
-            "score_presence": 0.5,
-            "score_schema": 0.35,
-            "type_str": "float | int | None"
-          },
           {
             "cadence_per_hour": 0.0,
             "category": "journal_event",
@@ -9869,9 +10088,41 @@
             "type_str": "float | int | None"
           },
           {
+            "cadence_per_hour": 49.572324,
+            "category": "status_telemetry",
+            "composite_score": 0.384074,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "StatusTelemetry",
+            "observed_count": 1003,
+            "score_authority": 1.0,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          },
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.346574,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          },
+          {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -9879,27 +10130,27 @@
             "model_name": "Location",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | None"
           }
         ],
-        "observed_writer_count": 2,
+        "observed_writer_count": 3,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.511869,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
+          "cadence_per_hour": 0.0,
+          "category": "journal_event",
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
-          "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
+          "model_name": "ApproachSettlement",
+          "observed_count": 0,
+          "score_authority": 0.7,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "float | int | None"
         },
@@ -10133,7 +10384,7 @@
           {
             "cadence_per_hour": 0.593089,
             "category": "journal_event",
-            "composite_score": 0.469323,
+            "composite_score": 0.462876,
             "empirical_observed": true,
             "field_presence_rate": 0.666667,
             "has_default": true,
@@ -10141,7 +10392,7 @@
             "model_name": "SupercruiseDestinationDrop",
             "observed_count": 12,
             "score_authority": 0.7,
-            "score_cadence": 0.113279,
+            "score_cadence": 0.081047,
             "score_presence": 0.666667,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -10851,7 +11102,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -10859,7 +11110,7 @@
           "model_name": "MissionCompleted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "list[MissionCompletedMaterialsRewardItem] | None"
@@ -13029,7 +13280,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -13037,7 +13288,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -13069,7 +13320,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -13077,7 +13328,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -13628,17 +13879,17 @@
         "candidate_count": 2,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.049424,
+            "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
             "is_nullable": true,
-            "model_name": "CarrierJump",
-            "observed_count": 1,
+            "model_name": "Location",
+            "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "bool | None"
@@ -13647,17 +13898,17 @@
         "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 0.098848,
+          "cadence_per_hour": 0.049424,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Location",
-          "observed_count": 2,
+          "model_name": "CarrierJump",
+          "observed_count": 1,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -13871,7 +14122,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -13879,7 +14130,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -14099,25 +14350,42 @@
         "state_path": "*unmapped*"
       },
       "Oxygen": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.3175,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.508379,
+          "category": "status_telemetry",
+          "composite_score": 0.355,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
-          "type_str": "float | int | None"
+          "type_str": "float | None"
         },
         "state_path": "*unmapped*"
       },
@@ -14333,7 +14601,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -14341,7 +14609,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "int | None"
@@ -14379,7 +14647,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -14387,7 +14655,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -14402,7 +14670,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -14410,7 +14678,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -14425,7 +14693,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -14433,7 +14701,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -14580,7 +14848,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -14588,7 +14856,7 @@
           "model_name": "MissionCompleted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "list[str] | None"
@@ -14601,7 +14869,7 @@
           {
             "cadence_per_hour": 7.512456,
             "category": "journal_event",
-            "composite_score": 0.505899,
+            "composite_score": 0.476558,
             "empirical_observed": true,
             "field_presence_rate": 0.486842,
             "has_default": true,
@@ -14609,7 +14877,7 @@
             "model_name": "ShipTargeted",
             "observed_count": 152,
             "score_authority": 0.7,
-            "score_cadence": 0.520943,
+            "score_cadence": 0.37424,
             "score_presence": 0.486842,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -14641,7 +14909,7 @@
           {
             "cadence_per_hour": 7.512456,
             "category": "journal_event",
-            "composite_score": 0.505899,
+            "composite_score": 0.476558,
             "empirical_observed": true,
             "field_presence_rate": 0.486842,
             "has_default": true,
@@ -14649,7 +14917,7 @@
             "model_name": "ShipTargeted",
             "observed_count": 152,
             "score_authority": 0.7,
-            "score_cadence": 0.520943,
+            "score_cadence": 0.37424,
             "score_presence": 0.486842,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -14683,7 +14951,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.505899,
+          "composite_score": 0.476558,
           "empirical_observed": true,
           "field_presence_rate": 0.486842,
           "has_default": true,
@@ -14691,7 +14959,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.37424,
           "score_presence": 0.486842,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -14699,45 +14967,79 @@
         "state_path": "*unmapped*"
       },
       "Pips": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.757192,
+            "empirical_observed": true,
+            "field_presence_rate": 0.996012,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.953444,
+            "score_presence": 0.996012,
+            "score_schema": 0.35,
+            "type_str": "Coordinates3D | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.757382,
+          "category": "status_telemetry",
+          "composite_score": 0.899692,
           "empirical_observed": true,
           "field_presence_rate": 0.996012,
           "has_default": true,
-          "is_nullable": true,
-          "model_name": "Status",
+          "is_nullable": false,
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.953444,
           "score_presence": 0.996012,
-          "score_schema": 0.35,
-          "type_str": "Coordinates3D | None"
+          "score_schema": 0.7,
+          "type_str": "tuple[int, int, int]"
         },
         "state_path": "*unmapped*"
       },
       "PlanetRadius": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.346574,
+            "empirical_observed": true,
+            "field_presence_rate": 0.013958,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.127922,
+            "score_presence": 0.013958,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.511869,
+          "category": "status_telemetry",
+          "composite_score": 0.384074,
           "empirical_observed": true,
           "field_presence_rate": 0.013958,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.127922,
           "score_presence": 0.013958,
           "score_schema": 0.35,
           "type_str": "float | None"
@@ -15116,7 +15418,7 @@
           {
             "cadence_per_hour": 7.512456,
             "category": "journal_event",
-            "composite_score": 0.384189,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15124,7 +15426,7 @@
             "model_name": "ShipTargeted",
             "observed_count": 152,
             "score_authority": 0.7,
-            "score_cadence": 0.520943,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -15154,9 +15456,25 @@
         "candidate_count": 3,
         "fallbacks": [
           {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "list[ConflictProgress] | None"
+          },
+          {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15164,23 +15482,7 @@
             "model_name": "Location",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "list[ConflictProgress] | None"
-          },
-          {
-            "cadence_per_hour": 0.049424,
-            "category": "journal_event",
-            "composite_score": 0.282347,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "CarrierJump",
-            "observed_count": 1,
-            "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "list[ConflictProgress] | None"
@@ -15189,17 +15491,17 @@
         "observed_writer_count": 3,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 0.148272,
+          "cadence_per_hour": 0.049424,
           "category": "journal_event",
-          "composite_score": 0.286726,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "FSDJump",
-          "observed_count": 3,
+          "model_name": "CarrierJump",
+          "observed_count": 1,
           "score_authority": 0.7,
-          "score_cadence": 0.033632,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "list[ConflictProgress] | None"
@@ -15233,25 +15535,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "PowerState | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15259,7 +15545,23 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "PowerState | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "PowerState | None"
@@ -15289,25 +15591,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "int | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15315,7 +15601,23 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "int | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -15345,25 +15647,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "float | int | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15371,7 +15657,23 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | None"
@@ -15401,25 +15703,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "float | int | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15427,7 +15713,23 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | int | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "float | int | None"
@@ -15457,25 +15759,9 @@
         "candidate_count": 3,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.148272,
-            "category": "journal_event",
-            "composite_score": 0.286726,
-            "empirical_observed": true,
-            "field_presence_rate": 0.0,
-            "has_default": true,
-            "is_nullable": true,
-            "model_name": "FSDJump",
-            "observed_count": 3,
-            "score_authority": 0.7,
-            "score_cadence": 0.033632,
-            "score_presence": 0.0,
-            "score_schema": 0.35,
-            "type_str": "list[str] | None"
-          },
-          {
             "cadence_per_hour": 0.049424,
             "category": "journal_event",
-            "composite_score": 0.282347,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -15483,7 +15769,23 @@
             "model_name": "CarrierJump",
             "observed_count": 1,
             "score_authority": 0.7,
-            "score_cadence": 0.011735,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "list[str] | None"
+          },
+          {
+            "cadence_per_hour": 0.148272,
+            "category": "journal_event",
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "FSDJump",
+            "observed_count": 3,
+            "score_authority": 0.7,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "list[str] | None"
@@ -16193,7 +16495,7 @@
         "primary": {
           "cadence_per_hour": 0.24712,
           "category": "journal_event",
-          "composite_score": 0.490744,
+          "composite_score": 0.488777,
           "empirical_observed": true,
           "field_presence_rate": 0.8,
           "has_default": true,
@@ -16201,7 +16503,7 @@
           "model_name": "FSDTarget",
           "observed_count": 5,
           "score_authority": 0.7,
-          "score_cadence": 0.05372,
+          "score_cadence": 0.043884,
           "score_presence": 0.8,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -16597,7 +16899,7 @@
           {
             "cadence_per_hour": 0.444816,
             "category": "journal_event",
-            "composite_score": 0.297903,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -16605,7 +16907,7 @@
             "model_name": "Bounty",
             "observed_count": 9,
             "score_authority": 0.7,
-            "score_cadence": 0.089514,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -16962,7 +17264,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.578268,
+          "composite_score": 0.567569,
           "empirical_observed": true,
           "field_presence_rate": 0.776316,
           "has_default": true,
@@ -16970,7 +17272,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.467449,
           "score_presence": 0.776316,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -17087,7 +17389,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.297903,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -17095,7 +17397,7 @@
           "model_name": "Docked",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -17110,7 +17412,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.297903,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -17118,7 +17420,7 @@
           "model_name": "Docked",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -17126,22 +17428,39 @@
         "state_path": "*unmapped*"
       },
       "SelectedWeapon": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.3175,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "str | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.508379,
+          "category": "status_telemetry",
+          "composite_score": 0.355,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -17156,7 +17475,7 @@
         "primary": {
           "cadence_per_hour": 49.572324,
           "category": "snapshot_model",
-          "composite_score": 0.508379,
+          "composite_score": 0.3175,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -17164,7 +17483,7 @@
           "model_name": "Status",
           "observed_count": 1003,
           "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -17289,7 +17608,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -17297,7 +17616,7 @@
             "model_name": "ShipyardSwap",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -17449,7 +17768,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -17457,7 +17776,7 @@
             "model_name": "ShipyardSwap",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -17617,7 +17936,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.297903,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -17625,7 +17944,7 @@
           "model_name": "Bounty",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -17640,7 +17959,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.573333,
+          "composite_score": 0.561567,
           "empirical_observed": true,
           "field_presence_rate": 0.756579,
           "has_default": true,
@@ -17648,7 +17967,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.462111,
           "score_presence": 0.756579,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -17879,7 +18198,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.578268,
+          "composite_score": 0.567569,
           "empirical_observed": true,
           "field_presence_rate": 0.776316,
           "has_default": true,
@@ -17887,7 +18206,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.467449,
           "score_presence": 0.776316,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -18651,7 +18970,7 @@
           {
             "cadence_per_hour": 7.512456,
             "category": "journal_event",
-            "composite_score": 0.509189,
+            "composite_score": 0.48087,
             "empirical_observed": true,
             "field_presence_rate": 0.5,
             "has_default": true,
@@ -18659,7 +18978,7 @@
             "model_name": "ShipTargeted",
             "observed_count": 152,
             "score_authority": 0.7,
-            "score_cadence": 0.520943,
+            "score_cadence": 0.379349,
             "score_presence": 0.5,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -18762,7 +19081,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.4555,
+          "composite_score": 0.378615,
           "empirical_observed": true,
           "field_presence_rate": 0.155063,
           "has_default": true,
@@ -18770,7 +19089,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.299245,
           "score_presence": 0.155063,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -19077,7 +19396,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -19085,7 +19404,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -19100,7 +19419,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -19108,7 +19427,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -19123,7 +19442,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -19131,7 +19450,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -19146,7 +19465,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -19154,7 +19473,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -19169,7 +19488,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -19177,7 +19496,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -19355,7 +19674,7 @@
           {
             "cadence_per_hour": 7.512456,
             "category": "journal_event",
-            "composite_score": 0.384189,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -19363,7 +19682,7 @@
             "model_name": "ShipTargeted",
             "observed_count": 152,
             "score_authority": 0.7,
-            "score_cadence": 0.520943,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -19547,7 +19866,7 @@
           {
             "cadence_per_hour": 0.691937,
             "category": "journal_event",
-            "composite_score": 0.359156,
+            "composite_score": 0.340298,
             "empirical_observed": true,
             "field_presence_rate": 0.214286,
             "has_default": true,
@@ -19555,7 +19874,7 @@
             "model_name": "StartJump",
             "observed_count": 14,
             "score_authority": 0.7,
-            "score_cadence": 0.127923,
+            "score_cadence": 0.033632,
             "score_presence": 0.214286,
             "score_schema": 0.35,
             "type_str": "StarType | None"
@@ -19963,7 +20282,7 @@
           {
             "cadence_per_hour": 0.691937,
             "category": "journal_event",
-            "composite_score": 0.359156,
+            "composite_score": 0.340298,
             "empirical_observed": true,
             "field_presence_rate": 0.214286,
             "has_default": true,
@@ -19971,7 +20290,7 @@
             "model_name": "StartJump",
             "observed_count": 14,
             "score_authority": 0.7,
-            "score_cadence": 0.127923,
+            "score_cadence": 0.033632,
             "score_presence": 0.214286,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -20005,7 +20324,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -20013,7 +20332,7 @@
           "model_name": "LoadGame",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -20028,7 +20347,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -20036,7 +20355,7 @@
           "model_name": "LoadGame",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -20072,7 +20391,7 @@
           {
             "cadence_per_hour": 0.444816,
             "category": "journal_event",
-            "composite_score": 0.325681,
+            "composite_score": 0.310125,
             "empirical_observed": true,
             "field_presence_rate": 0.111111,
             "has_default": true,
@@ -20080,7 +20399,7 @@
             "model_name": "Docked",
             "observed_count": 9,
             "score_authority": 0.7,
-            "score_cadence": 0.089514,
+            "score_cadence": 0.011735,
             "score_presence": 0.111111,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -20088,7 +20407,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -20096,7 +20415,7 @@
             "model_name": "Location",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -20898,7 +21217,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.297903,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -20906,7 +21225,7 @@
           "model_name": "Docked",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -21508,7 +21827,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.385833,
+          "composite_score": 0.283992,
           "empirical_observed": true,
           "field_presence_rate": 0.006579,
           "has_default": true,
@@ -21516,7 +21835,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.011735,
           "score_presence": 0.006579,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -21531,7 +21850,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.385833,
+          "composite_score": 0.283992,
           "empirical_observed": true,
           "field_presence_rate": 0.006579,
           "has_default": true,
@@ -21539,7 +21858,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.011735,
           "score_presence": 0.006579,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -21554,7 +21873,7 @@
         "primary": {
           "cadence_per_hour": 7.512456,
           "category": "journal_event",
-          "composite_score": 0.385833,
+          "composite_score": 0.283992,
           "empirical_observed": true,
           "field_presence_rate": 0.006579,
           "has_default": true,
@@ -21562,7 +21881,7 @@
           "model_name": "ShipTargeted",
           "observed_count": 152,
           "score_authority": 0.7,
-          "score_cadence": 0.520943,
+          "score_cadence": 0.011735,
           "score_presence": 0.006579,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -22812,7 +23131,7 @@
           {
             "cadence_per_hour": 0.691937,
             "category": "journal_event",
-            "composite_score": 0.359156,
+            "composite_score": 0.340298,
             "empirical_observed": true,
             "field_presence_rate": 0.214286,
             "has_default": true,
@@ -22820,7 +23139,7 @@
             "model_name": "StartJump",
             "observed_count": 14,
             "score_authority": 0.7,
-            "score_cadence": 0.127923,
+            "score_cadence": 0.033632,
             "score_presence": 0.214286,
             "score_schema": 0.35,
             "type_str": "int | None"
@@ -23510,7 +23829,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -23518,7 +23837,7 @@
           "model_name": "Statistics",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "StatisticsTG_ENCOUNTERS | None"
@@ -23547,7 +23866,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -23555,7 +23874,7 @@
             "model_name": "MissionAccepted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -23563,7 +23882,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -23571,7 +23890,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -23666,7 +23985,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -23674,7 +23993,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -23685,7 +24004,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -23693,7 +24012,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -23706,7 +24025,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -23714,7 +24033,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -23725,7 +24044,7 @@
         "primary": {
           "cadence_per_hour": 0.098848,
           "category": "journal_event",
-          "composite_score": 0.284586,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -23733,7 +24052,7 @@
           "model_name": "MissionAccepted",
           "observed_count": 2,
           "score_authority": 0.7,
-          "score_cadence": 0.02293,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -23746,7 +24065,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -23754,7 +24073,7 @@
             "model_name": "MissionAccepted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -23762,7 +24081,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -23770,7 +24089,7 @@
             "model_name": "MissionCompleted",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -23781,7 +24100,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.520125,
+          "composite_score": 0.518432,
           "empirical_observed": true,
           "field_presence_rate": 0.888889,
           "has_default": true,
@@ -23789,7 +24108,7 @@
           "model_name": "Bounty",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.081047,
           "score_presence": 0.888889,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -24230,22 +24549,39 @@
         "state_path": "*unmapped*"
       },
       "Temperature": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
+        "candidate_count": 2,
+        "fallbacks": [
+          {
+            "cadence_per_hour": 49.572324,
+            "category": "snapshot_model",
+            "composite_score": 0.3175,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
+            "has_default": true,
+            "is_nullable": true,
+            "model_name": "Status",
+            "observed_count": 1003,
+            "score_authority": 0.85,
+            "score_cadence": 0.0,
+            "score_presence": 0.0,
+            "score_schema": 0.35,
+            "type_str": "float | None"
+          }
+        ],
+        "observed_writer_count": 2,
         "override_applied": false,
         "primary": {
           "cadence_per_hour": 49.572324,
-          "category": "snapshot_model",
-          "composite_score": 0.508379,
+          "category": "status_telemetry",
+          "composite_score": 0.355,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "Status",
+          "model_name": "StatusTelemetry",
           "observed_count": 1003,
-          "score_authority": 0.85,
-          "score_cadence": 0.954397,
+          "score_authority": 1.0,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "float | None"
@@ -24258,7 +24594,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -24266,7 +24602,7 @@
             "model_name": "Location",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "LocationThargoidWar | None"
@@ -24277,7 +24613,7 @@
         "primary": {
           "cadence_per_hour": 0.148272,
           "category": "journal_event",
-          "composite_score": 0.286726,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -24285,7 +24621,7 @@
           "model_name": "FSDJump",
           "observed_count": 3,
           "score_authority": 0.7,
-          "score_cadence": 0.033632,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "FSDJumpThargoidWar | None"
@@ -24323,7 +24659,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -24331,7 +24667,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "int | None"
@@ -24369,7 +24705,7 @@
         "primary": {
           "cadence_per_hour": 15.618,
           "category": "journal_event",
-          "composite_score": 0.416734,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -24377,7 +24713,7 @@
           "model_name": "FSSSignalDiscovered",
           "observed_count": 316,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "float | int | None"
@@ -25544,7 +25880,7 @@
           {
             "cadence_per_hour": 0.593089,
             "category": "journal_event",
-            "composite_score": 0.385989,
+            "composite_score": 0.37211,
             "empirical_observed": true,
             "field_presence_rate": 0.333333,
             "has_default": true,
@@ -25552,7 +25888,7 @@
             "model_name": "SupercruiseDestinationDrop",
             "observed_count": 12,
             "score_authority": 0.7,
-            "score_cadence": 0.113279,
+            "score_cadence": 0.043884,
             "score_presence": 0.333333,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -25605,18 +25941,18 @@
         "candidate_count": 2,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.0,
+            "cadence_per_hour": 15.618,
             "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
             "has_default": true,
             "is_nullable": true,
-            "model_name": "USSDrop",
-            "observed_count": 0,
+            "model_name": "FSSSignalDiscovered",
+            "observed_count": 316,
             "score_authority": 0.7,
             "score_cadence": 0.0,
-            "score_presence": 0.5,
+            "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
           }
@@ -25624,18 +25960,18 @@
         "observed_writer_count": 1,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 15.618,
+          "cadence_per_hour": 0.0,
           "category": "journal_event",
-          "composite_score": 0.416734,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "FSSSignalDiscovered",
-          "observed_count": 316,
+          "model_name": "USSDrop",
+          "observed_count": 0,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
-          "score_presence": 0.0,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "str | None"
         },
@@ -25645,18 +25981,18 @@
         "candidate_count": 2,
         "fallbacks": [
           {
-            "cadence_per_hour": 0.0,
+            "cadence_per_hour": 15.618,
             "category": "journal_event",
-            "composite_score": 0.405,
-            "empirical_observed": false,
-            "field_presence_rate": null,
+            "composite_score": 0.28,
+            "empirical_observed": true,
+            "field_presence_rate": 0.0,
             "has_default": true,
             "is_nullable": true,
-            "model_name": "USSDrop",
-            "observed_count": 0,
+            "model_name": "FSSSignalDiscovered",
+            "observed_count": 316,
             "score_authority": 0.7,
             "score_cadence": 0.0,
-            "score_presence": 0.5,
+            "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
           }
@@ -25664,18 +26000,18 @@
         "observed_writer_count": 1,
         "override_applied": false,
         "primary": {
-          "cadence_per_hour": 15.618,
+          "cadence_per_hour": 0.0,
           "category": "journal_event",
-          "composite_score": 0.416734,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
+          "composite_score": 0.405,
+          "empirical_observed": false,
+          "field_presence_rate": null,
           "has_default": true,
           "is_nullable": true,
-          "model_name": "FSSSignalDiscovered",
-          "observed_count": 316,
+          "model_name": "USSDrop",
+          "observed_count": 0,
           "score_authority": 0.7,
-          "score_cadence": 0.683671,
-          "score_presence": 0.0,
+          "score_cadence": 0.0,
+          "score_presence": 0.5,
           "score_schema": 0.35,
           "type_str": "str | None"
         },
@@ -25977,7 +26313,7 @@
           {
             "cadence_per_hour": 0.444816,
             "category": "journal_event",
-            "composite_score": 0.297903,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -25985,7 +26321,7 @@
             "model_name": "Bounty",
             "observed_count": 9,
             "score_authority": 0.7,
-            "score_cadence": 0.089514,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -25993,7 +26329,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -26001,7 +26337,7 @@
             "model_name": "FactionKillBond",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "str | None"
@@ -26035,7 +26371,7 @@
         "primary": {
           "cadence_per_hour": 0.148272,
           "category": "journal_event",
-          "composite_score": 0.286726,
+          "composite_score": 0.28,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -26043,7 +26379,7 @@
           "model_name": "CommitCrime",
           "observed_count": 3,
           "score_authority": 0.7,
-          "score_cadence": 0.033632,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "str | None"
@@ -26119,7 +26455,7 @@
           {
             "cadence_per_hour": 0.148272,
             "category": "journal_event",
-            "composite_score": 0.286726,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -26127,7 +26463,7 @@
             "model_name": "FSDJump",
             "observed_count": 3,
             "score_authority": 0.7,
-            "score_cadence": 0.033632,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "bool | None"
@@ -26135,7 +26471,7 @@
           {
             "cadence_per_hour": 0.098848,
             "category": "journal_event",
-            "composite_score": 0.284586,
+            "composite_score": 0.28,
             "empirical_observed": true,
             "field_presence_rate": 0.0,
             "has_default": true,
@@ -26143,7 +26479,7 @@
             "model_name": "Location",
             "observed_count": 2,
             "score_authority": 0.7,
-            "score_cadence": 0.02293,
+            "score_cadence": 0.0,
             "score_presence": 0.0,
             "score_schema": 0.35,
             "type_str": "bool | None"
@@ -26154,7 +26490,7 @@
         "primary": {
           "cadence_per_hour": 0.444816,
           "category": "journal_event",
-          "composite_score": 0.325681,
+          "composite_score": 0.310125,
           "empirical_observed": true,
           "field_presence_rate": 0.111111,
           "has_default": true,
@@ -26162,7 +26498,7 @@
           "model_name": "Docked",
           "observed_count": 9,
           "score_authority": 0.7,
-          "score_cadence": 0.089514,
+          "score_cadence": 0.011735,
           "score_presence": 0.111111,
           "score_schema": 0.35,
           "type_str": "bool | None"
@@ -26386,75 +26722,6 @@
         },
         "state_path": "*unmapped*"
       },
-      "additional_fields": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.650879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.7,
-          "type_str": "dict[str, object]"
-        },
-        "state_path": "*unmapped*"
-      },
-      "altitude": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.549369,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "body_name": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.549369,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
-          "score_schema": 0.35,
-          "type_str": "str | None"
-        },
-        "state_path": "*unmapped*"
-      },
       "build": {
         "candidate_count": 2,
         "fallbacks": [
@@ -26495,29 +26762,6 @@
         },
         "state_path": "*unmapped*"
       },
-      "cargo": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.899882,
-          "empirical_observed": true,
-          "field_presence_rate": 0.996012,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.996012,
-          "score_schema": 0.7,
-          "type_str": "int"
-        },
-        "state_path": "*unmapped*"
-      },
       "coordinates": {
         "candidate_count": 1,
         "fallbacks": [],
@@ -26526,7 +26770,7 @@
         "primary": {
           "cadence_per_hour": 49.572324,
           "category": "status_telemetry",
-          "composite_score": 0.545879,
+          "composite_score": 0.355,
           "empirical_observed": true,
           "field_presence_rate": 0.0,
           "has_default": true,
@@ -26534,125 +26778,10 @@
           "model_name": "StatusTelemetry",
           "observed_count": 1003,
           "score_authority": 1.0,
-          "score_cadence": 0.954397,
+          "score_cadence": 0.0,
           "score_presence": 0.0,
           "score_schema": 0.35,
           "type_str": "Coordinates3D | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "firegroup": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.899882,
-          "empirical_observed": true,
-          "field_presence_rate": 0.996012,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.996012,
-          "score_schema": 0.7,
-          "type_str": "int"
-        },
-        "state_path": "*unmapped*"
-      },
-      "flags": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.900879,
-          "empirical_observed": true,
-          "field_presence_rate": 1.0,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 1.0,
-          "score_schema": 0.7,
-          "type_str": "StatusFlags"
-        },
-        "state_path": "*unmapped*"
-      },
-      "flags2": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.899882,
-          "empirical_observed": true,
-          "field_presence_rate": 0.996012,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.996012,
-          "score_schema": 0.7,
-          "type_str": "StatusFlags2"
-        },
-        "state_path": "*unmapped*"
-      },
-      "fuel_main": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.650879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.7,
-          "type_str": "float"
-        },
-        "state_path": "*unmapped*"
-      },
-      "fuel_reservoir": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.650879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.7,
-          "type_str": "float"
         },
         "state_path": "*unmapped*"
       },
@@ -26696,98 +26825,6 @@
         },
         "state_path": "*unmapped*"
       },
-      "gravity": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.545879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "gui_focus": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.899882,
-          "empirical_observed": true,
-          "field_presence_rate": 0.996012,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.996012,
-          "score_schema": 0.7,
-          "type_str": "int"
-        },
-        "state_path": "*unmapped*"
-      },
-      "heading": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.549369,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "health": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.545879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
       "language": {
         "candidate_count": 2,
         "fallbacks": [
@@ -26828,98 +26865,6 @@
         },
         "state_path": "*unmapped*"
       },
-      "latitude": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.549369,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "legal_state": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.899882,
-          "empirical_observed": true,
-          "field_presence_rate": 0.996012,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.996012,
-          "score_schema": 0.7,
-          "type_str": "str"
-        },
-        "state_path": "*unmapped*"
-      },
-      "longitude": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.549369,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "oxygen": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.545879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
       "part": {
         "candidate_count": 1,
         "fallbacks": [],
@@ -26942,109 +26887,17 @@
           "type_str": "float | int | None"
         },
         "state_path": "*unmapped*"
-      },
-      "pips": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.899882,
-          "empirical_observed": true,
-          "field_presence_rate": 0.996012,
-          "has_default": true,
-          "is_nullable": false,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.996012,
-          "score_schema": 0.7,
-          "type_str": "tuple[int, int, int]"
-        },
-        "state_path": "*unmapped*"
-      },
-      "planet_radius": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.549369,
-          "empirical_observed": true,
-          "field_presence_rate": 0.013958,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.013958,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "selected_weapon": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.545879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.35,
-          "type_str": "str | None"
-        },
-        "state_path": "*unmapped*"
-      },
-      "temperature": {
-        "candidate_count": 1,
-        "fallbacks": [],
-        "observed_writer_count": 1,
-        "override_applied": false,
-        "primary": {
-          "cadence_per_hour": 49.572324,
-          "category": "status_telemetry",
-          "composite_score": 0.545879,
-          "empirical_observed": true,
-          "field_presence_rate": 0.0,
-          "has_default": true,
-          "is_nullable": true,
-          "model_name": "StatusTelemetry",
-          "observed_count": 1003,
-          "score_authority": 1.0,
-          "score_cadence": 0.954397,
-          "score_presence": 0.0,
-          "score_schema": 0.35,
-          "type_str": "float | None"
-        },
-        "state_path": "*unmapped*"
       }
     },
     "summary": {
-      "empirically_backed_properties": 302,
-      "ignored_properties": 0,
+      "empirically_backed_properties": 281,
+      "ignored_properties": 1,
       "mapped_properties": 0,
-      "multi_writer_properties": 242,
+      "multi_writer_properties": 256,
       "overrides_applied": 0,
-      "single_writer_properties": 316,
-      "total_ranked_properties": 558,
-      "unmapped_properties": 558,
+      "single_writer_properties": 281,
+      "total_ranked_properties": 537,
+      "unmapped_properties": 537,
       "unobserved_only_properties": 256
     }
   },

@@ -15,14 +15,14 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 
 | Metric | Count |
 | :--- | ---: |
-| `empirically_backed_properties` | 302 |
-| `ignored_properties` | 0 |
+| `empirically_backed_properties` | 281 |
+| `ignored_properties` | 1 |
 | `mapped_properties` | 0 |
-| `multi_writer_properties` | 242 |
+| `multi_writer_properties` | 256 |
 | `overrides_applied` | 0 |
-| `single_writer_properties` | 316 |
-| `total_ranked_properties` | 558 |
-| `unmapped_properties` | 558 |
+| `single_writer_properties` | 281 |
+| `total_ranked_properties` | 537 |
+| `unmapped_properties` | 537 |
 | `unobserved_only_properties` | 256 |
 
 ## Property Rankings
@@ -31,12 +31,12 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | :--- | :--- | ---: | :---: | :--- | :--- |
 | `Abandoned` | `EjectCargo` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Active` | `Missions` | 0.5346 | yes | *(none)* | `*unmapped*` |
-| `ActiveFine` | `Docked` | 0.2979 | yes | *(none)* | `*unmapped*` |
+| `ActiveFine` | `Docked` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Added` | `BackpackChange` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `AllFines` | `PayBounties` | 0.4050 | no | `PayFines` | `*unmapped*` |
 | `Alliance` | `Reputation` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `AllowNotorious` | `CarrierStats` | 0.5388 | yes | `CarrierDockingPermission` | `*unmapped*` |
-| `Altitude` | `Status` | 0.5119 | yes | `Screenshot` | `*unmapped*` |
+| `Altitude` | `Screenshot` | 0.4050 | no | `StatusTelemetry`, `Status` | `*unmapped*` |
 | `Amount` | `RefuelAll` | 0.5479 | yes | `RedeemVoucher`, `CarrierDepositFuel`, `ColonisationContributionResource`, `NpcCrewPaidWage`, `PayBounties`, +4 more | `*unmapped*` |
 | `ApplyExperimentalEffect` | `EngineerCraft` | 0.4050 | no | `EngineerLegacyConvert` | `*unmapped*` |
 | `AscendingNode` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
@@ -45,7 +45,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `AwardingFaction` | `FactionKillBond` | 0.5346 | yes | `CapShipBond` | `*unmapped*` |
 | `AwardingFaction_Localised` | `CapShipBond` | 0.4050 | no | `FactionKillBond` | `*unmapped*` |
 | `AxialTilt` | `ScanBody` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Balance` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
+| `Balance` | `Status` | 0.7572 | yes | *(none)* | `*unmapped*` |
 | `Bank_Account` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Bankrupt` | `Resurrect` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `BaseValue` | `MultiSellExplorationData` | 0.4050 | no | `SellExplorationData` | `*unmapped*` |
@@ -58,14 +58,14 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Body` | `SupercruiseExit` | 0.5541 | yes | `FSDJump`, `Location`, `CarrierJump`, `CarrierJumpRequest`, `ApproachBody`, +9 more | `*unmapped*` |
 | `BodyCount` | `FSSDiscoveryScan` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `BodyID` | `SupercruiseExit` | 0.5541 | yes | `CarrierLocation`, `ScanBaryCentre`, `FSDJump`, `Location`, `CarrierJump`, +14 more | `*unmapped*` |
-| `BodyName` | `Status` | 0.5119 | yes | `ApproachSettlement`, `FSSBodySignals`, `SAAScanComplete`, `SAASignalsFound`, `ScanBody` | `*unmapped*` |
+| `BodyName` | `ApproachSettlement` | 0.4050 | no | `FSSBodySignals`, `SAAScanComplete`, `SAASignalsFound`, `ScanBody`, `StatusTelemetry`, +1 more | `*unmapped*` |
 | `BodyType` | `SupercruiseExit` | 0.5541 | yes | `FSDJump`, `Location`, `CarrierJump` | `*unmapped*` |
-| `Body_Localised` | `Location` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `Body_Localised` | `Location` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Bonus` | `MultiSellExplorationData` | 0.4050 | no | `SellExplorationData` | `*unmapped*` |
-| `BoostUsed` | `FSDJump` | 0.2867 | yes | *(none)* | `*unmapped*` |
+| `BoostUsed` | `FSDJump` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `BoostValue` | `JetConeBoost` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `BoughtAtMarket` | `CarrierBuy` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Bounty` | `CrimeVictim` | 0.4050 | no | `ShipTargeted`, `CommitCrime` | `*unmapped*` |
+| `Bounty` | `CrimeVictim` | 0.4050 | no | `CommitCrime`, `ShipTargeted` | `*unmapped*` |
 | `BrokerPercentage` | `PayBounties` | 0.4050 | no | `PayFines`, `PayLegacyFines`, `RedeemVoucher` | `*unmapped*` |
 | `BrokerType` | `TechnologyBroker` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `BundleID` | `ShipyardRedeem` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -77,12 +77,12 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Callsign` | `CarrierStats` | 0.5388 | yes | `CarrierBuy`, `CarrierNameChange` | `*unmapped*` |
 | `CancelTrade` | `CarrierTradeOrder` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Captain` | `JoinACrew` | 0.4050 | no | `QuitACrew` | `*unmapped*` |
-| `Cargo` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
+| `Cargo` | `StatusTelemetry` | 0.8997 | yes | `Status` | `*unmapped*` |
 | `CargoCapacity` | `Loadout` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `CargoType` | `CargoDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `CargoType_Localised` | `CargoDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `CarrierBalance` | `CarrierBankTransfer` | 0.4050 | no | `CarrierFinance` | `*unmapped*` |
-| `CarrierDockingAccess` | `Market` | 0.3221 | yes | *(none)* | `*unmapped*` |
+| `CarrierDockingAccess` | `Market` | 0.3175 | yes | *(none)* | `*unmapped*` |
 | `CarrierID` | `CarrierLocation` | 0.5407 | yes | `CarrierStats`, `CarrierJumpRequest`, `FCMaterials`, `CarrierBankTransfer`, `CarrierBuy`, +9 more | `*unmapped*` |
 | `CarrierName` | `FCMaterials` | 0.4425 | no | *(none)* | `*unmapped*` |
 | `CarrierType` | `CarrierLocation` | 0.5407 | yes | `CarrierStats`, `CarrierJumpRequest`, `CarrierBankTransfer`, `CarrierBuy`, `CarrierCrewServices`, +7 more | `*unmapped*` |
@@ -90,18 +90,18 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Category_Localised` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Channel` | `ReceiveText` | 0.6238 | yes | *(none)* | `*unmapped*` |
 | `Class` | `BuyWeapon` | 0.4050 | no | `LoadoutEquipModule`, `SellWeapon`, `UpgradeSuit`, `UpgradeWeapon` | `*unmapped*` |
-| `CockpitBreach` | `Docked` | 0.2979 | yes | *(none)* | `*unmapped*` |
+| `CockpitBreach` | `Docked` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `CockpitRepaired` | `RepairDrone` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Combat` | `Progress` | 0.5346 | yes | `Rank`, `Statistics`, `Promotion` | `*unmapped*` |
 | `CombatRank` | `CrewHire` | 0.4050 | no | `Interdicted`, `Interdiction`, `PVPKill` | `*unmapped*` |
 | `Commander` | `LoadGame` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Commodities` | `TechnologyBroker` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Commodity` | `CarrierTradeOrder` | 0.4050 | no | `EngineerContribution`, `MissionAccepted`, `MissionCompleted` | `*unmapped*` |
-| `CommodityReward` | `MissionCompleted` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `CommodityReward` | `MissionCompleted` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Commodity_Localised` | `CarrierTradeOrder` | 0.4050 | no | `EngineerContribution`, `MissionAccepted`, `MissionCompleted` | `*unmapped*` |
 | `Complete` | `Missions` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Components` | `ShipLocker` | 0.6198 | yes | `Backpack` | `*unmapped*` |
-| `Conflicts` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
+| `Conflicts` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
 | `ConstructionComplete` | `ColonisationConstructionDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `ConstructionFailed` | `ColonisationConstructionDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `ConstructionProgress` | `ColonisationConstructionDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -109,7 +109,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Content` | `ProspectedAsteroid` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Content_Localised` | `ProspectedAsteroid` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Contributions` | `ColonisationContribution` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `ControllingPower` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
+| `ControllingPower` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
 | `CorrosionRepaired` | `RepairDrone` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Cost` | `RefuelAll` | 0.5479 | yes | `BuyAmmo`, `RepairAll`, `Repair`, `BookDropship`, `BookTaxi`, +11 more | `*unmapped*` |
 | `Count` | `Cargo` | 0.5782 | yes | `MaterialCollected`, `BuyDrones`, `CargoDepot`, `CollectItems`, `DropItems`, +16 more | `*unmapped*` |
@@ -124,13 +124,13 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `CurrentGoals` | `CommunityGoal` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `CurrentRank` | `SquadronStartup` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `CurrentRankName` | `SquadronStartup` | 0.5346 | yes | *(none)* | `*unmapped*` |
-| `CurrentRankName_Localised` | `SquadronStartup` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `CurrentRankName_Localised` | `SquadronStartup` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Data` | `ShipLocker` | 0.6198 | yes | `Backpack` | `*unmapped*` |
 | `DepartureTime` | `CarrierJumpRequest` | 0.5323 | yes | *(none)* | `*unmapped*` |
 | `Deposit` | `CarrierBankTransfer` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Destination` | `Status` | 0.7404 | yes | *(none)* | `*unmapped*` |
+| `Destination` | `Status` | 0.7369 | yes | *(none)* | `*unmapped*` |
 | `DestinationLocation` | `BookDropship` | 0.4050 | no | `BookTaxi` | `*unmapped*` |
-| `DestinationSettlement` | `MissionAccepted` | 0.2846 | yes | `MissionCompleted` | `*unmapped*` |
+| `DestinationSettlement` | `MissionAccepted` | 0.2800 | yes | `MissionCompleted` | `*unmapped*` |
 | `DestinationStation` | `MissionAccepted` | 0.5346 | yes | `MissionCompleted` | `*unmapped*` |
 | `DestinationSystem` | `MissionAccepted` | 0.5346 | yes | `MissionCompleted`, `BookDropship`, `BookTaxi` | `*unmapped*` |
 | `Discovered` | `MultiSellExplorationData` | 0.4050 | no | `SellExplorationData` | `*unmapped*` |
@@ -140,8 +140,8 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `DistanceFromArrivalLS` | `ScanBody` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Docked` | `Location` | 0.5346 | yes | `CarrierJump` | `*unmapped*` |
 | `DockingAccess` | `CarrierStats` | 0.5388 | yes | `CarrierDockingPermission` | `*unmapped*` |
-| `Donated` | `MissionCompleted` | 0.2846 | yes | *(none)* | `*unmapped*` |
-| `Donation` | `MissionAccepted` | 0.2846 | yes | `MissionCompleted` | `*unmapped*` |
+| `Donated` | `MissionCompleted` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `Donation` | `MissionAccepted` | 0.2800 | yes | `MissionCompleted` | `*unmapped*` |
 | `Eccentricity` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
 | `EfficiencyTarget` | `SAAScanComplete` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Empire` | `Progress` | 0.5346 | yes | `Rank`, `Reputation`, `Promotion` | `*unmapped*` |
@@ -162,7 +162,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Explore` | `Progress` | 0.5346 | yes | `Rank`, `Promotion` | `*unmapped*` |
 | `FID` | `Commander` | 0.5346 | yes | `LoadGame`, `ClearSavedGame`, `NewCommander` | `*unmapped*` |
 | `FLEETCARRIER` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
-| `Faction` | `ShipTargeted` | 0.5783 | yes | `MissionAccepted`, `MissionCompleted`, `CrewHire`, `EngineerContribution`, `Interdicted`, +6 more | `*unmapped*` |
+| `Faction` | `ShipTargeted` | 0.5676 | yes | `MissionAccepted`, `MissionCompleted`, `CrewHire`, `EngineerContribution`, `Interdicted`, +6 more | `*unmapped*` |
 | `FactionEffects` | `MissionCompleted` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Faction_Localised` | `PayBounties` | 0.4050 | no | `PayFines`, `Bounty` | `*unmapped*` |
 | `Factions` | `FSDJump` | 0.5367 | yes | `Location`, `CarrierJump`, `RedeemVoucher` | `*unmapped*` |
@@ -172,40 +172,40 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Filename` | `Screenshot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Finance` | `CarrierStats` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `Fine` | `CrimeVictim` | 0.4050 | no | `MissionAbandoned`, `MissionFailed`, `CommitCrime` | `*unmapped*` |
-| `FireGroup` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
-| `Flags` | `Status` | 0.7584 | yes | *(none)* | `*unmapped*` |
-| `Flags2` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
+| `FireGroup` | `StatusTelemetry` | 0.8997 | yes | `Status` | `*unmapped*` |
+| `Flags` | `StatusTelemetry` | 0.9009 | yes | `Status` | `*unmapped*` |
+| `Flags2` | `StatusTelemetry` | 0.8997 | yes | `Status` | `*unmapped*` |
 | `From` | `ReceiveText` | 0.6238 | yes | *(none)* | `*unmapped*` |
 | `FromItem` | `ModuleSwap` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `FromItem_Localised` | `ModuleSwap` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `FromPower` | `PowerplayDefect` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `FromSlot` | `ModuleSwap` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `From_Localised` | `ReceiveText` | 0.5398 | yes | *(none)* | `*unmapped*` |
-| `Fuel` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
+| `From_Localised` | `ReceiveText` | 0.5233 | yes | *(none)* | `*unmapped*` |
+| `Fuel` | `Status` | 0.7572 | yes | *(none)* | `*unmapped*` |
 | `FuelCapacity` | `Loadout` | 0.5388 | yes | `LoadGame` | `*unmapped*` |
 | `FuelLevel` | `CarrierStats` | 0.5388 | yes | `FSDJump`, `LoadGame` | `*unmapped*` |
-| `FuelMain` | `ReservoirReplenished` | 0.5407 | yes | *(none)* | `*unmapped*` |
-| `FuelReservoir` | `ReservoirReplenished` | 0.5407 | yes | *(none)* | `*unmapped*` |
+| `FuelMain` | `StatusTelemetry` | 0.8997 | yes | `ReservoirReplenished` | `*unmapped*` |
+| `FuelReservoir` | `StatusTelemetry` | 0.8997 | yes | `ReservoirReplenished` | `*unmapped*` |
 | `FuelUsed` | `FSDJump` | 0.5367 | yes | *(none)* | `*unmapped*` |
 | `FullyRepaired` | `AfmuRepairs` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `GameMode` | `GameModeChange` | 0.6396 | yes | `LoadGame` | `*unmapped*` |
 | `Genus` | `ScanOrganic` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Genus_Localised` | `ScanOrganic` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Genuses` | `SAASignalsFound` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Gravity` | `Status` | 0.5084 | yes | *(none)* | `*unmapped*` |
-| `Group` | `LoadGame` | 0.2846 | yes | *(none)* | `*unmapped*` |
-| `GuiFocus` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
-| `Heading` | `Status` | 0.5119 | yes | `Screenshot` | `*unmapped*` |
-| `Health` | `HullDamage` | 0.5323 | yes | `Status`, `AfmuRepairs` | `*unmapped*` |
+| `Gravity` | `StatusTelemetry` | 0.3550 | yes | `Status` | `*unmapped*` |
+| `Group` | `LoadGame` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `GuiFocus` | `StatusTelemetry` | 0.8997 | yes | `Status` | `*unmapped*` |
+| `Heading` | `Screenshot` | 0.4050 | no | `StatusTelemetry`, `Status` | `*unmapped*` |
+| `Health` | `HullDamage` | 0.5323 | yes | `AfmuRepairs`, `StatusTelemetry`, `Status` | `*unmapped*` |
 | `Height` | `Screenshot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Horizons` | `LoadGame` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Hot` | `ModuleRetrieve` | 0.4050 | no | `ModuleStore`, `Loadout` | `*unmapped*` |
-| `HullHealth` | `ShipTargeted` | 0.5733 | yes | `Loadout` | `*unmapped*` |
+| `HullHealth` | `ShipTargeted` | 0.5616 | yes | `Loadout` | `*unmapped*` |
 | `HullRepaired` | `RepairDrone` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `HullValue` | `Loadout` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `ID` | `Disembark` | 0.4050 | no | `DockFighter`, `DockSRV`, `Embark`, `FighterDestroyed`, `FighterRebuilt`, +4 more | `*unmapped*` |
 | `IllegalGoods` | `MarketSell` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `InSRV` | `Location` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `InSRV` | `Location` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Independent` | `Reputation` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Influence` | `MissionAccepted` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Ingredients` | `EngineerCraft` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -217,9 +217,9 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `IsNewEntry` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `IsPlayer` | `EscapeInterdiction` | 0.4050 | no | `Interdicted`, `Interdiction` | `*unmapped*` |
 | `IsPreview` | `EngineerLegacyConvert` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `IsStation` | `FSSSignalDiscovered` | 0.6201 | yes | *(none)* | `*unmapped*` |
-| `Item` | `Repair` | 0.2823 | yes | *(none)* | `*unmapped*` |
-| `Item_Localised` | `Repair` | 0.2823 | yes | *(none)* | `*unmapped*` |
+| `IsStation` | `FSSSignalDiscovered` | 0.6107 | yes | *(none)* | `*unmapped*` |
+| `Item` | `Repair` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `Item_Localised` | `Repair` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Items` | `ShipLocker` | 0.6198 | yes | `Backpack`, `Repair`, `MassModuleStore`, `StoredModules` | `*unmapped*` |
 | `ItemsCollected` | `CargoDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `ItemsDelivered` | `CargoDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -228,16 +228,16 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `JumpRangeCurr` | `CarrierStats` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `JumpRangeMax` | `CarrierStats` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `JumpType` | `StartJump` | 0.5556 | yes | *(none)* | `*unmapped*` |
-| `KillCount` | `MissionAccepted` | 0.2846 | yes | `MissionCompleted` | `*unmapped*` |
+| `KillCount` | `MissionAccepted` | 0.2800 | yes | `MissionCompleted` | `*unmapped*` |
 | `KillerName` | `Died` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `KillerName_Localised` | `Died` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `KillerRank` | `Died` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `KillerShip` | `Died` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `LandingPad` | `DockingGranted` | 0.5479 | yes | *(none)* | `*unmapped*` |
 | `LandingPads` | `Docked` | 0.5479 | yes | `DockingRequested` | `*unmapped*` |
-| `Latitude` | `Status` | 0.5119 | yes | `ApproachSettlement`, `CodexEntry`, `Liftoff`, `Screenshot`, `Touchdown`, +1 more | `*unmapped*` |
-| `LegalState` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
-| `LegalStatus` | `ShipTargeted` | 0.5733 | yes | *(none)* | `*unmapped*` |
+| `Latitude` | `ApproachSettlement` | 0.4050 | no | `CodexEntry`, `Liftoff`, `Screenshot`, `Touchdown`, `StatusTelemetry`, +2 more | `*unmapped*` |
+| `LegalState` | `StatusTelemetry` | 0.8997 | yes | `Status` | `*unmapped*` |
+| `LegalStatus` | `ShipTargeted` | 0.5616 | yes | *(none)* | `*unmapped*` |
 | `Level` | `EngineerApply` | 0.4050 | no | `EngineerCraft`, `EngineerLegacyConvert`, `ModuleRetrieve`, `ModuleStore` | `*unmapped*` |
 | `Loadout` | `FighterRebuilt` | 0.4050 | no | `LaunchFighter`, `LaunchSRV`, `RestockVehicle` | `*unmapped*` |
 | `LoadoutID` | `CreateSuitLoadout` | 0.4050 | no | `DeleteSuitLoadout`, `LoadoutEquipModule`, `RenameSuitLoadout`, `SuitLoadout`, `SwitchSuitLoadout` | `*unmapped*` |
@@ -245,7 +245,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Loan` | `LoadGame` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `LocalisedName` | `MissionAccepted` | 0.5346 | yes | `MissionCompleted`, `MissionAbandoned`, `MissionFailed`, `MissionRedirected` | `*unmapped*` |
 | `Location` | `CarrierBuy` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Longitude` | `Status` | 0.5119 | yes | `ApproachSettlement`, `CodexEntry`, `Liftoff`, `Screenshot`, `Touchdown`, +1 more | `*unmapped*` |
+| `Longitude` | `ApproachSettlement` | 0.4050 | no | `CodexEntry`, `Liftoff`, `Screenshot`, `Touchdown`, `StatusTelemetry`, +2 more | `*unmapped*` |
 | `Manifest` | `Passengers` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Manufactured` | `Materials` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `MarketID` | `Shipyard` | 0.5782 | yes | `Market`, `Outfitting`, `Docked`, `DockingGranted`, `DockingRequested`, +40 more | `*unmapped*` |
@@ -254,7 +254,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Material_Localised` | `EngineerContribution` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Material_Trader_Stats` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Materials` | `ProspectedAsteroid` | 0.4050 | no | `Synthesis`, `TechnologyBroker` | `*unmapped*` |
-| `MaterialsReward` | `MissionCompleted` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `MaterialsReward` | `MissionCompleted` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `MaxJumpRange` | `Loadout` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `MeanAnomaly` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
 | `Merits` | `Powerplay` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -298,11 +298,11 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `OldRank` | `SquadronDemotion` | 0.4050 | no | `SquadronPromotion` | `*unmapped*` |
 | `OldRankName` | `SquadronDemotion` | 0.4050 | no | `SquadronPromotion` | `*unmapped*` |
 | `OnCrime` | `EndCrewSession` | 0.4050 | no | `KickCrewMember` | `*unmapped*` |
-| `OnFoot` | `Location` | 0.2846 | yes | `CarrierJump` | `*unmapped*` |
+| `OnFoot` | `CarrierJump` | 0.2800 | yes | `Location` | `*unmapped*` |
 | `OnPlanet` | `Disembark` | 0.4050 | no | `DropshipDeploy`, `Embark`, `Liftoff`, `Touchdown` | `*unmapped*` |
 | `OnStation` | `Disembark` | 0.4050 | no | `DropshipDeploy`, `Embark`, `Liftoff`, `Touchdown` | `*unmapped*` |
 | `Operation` | `CarrierCrewServices` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `OpposingPower` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
+| `OpposingPower` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Option` | `Resurrect` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `OrbitalInclination` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
 | `OrbitalPeriod` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
@@ -310,41 +310,41 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `OuterRad` | `Ring` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Override` | `EngineerApply` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `OwnerID` | `CollectItems` | 0.4050 | no | `DropItems` | `*unmapped*` |
-| `Oxygen` | `Status` | 0.5084 | yes | *(none)* | `*unmapped*` |
+| `Oxygen` | `StatusTelemetry` | 0.3550 | yes | `Status` | `*unmapped*` |
 | `PackTheme` | `CarrierModulePackBase` | 0.4050 | no | `CarrierShipPackBase`, `Pack` | `*unmapped*` |
 | `PackTier` | `CarrierModulePackBase` | 0.4050 | no | `CarrierShipPackBase`, `Pack` | `*unmapped*` |
 | `Package` | `NewCommander` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Paid` | `MaterialTrade` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Parents` | `ScanBody` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Part` | `Continued` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `PassengerCount` | `MissionAccepted` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `PassengerCount` | `MissionAccepted` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `PassengerMission` | `Mission` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `PassengerType` | `MissionAccepted` | 0.2846 | yes | *(none)* | `*unmapped*` |
-| `PassengerVIPs` | `MissionAccepted` | 0.2846 | yes | *(none)* | `*unmapped*` |
-| `PassengerWanted` | `MissionAccepted` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `PassengerType` | `MissionAccepted` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `PassengerVIPs` | `MissionAccepted` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `PassengerWanted` | `MissionAccepted` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Passengers` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `PayeeFaction` | `DatalinkVoucher` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Payment` | `ColonisationConstructionResource` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `PendingDecommission` | `CarrierStats` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `Periapsis` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
-| `PermitsAwarded` | `MissionCompleted` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `PermitsAwarded` | `MissionCompleted` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `PilotName` | `Bounty` | 0.5479 | yes | `ShipTargeted` | `*unmapped*` |
 | `PilotName_Localised` | `Bounty` | 0.5479 | yes | `ShipTargeted` | `*unmapped*` |
-| `PilotRank` | `ShipTargeted` | 0.5059 | yes | *(none)* | `*unmapped*` |
-| `Pips` | `Status` | 0.7574 | yes | *(none)* | `*unmapped*` |
-| `PlanetRadius` | `Status` | 0.5119 | yes | *(none)* | `*unmapped*` |
+| `PilotRank` | `ShipTargeted` | 0.4766 | yes | *(none)* | `*unmapped*` |
+| `Pips` | `StatusTelemetry` | 0.8997 | yes | `Status` | `*unmapped*` |
+| `PlanetRadius` | `StatusTelemetry` | 0.3841 | yes | `Status` | `*unmapped*` |
 | `PlayerBalance` | `CarrierBankTransfer` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `PlayerControlled` | `LaunchFighter` | 0.4050 | no | `LaunchSRV`, `Liftoff`, `Touchdown` | `*unmapped*` |
 | `PlayerPilot` | `HullDamage` | 0.5323 | yes | *(none)* | `*unmapped*` |
 | `Population` | `FSDJump` | 0.5367 | yes | `Location`, `CarrierJump` | `*unmapped*` |
 | `Power` | `Interdicted` | 0.4050 | no | `Interdiction`, `Powerplay`, `PowerplayCollect`, `PowerplayDeliver`, `PowerplayFastTrack`, +8 more | `*unmapped*` |
-| `PowerplayConflictProgress` | `FSDJump` | 0.2867 | yes | `Location`, `CarrierJump` | `*unmapped*` |
+| `PowerplayConflictProgress` | `CarrierJump` | 0.2800 | yes | `FSDJump`, `Location` | `*unmapped*` |
 | `PowerplayOrigin` | `EjectCargo` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `PowerplayState` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
-| `PowerplayStateControlProgress` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
-| `PowerplayStateReinforcement` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
-| `PowerplayStateUndermining` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
-| `Powers` | `Location` | 0.5346 | yes | `FSDJump`, `CarrierJump` | `*unmapped*` |
+| `PowerplayState` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
+| `PowerplayStateControlProgress` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
+| `PowerplayStateReinforcement` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
+| `PowerplayStateUndermining` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
+| `Powers` | `Location` | 0.5346 | yes | `CarrierJump`, `FSDJump` | `*unmapped*` |
 | `Price` | `BuySuit` | 0.4050 | no | `BuyWeapon`, `CarrierBuy`, `CarrierTradeOrder`, `NewBuyMicroResources`, `OldBuyMicroResources`, +3 more | `*unmapped*` |
 | `ProbesUsed` | `SAAScanComplete` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Progress` | `CargoDepot` | 0.4050 | no | `EngineerBase`, `FSSDiscoveryScan` | `*unmapped*` |
@@ -363,7 +363,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Region` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Region_Localised` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Remaining` | `ProspectedAsteroid` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `RemainingJumpsInRoute` | `FSDTarget` | 0.4907 | yes | *(none)* | `*unmapped*` |
+| `RemainingJumpsInRoute` | `FSDTarget` | 0.4888 | yes | *(none)* | `*unmapped*` |
 | `Removed` | `BackpackChange` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `ReplacementItem` | `ModuleStore` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Reputation` | `MissionAccepted` | 0.5346 | yes | *(none)* | `*unmapped*` |
@@ -385,14 +385,14 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `SRVType` | `DockSRV` | 0.4050 | no | `LaunchSRV`, `SRVDestroyed` | `*unmapped*` |
 | `SRVType_Localised` | `DockSRV` | 0.4050 | no | `LaunchSRV`, `SRVDestroyed` | `*unmapped*` |
 | `SaleOrder` | `CarrierTradeOrder` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `ScanStage` | `ShipTargeted` | 0.5783 | yes | *(none)* | `*unmapped*` |
+| `ScanStage` | `ShipTargeted` | 0.5676 | yes | *(none)* | `*unmapped*` |
 | `ScanType` | `Scanned` | 0.5495 | yes | `ScanBody`, `ScanOrganic` | `*unmapped*` |
 | `Scooped` | `FuelScoop` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Search_And_Rescue` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
-| `Security` | `Docked` | 0.2979 | yes | *(none)* | `*unmapped*` |
-| `Security_Localised` | `Docked` | 0.2979 | yes | *(none)* | `*unmapped*` |
-| `SelectedWeapon` | `Status` | 0.5084 | yes | *(none)* | `*unmapped*` |
-| `SelectedWeapon_Localised` | `Status` | 0.5084 | yes | *(none)* | `*unmapped*` |
+| `Security` | `Docked` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `Security_Localised` | `Docked` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `SelectedWeapon` | `StatusTelemetry` | 0.3550 | yes | `Status` | `*unmapped*` |
+| `SelectedWeapon_Localised` | `Status` | 0.3175 | yes | *(none)* | `*unmapped*` |
 | `SellItem` | `ModuleBuy` | 0.4050 | no | `ModuleSell`, `ModuleSellRemote` | `*unmapped*` |
 | `SellItem_Localised` | `ModuleBuy` | 0.4050 | no | `ModuleSell`, `ModuleSellRemote` | `*unmapped*` |
 | `SellOldShip` | `ShipyardBuy` | 0.4050 | no | `ShipyardSwap` | `*unmapped*` |
@@ -402,10 +402,10 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `SemiMajorAxis` | `ScanBaryCentre` | 0.5388 | yes | `ScanBody` | `*unmapped*` |
 | `Sent` | `SendText` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `ServerId` | `FetchRemoteModule` | 0.4050 | no | `ModuleSellRemote` | `*unmapped*` |
-| `SharedWithOthers` | `Bounty` | 0.2979 | yes | *(none)* | `*unmapped*` |
-| `ShieldHealth` | `ShipTargeted` | 0.5733 | yes | *(none)* | `*unmapped*` |
+| `SharedWithOthers` | `Bounty` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `ShieldHealth` | `ShipTargeted` | 0.5616 | yes | *(none)* | `*unmapped*` |
 | `ShieldsUp` | `ShieldState` | 0.5346 | yes | *(none)* | `*unmapped*` |
-| `Ship` | `ShipTargeted` | 0.5783 | yes | `Loadout`, `LoadGame`, `FetchRemoteModule`, `MassModuleStore`, `ModuleBuy`, +7 more | `*unmapped*` |
+| `Ship` | `ShipTargeted` | 0.5676 | yes | `Loadout`, `LoadGame`, `FetchRemoteModule`, `MassModuleStore`, `ModuleBuy`, +7 more | `*unmapped*` |
 | `ShipID` | `Loadout` | 0.5388 | yes | `LoadGame`, `ShipyardSwap`, `FetchRemoteModule`, `MassModuleStore`, `ModuleBuy`, +10 more | `*unmapped*` |
 | `ShipIdent` | `Loadout` | 0.5388 | yes | `LoadGame` | `*unmapped*` |
 | `ShipMarketID` | `ShipyardSell` | 0.4050 | no | `ShipyardTransfer` | `*unmapped*` |
@@ -418,7 +418,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `ShipsHere` | `StoredShips` | 0.5367 | yes | *(none)* | `*unmapped*` |
 | `ShipsRemote` | `StoredShips` | 0.5367 | yes | *(none)* | `*unmapped*` |
 | `SignalName` | `FSSSignalDiscovered` | 0.6667 | yes | *(none)* | `*unmapped*` |
-| `SignalName_Localised` | `FSSSignalDiscovered` | 0.4555 | yes | *(none)* | `*unmapped*` |
+| `SignalName_Localised` | `FSSSignalDiscovered` | 0.3786 | yes | *(none)* | `*unmapped*` |
 | `SignalType` | `FSSSignalDiscovered` | 0.6667 | yes | *(none)* | `*unmapped*` |
 | `Signals` | `FSSBodySignals` | 0.4050 | no | `SAASignalsFound` | `*unmapped*` |
 | `Slot` | `EngineerCraft` | 0.4050 | no | `EngineerLegacyConvert`, `ModuleBuy`, `ModuleRetrieve`, `ModuleSell`, `ModuleStore` | `*unmapped*` |
@@ -426,11 +426,11 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Smuggling` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Soldier` | `Progress` | 0.5346 | yes | `Rank`, `Promotion` | `*unmapped*` |
 | `SpaceUsage` | `CarrierStats` | 0.5388 | yes | *(none)* | `*unmapped*` |
-| `SpawningFaction` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
-| `SpawningFaction_Localised` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
-| `SpawningPower` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
-| `SpawningState` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
-| `SpawningState_Localised` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
+| `SpawningFaction` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `SpawningFaction_Localised` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `SpawningPower` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `SpawningState` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `SpawningState_Localised` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Species` | `ScanOrganic` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Species_Localised` | `ScanOrganic` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Squadron` | `Statistics` | 0.5346 | yes | *(none)* | `*unmapped*` |
@@ -439,8 +439,8 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `StarClass` | `FSDTarget` | 0.5407 | yes | `StartJump` | `*unmapped*` |
 | `StarPos` | `FSDJump` | 0.5367 | yes | `Location`, `CarrierJump` | `*unmapped*` |
 | `StarSystem` | `Shipyard` | 0.5782 | yes | `Market`, `Outfitting`, `SupercruiseExit`, `SupercruiseEntry`, `Docked`, +16 more | `*unmapped*` |
-| `StartDead` | `LoadGame` | 0.2846 | yes | *(none)* | `*unmapped*` |
-| `StartLanded` | `LoadGame` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `StartDead` | `LoadGame` | 0.2800 | yes | *(none)* | `*unmapped*` |
+| `StartLanded` | `LoadGame` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `StartMarketID` | `CargoDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `StationAllegiance` | `ApproachSettlement` | 0.4050 | no | `Docked`, `Location` | `*unmapped*` |
 | `StationEconomies` | `Docked` | 0.5479 | yes | `Location`, `CarrierJump`, `ApproachSettlement` | `*unmapped*` |
@@ -451,7 +451,7 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `StationGovernment_Localised` | `Docked` | 0.5479 | yes | `Location`, `CarrierJump`, `ApproachSettlement` | `*unmapped*` |
 | `StationName` | `Shipyard` | 0.5782 | yes | `Market`, `Outfitting`, `Docked`, `DockingGranted`, `DockingRequested`, +10 more | `*unmapped*` |
 | `StationServices` | `Docked` | 0.5479 | yes | `Location`, `CarrierJump`, `ApproachSettlement` | `*unmapped*` |
-| `StationState` | `Docked` | 0.2979 | yes | *(none)* | `*unmapped*` |
+| `StationState` | `Docked` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `StationType` | `Market` | 0.5721 | yes | `Docked`, `DockingGranted`, `DockingRequested`, `Undocked`, `Location`, +6 more | `*unmapped*` |
 | `Status` | `Friends` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Stolen` | `CollectCargo` | 0.4050 | no | `CollectItems` | `*unmapped*` |
@@ -464,9 +464,9 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `SubCategory` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `SubCategory_Localised` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Submitted` | `Interdicted` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Subsystem` | `ShipTargeted` | 0.3858 | yes | *(none)* | `*unmapped*` |
-| `SubsystemHealth` | `ShipTargeted` | 0.3858 | yes | *(none)* | `*unmapped*` |
-| `Subsystem_Localised` | `ShipTargeted` | 0.3858 | yes | *(none)* | `*unmapped*` |
+| `Subsystem` | `ShipTargeted` | 0.2840 | yes | *(none)* | `*unmapped*` |
+| `SubsystemHealth` | `ShipTargeted` | 0.2840 | yes | *(none)* | `*unmapped*` |
+| `Subsystem_Localised` | `ShipTargeted` | 0.2840 | yes | *(none)* | `*unmapped*` |
 | `Success` | `Interdiction` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `SuitID` | `BuySuit` | 0.4050 | no | `CreateSuitLoadout`, `DeleteSuitLoadout`, `LoadoutEquipModule`, `RenameSuitLoadout`, `SellSuit`, +3 more | `*unmapped*` |
 | `SuitMods` | `BuySuit` | 0.4050 | no | `CreateSuitLoadout`, `SellSuit`, `SuitLoadout`, `SwitchSuitLoadout` | `*unmapped*` |
@@ -489,13 +489,13 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `SystemSecurity` | `FSDJump` | 0.5367 | yes | `Location`, `CarrierJump` | `*unmapped*` |
 | `SystemSecurity_Localised` | `FSDJump` | 0.5367 | yes | `Location`, `CarrierJump` | `*unmapped*` |
 | `Systems` | `PowerplayVoucher` | 0.4050 | no | `SellExplorationData` | `*unmapped*` |
-| `TG_ENCOUNTERS` | `Statistics` | 0.2846 | yes | *(none)* | `*unmapped*` |
+| `TG_ENCOUNTERS` | `Statistics` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Target` | `UnderAttack` | 0.5634 | yes | `Bounty`, `MissionAccepted`, `MissionCompleted` | `*unmapped*` |
 | `TargetFaction` | `MissionAccepted` | 0.5346 | yes | `MissionCompleted` | `*unmapped*` |
 | `TargetLocked` | `ShipTargeted` | 0.6342 | yes | *(none)* | `*unmapped*` |
-| `TargetType` | `MissionAccepted` | 0.2846 | yes | `MissionCompleted` | `*unmapped*` |
-| `TargetType_Localised` | `MissionAccepted` | 0.2846 | yes | `MissionCompleted` | `*unmapped*` |
-| `Target_Localised` | `Bounty` | 0.5201 | yes | `MissionAccepted`, `MissionCompleted` | `*unmapped*` |
+| `TargetType` | `MissionAccepted` | 0.2800 | yes | `MissionCompleted` | `*unmapped*` |
+| `TargetType_Localised` | `MissionAccepted` | 0.2800 | yes | `MissionCompleted` | `*unmapped*` |
+| `Target_Localised` | `Bounty` | 0.5184 | yes | `MissionAccepted`, `MissionCompleted` | `*unmapped*` |
 | `TaxRate` | `CarrierFinance` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `TaxRate_outfitting` | `CarrierFinance` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `TaxRate_pioneersupplies` | `CarrierFinance` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -505,12 +505,12 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `TaxRate_shipyard` | `CarrierFinance` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Taxi` | `StartJump` | 0.5556 | yes | `SupercruiseExit`, `SupercruiseEntry`, `Docked`, `Undocked`, `FSDJump`, +6 more | `*unmapped*` |
 | `Telepresence` | `CrewMemberJoins` | 0.4050 | no | `CrewMemberQuits`, `CrewMemberRoleChange`, `EndCrewSession` | `*unmapped*` |
-| `Temperature` | `Status` | 0.5084 | yes | *(none)* | `*unmapped*` |
-| `ThargoidWar` | `FSDJump` | 0.2867 | yes | `Location` | `*unmapped*` |
+| `Temperature` | `StatusTelemetry` | 0.3550 | yes | `Status` | `*unmapped*` |
+| `ThargoidWar` | `FSDJump` | 0.2800 | yes | `Location` | `*unmapped*` |
 | `Threat` | `SupercruiseDestinationDrop` | 0.5527 | yes | *(none)* | `*unmapped*` |
-| `ThreatLevel` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
+| `ThreatLevel` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `TimePledged` | `Powerplay` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `TimeRemaining` | `FSSSignalDiscovered` | 0.4167 | yes | *(none)* | `*unmapped*` |
+| `TimeRemaining` | `FSSSignalDiscovered` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `To` | `SendText` | 0.4050 | no | `VehicleSwitch` | `*unmapped*` |
 | `ToItem` | `ModuleSwap` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `ToItem_Localised` | `ModuleSwap` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -537,8 +537,8 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Type` | `SupercruiseDestinationDrop` | 0.5527 | yes | `RedeemVoucher`, `BuyDrones`, `CollectCargo`, `CollectItems`, `DataScanned`, +12 more | `*unmapped*` |
 | `Type_Localised` | `CollectCargo` | 0.4050 | no | `DataScanned`, `EjectCargo`, `MarketBuy`, `MarketSell`, `MiningRefined`, +4 more | `*unmapped*` |
 | `USSThreat` | `USSDrop` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `USSType` | `FSSSignalDiscovered` | 0.4167 | yes | `USSDrop` | `*unmapped*` |
-| `USSType_Localised` | `FSSSignalDiscovered` | 0.4167 | yes | `USSDrop` | `*unmapped*` |
+| `USSType` | `USSDrop` | 0.4050 | no | `FSSSignalDiscovered` | `*unmapped*` |
+| `USSType_Localised` | `USSDrop` | 0.4050 | no | `FSSSignalDiscovered` | `*unmapped*` |
 | `UnladenMass` | `Loadout` | 0.5388 | yes | *(none)* | `*unmapped*` |
 | `UpdateType` | `CargoDepot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `UserShipId` | `SetUserShipName` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -549,10 +549,10 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Victim` | `CommitCrime` | 0.5367 | yes | `PVPKill` | `*unmapped*` |
 | `VictimFaction` | `Bounty` | 0.5479 | yes | `FactionKillBond`, `CapShipBond`, `DatalinkVoucher` | `*unmapped*` |
 | `VictimFaction_Localised` | `CapShipBond` | 0.4050 | no | `Bounty`, `FactionKillBond` | `*unmapped*` |
-| `Victim_Localised` | `CommitCrime` | 0.2867 | yes | *(none)* | `*unmapped*` |
+| `Victim_Localised` | `CommitCrime` | 0.2800 | yes | *(none)* | `*unmapped*` |
 | `Votes` | `Powerplay` | 0.4050 | no | `PowerplayVote` | `*unmapped*` |
 | `VoucherAmount` | `CodexEntry` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `Wanted` | `Docked` | 0.3257 | yes | `FSDJump`, `Location` | `*unmapped*` |
+| `Wanted` | `Docked` | 0.3101 | yes | `FSDJump`, `Location` | `*unmapped*` |
 | `WasDiscovered` | `ScanBody` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `WasFootfalled` | `ScanBody` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `WasLogged` | `ScanOrganic` | 0.4050 | no | *(none)* | `*unmapped*` |
@@ -561,29 +561,8 @@ Ranked from `ed-models==0.2.1` and empirical snapshot `corpus_cache_20261215T040
 | `Width` | `Screenshot` | 0.4050 | no | *(none)* | `*unmapped*` |
 | `Wing` | `MissionAccepted` | 0.5346 | yes | *(none)* | `*unmapped*` |
 | `Withdraw` | `CarrierBankTransfer` | 0.4050 | no | *(none)* | `*unmapped*` |
-| `additional_fields` | `StatusTelemetry` | 0.6509 | yes | *(none)* | `*unmapped*` |
-| `altitude` | `StatusTelemetry` | 0.5494 | yes | *(none)* | `*unmapped*` |
-| `body_name` | `StatusTelemetry` | 0.5494 | yes | *(none)* | `*unmapped*` |
 | `build` | `Fileheader` | 0.5346 | yes | `LoadGame` | `*unmapped*` |
-| `cargo` | `StatusTelemetry` | 0.8999 | yes | *(none)* | `*unmapped*` |
-| `coordinates` | `StatusTelemetry` | 0.5459 | yes | *(none)* | `*unmapped*` |
-| `firegroup` | `StatusTelemetry` | 0.8999 | yes | *(none)* | `*unmapped*` |
-| `flags` | `StatusTelemetry` | 0.9009 | yes | *(none)* | `*unmapped*` |
-| `flags2` | `StatusTelemetry` | 0.8999 | yes | *(none)* | `*unmapped*` |
-| `fuel_main` | `StatusTelemetry` | 0.6509 | yes | *(none)* | `*unmapped*` |
-| `fuel_reservoir` | `StatusTelemetry` | 0.6509 | yes | *(none)* | `*unmapped*` |
+| `coordinates` | `StatusTelemetry` | 0.3550 | yes | *(none)* | `*unmapped*` |
 | `gameversion` | `Fileheader` | 0.5346 | yes | `LoadGame` | `*unmapped*` |
-| `gravity` | `StatusTelemetry` | 0.5459 | yes | *(none)* | `*unmapped*` |
-| `gui_focus` | `StatusTelemetry` | 0.8999 | yes | *(none)* | `*unmapped*` |
-| `heading` | `StatusTelemetry` | 0.5494 | yes | *(none)* | `*unmapped*` |
-| `health` | `StatusTelemetry` | 0.5459 | yes | *(none)* | `*unmapped*` |
 | `language` | `Fileheader` | 0.5346 | yes | `LoadGame` | `*unmapped*` |
-| `latitude` | `StatusTelemetry` | 0.5494 | yes | *(none)* | `*unmapped*` |
-| `legal_state` | `StatusTelemetry` | 0.8999 | yes | *(none)* | `*unmapped*` |
-| `longitude` | `StatusTelemetry` | 0.5494 | yes | *(none)* | `*unmapped*` |
-| `oxygen` | `StatusTelemetry` | 0.5459 | yes | *(none)* | `*unmapped*` |
 | `part` | `Fileheader` | 0.5346 | yes | *(none)* | `*unmapped*` |
-| `pips` | `StatusTelemetry` | 0.8999 | yes | *(none)* | `*unmapped*` |
-| `planet_radius` | `StatusTelemetry` | 0.5494 | yes | *(none)* | `*unmapped*` |
-| `selected_weapon` | `StatusTelemetry` | 0.5459 | yes | *(none)* | `*unmapped*` |
-| `temperature` | `StatusTelemetry` | 0.5459 | yes | *(none)* | `*unmapped*` |
