@@ -1,0 +1,55 @@
+[importlinter]
+root_packages =
+    ed_state_client
+include_external_packages = True
+
+[importlinter:contract:core_domain_isolation]
+name = core_domain_isolation
+type = forbidden
+source_modules =
+    ed_state_client.core.domain
+forbidden_modules =
+    ed_state_client.adapters
+    external
+    frameworks
+
+[importlinter:contract:inward_dependency_direction]
+name = inward_dependency_direction
+type = layers
+layers =
+    ed_state_client.adapters
+    ed_state_client.core.use_cases
+    ed_state_client.core.domain
+
+[importlinter:contract:domain_port_isolation]
+name = domain_port_isolation
+type = forbidden
+source_modules =
+    ed_state_client.core.domain
+forbidden_modules =
+    ed_state_client.core.ports
+    ed_state_client.core.use_cases
+
+[importlinter:contract:use_case_transport_isolation]
+name = use_case_transport_isolation
+type = forbidden
+source_modules =
+    ed_state_client.core.use_cases
+forbidden_modules =
+    ed_state_client.adapters
+    fastapi
+    starlette
+    flask
+    click
+    typer
+
+[importlinter:contract:composition_root_isolation]
+name = composition_root_isolation
+type = forbidden
+source_modules =
+    ed_state_client.core.domain
+    ed_state_client.core.ports
+    ed_state_client.core.use_cases
+    ed_state_client.adapters
+forbidden_modules =
+    ed_state_client.bootstrap

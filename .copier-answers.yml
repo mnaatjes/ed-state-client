@@ -1,0 +1,12 @@
+# Changes here will be overwritten by Copier
+_commit: v0.1.6
+_src_path: https://github.com/mnaatjes/python-hexagonal-template.git
+author_email: michael.naatjes87@gmail.com
+author_name: Michael Naatjes
+include_architecture_governance: true
+package_name: ed_state_client
+project_description: Deterministic reactive state projection client for Elite Dangerous
+    telemetry
+project_name: ed-state-client
+project_slug: ed-state-client
+python_version: '3.13'
