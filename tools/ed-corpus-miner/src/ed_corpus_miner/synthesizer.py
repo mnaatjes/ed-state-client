@@ -55,6 +55,9 @@ def build_profile_envelope(resolved: ResolvedProfile) -> dict[str, Any]:
             "event_stats": {
                 ev: stat.to_dict() for ev, stat in sorted(resolved.event_stats.items())
             },
+            "snapshot_stats": {
+                ev: stat.to_dict() for ev, stat in sorted(resolved.snapshot_stats.items())
+            },
             "snapshot_triggers": dict(sorted(resolved.snapshot_triggers.items())),
             "status_flags2_cooccurrence": resolved.status_flags2_cooccurrence.to_dict(),
             "status_flags_cooccurrence": resolved.status_flags_cooccurrence.to_dict(),
@@ -88,6 +91,7 @@ def render_profile_markdown_from_envelope(envelope: dict[str, Any]) -> str:
     payload = envelope.get("payload", {})
     summary = payload.get("summary", {}) if isinstance(payload, dict) else {}
     event_stats = payload.get("event_stats", {}) if isinstance(payload, dict) else {}
+    snapshot_stats = payload.get("snapshot_stats", {}) if isinstance(payload, dict) else {}
     transitions = payload.get("transition_pairs", {}) if isinstance(payload, dict) else {}
     triggers = payload.get("snapshot_triggers", {}) if isinstance(payload, dict) else {}
     flags_co = payload.get("status_flags_cooccurrence", {}) if isinstance(payload, dict) else {}
@@ -121,7 +125,7 @@ def render_profile_markdown_from_envelope(envelope: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Top Observed Events (by Count)",
+            "## Top Observed Journal & Status Events (by Count)",
             "",
             "| Event | Count | Cadence (/hr) | Median dt (s) | Tracked Fields |",
             "| :--- | ---: | ---: | ---: | ---: |",
@@ -134,6 +138,30 @@ def render_profile_markdown_from_envelope(envelope: dict[str, Any]) -> str:
         med_str = "n/a" if med is None else f"{med}"
         fcount = len(stats.get("field_presence_rates", {}))
         lines.append(f"| `{ev_name}` | {cnt} | {cad} | {med_str} | {fcount} |")
+
+    top_snapshots = sorted(
+        snapshot_stats.items(),
+        key=lambda item: (-int(item[1].get("count", 0)), item[0]),
+    )
+    lines.extend(
+        [
+            "",
+            "## Companion Snapshot Stats (`telemetry.snapshot`)",
+            "",
+            "| Snapshot | Count | Cadence (/hr) | Median dt (s) | Tracked Fields |",
+            "| :--- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    if top_snapshots:
+        for snap_name, stats in top_snapshots:
+            cnt = stats.get("count", 0)
+            cad = stats.get("cadence_per_hour", 0.0)
+            med = stats.get("median_interval_sec")
+            med_str = "n/a" if med is None else f"{med}"
+            fcount = len(stats.get("field_presence_rates", {}))
+            lines.append(f"| `{snap_name}` | {cnt} | {cad} | {med_str} | {fcount} |")
+    else:
+        lines.append("| *(none observed)* | 0 | 0.0 | n/a | 0 |")
 
     top_transitions = sorted(
         transitions.items(),

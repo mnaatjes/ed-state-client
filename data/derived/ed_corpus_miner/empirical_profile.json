@@ -4,19 +4,6 @@
   },
   "payload": {
     "event_stats": {
-      "Backpack": {
-        "cadence_per_hour": 0.098848,
-        "count": 2,
-        "field_presence_rates": {
-          "Components": 1.0,
-          "Consumables": 1.0,
-          "Data": 1.0,
-          "Items": 1.0,
-          "event": 1.0,
-          "timestamp": 1.0
-        },
-        "median_interval_sec": 65670.165
-      },
       "Bounty": {
         "cadence_per_hour": 0.444816,
         "count": 9,
@@ -44,16 +31,16 @@
         "median_interval_sec": 2493.196
       },
       "Cargo": {
-        "cadence_per_hour": 0.395392,
-        "count": 8,
+        "cadence_per_hour": 0.148272,
+        "count": 3,
         "field_presence_rates": {
           "Count": 1.0,
-          "Inventory": 0.875,
+          "Inventory": 0.666667,
           "Vessel": 1.0,
           "event": 1.0,
           "timestamp": 1.0
         },
-        "median_interval_sec": 787.13
+        "median_interval_sec": 24369.53
       },
       "CargoTransfer": {
         "cadence_per_hour": 0.049424,
@@ -501,20 +488,6 @@
         },
         "median_interval_sec": 48740.593
       },
-      "Market": {
-        "cadence_per_hour": 0.098848,
-        "count": 2,
-        "field_presence_rates": {
-          "Items": 1.0,
-          "MarketID": 1.0,
-          "StarSystem": 1.0,
-          "StationName": 1.0,
-          "StationType": 1.0,
-          "event": 1.0,
-          "timestamp": 1.0
-        },
-        "median_interval_sec": 65670.094
-      },
       "MaterialCollected": {
         "cadence_per_hour": 0.098848,
         "count": 2,
@@ -592,14 +565,13 @@
         "median_interval_sec": 48740.01
       },
       "ModuleInfo": {
-        "cadence_per_hour": 0.593089,
-        "count": 12,
+        "cadence_per_hour": 0.24712,
+        "count": 5,
         "field_presence_rates": {
-          "Modules": 0.583333,
           "event": 1.0,
           "timestamp": 1.0
         },
-        "median_interval_sec": 93.887
+        "median_interval_sec": 1474.901
       },
       "Music": {
         "cadence_per_hour": 6.919367,
@@ -623,38 +595,22 @@
         "median_interval_sec": 57658.532
       },
       "NavRoute": {
-        "cadence_per_hour": 0.296544,
-        "count": 6,
+        "cadence_per_hour": 0.148272,
+        "count": 3,
         "field_presence_rates": {
-          "Route": 0.5,
           "event": 1.0,
           "timestamp": 1.0
         },
-        "median_interval_sec": 0.09
+        "median_interval_sec": 626.977
       },
       "NavRouteClear": {
-        "cadence_per_hour": 0.395392,
-        "count": 8,
+        "cadence_per_hour": 0.148272,
+        "count": 3,
         "field_presence_rates": {
-          "Route": 0.625,
           "event": 1.0,
           "timestamp": 1.0
         },
-        "median_interval_sec": 305.456
-      },
-      "Outfitting": {
-        "cadence_per_hour": 0.098848,
-        "count": 2,
-        "field_presence_rates": {
-          "Horizons": 1.0,
-          "Items": 1.0,
-          "MarketID": 1.0,
-          "StarSystem": 1.0,
-          "StationName": 1.0,
-          "event": 1.0,
-          "timestamp": 1.0
-        },
-        "median_interval_sec": 65670.407
+        "median_interval_sec": 603.818
       },
       "Progress": {
         "cadence_per_hour": 0.098848,
@@ -863,17 +819,17 @@
         "median_interval_sec": 118.613
       },
       "ShipLocker": {
-        "cadence_per_hour": 3.756228,
-        "count": 76,
+        "cadence_per_hour": 1.82869,
+        "count": 37,
         "field_presence_rates": {
-          "Components": 0.986842,
-          "Consumables": 0.986842,
-          "Data": 0.986842,
-          "Items": 0.986842,
+          "Components": 0.972973,
+          "Consumables": 0.972973,
+          "Data": 0.972973,
+          "Items": 0.972973,
           "event": 1.0,
           "timestamp": 1.0
         },
-        "median_interval_sec": 11.739
+        "median_interval_sec": 131.961
       },
       "ShipTargeted": {
         "cadence_per_hour": 7.512456,
@@ -905,19 +861,16 @@
         "median_interval_sec": 3.822
       },
       "Shipyard": {
-        "cadence_per_hour": 0.395392,
-        "count": 8,
+        "cadence_per_hour": 0.148272,
+        "count": 3,
         "field_presence_rates": {
-          "AllowCobraMkIV": 0.625,
-          "Horizons": 0.625,
           "MarketID": 1.0,
-          "PriceList": 0.625,
           "StarSystem": 1.0,
           "StationName": 1.0,
           "event": 1.0,
           "timestamp": 1.0
         },
-        "median_interval_sec": 26.457
+        "median_interval_sec": 28010.487
       },
       "ShipyardSwap": {
         "cadence_per_hour": 0.098848,
@@ -1101,6 +1054,119 @@
         "median_interval_sec": 556.446
       }
     },
+    "snapshot_stats": {
+      "Backpack": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Components": 1.0,
+          "Consumables": 1.0,
+          "Data": 1.0,
+          "Items": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 65670.165
+      },
+      "Cargo": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "Count": 1.0,
+          "Inventory": 1.0,
+          "Vessel": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 8465.726
+      },
+      "Market": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Items": 1.0,
+          "MarketID": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "StationType": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 65670.094
+      },
+      "ModuleInfo": {
+        "cadence_per_hour": 0.345968,
+        "count": 7,
+        "field_presence_rates": {
+          "Modules": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 2847.957
+      },
+      "NavRoute": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "Route": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 626.987
+      },
+      "NavRouteClear": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "Route": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 2821.327
+      },
+      "Outfitting": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Horizons": 1.0,
+          "Items": 1.0,
+          "MarketID": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 65670.407
+      },
+      "ShipLocker": {
+        "cadence_per_hour": 1.927538,
+        "count": 39,
+        "field_presence_rates": {
+          "Components": 1.0,
+          "Consumables": 1.0,
+          "Data": 1.0,
+          "Items": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 146.879
+      },
+      "Shipyard": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "AllowCobraMkIV": 1.0,
+          "Horizons": 1.0,
+          "MarketID": 1.0,
+          "PriceList": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 9001.861
+      }
+    },
     "snapshot_triggers": {
       "Cargo -> Cargo": 3,
       "FSDTarget -> NavRoute": 3,
@@ -1115,7 +1181,9 @@
     },
     "status_flags2_cooccurrence": {
       "bit_counts": {
-        "19": 11
+        "19": 11,
+        "20": 11,
+        "21": 87
       },
       "pair_counts": {}
     },
@@ -1199,7 +1267,8 @@
       }
     },
     "summary": {
-      "distinct_events": 70,
+      "distinct_events": 67,
+      "distinct_snapshots": 9,
       "distinct_transitions": 185,
       "excluded_control_rows": 1087,
       "journal_rows": 1111,

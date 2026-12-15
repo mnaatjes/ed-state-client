@@ -46,23 +46,29 @@ def _build_fixture_repo(tmp_path: Path) -> Path:
                 }
             ),
         ),
-        # Snapshot within 5s window (t=2s) -> should link FSDJump -> NavRoute
+        # Journal stub for NavRoute (t=1s) -> must NOT collide with snapshot NavRoute
+        (
+            "telemetry.journal",
+            "2026-12-14T01:00:01+00:00",
+            json.dumps({"event": "NavRoute"}),
+        ),
+        # Snapshot within 5s window (t=2s) -> should link NavRoute -> NavRoute
         (
             "telemetry.snapshot",
             "2026-12-14T01:00:02+00:00",
             json.dumps({"event": "NavRoute", "Route": []}),
         ),
-        # Status frame 1 (t=10s): Flags bits 0 and 2 set (0b101 = 5), Flags2 bit 1 set (2)
+        # Status frame 1 (t=10s): Flags bits 0 and 2 (5), Flags2 bit 1 (2)
         (
             "telemetry.status",
             "2026-12-14T01:00:10+00:00",
             json.dumps({"event": "Status", "Flags": 5, "Flags2": 2}),
         ),
-        # Status frame 2 (t=20s): Flags bits 0, 2, 4 set (0b10101 = 21), Flags2 bits 1, 3 set (10)
+        # Status frame 2 (t=20s): Flags bits 0, 2, 4 (21), Flags2 bits 1, 3, 21 (2097162)
         (
             "telemetry.status",
             "2026-12-14T01:00:20+00:00",
-            json.dumps({"event": "Status", "Flags": 21, "Flags2": 10}),
+            json.dumps({"event": "Status", "Flags": 21, "Flags2": 2097162}),
         ),
         # Journal event 2 (t=3600s -> 1.0 hour span)
         (
@@ -120,13 +126,14 @@ def test_extract_and_resolve_empirical_statistics(tmp_path: Path) -> None:
     extracted = extract_corpus(manifest)
     resolved = resolve_profile(extracted)
 
-    assert resolved.summary["total_rows_scanned"] == 9
+    assert resolved.summary["total_rows_scanned"] == 10
     assert resolved.summary["excluded_control_rows"] == 2
     assert resolved.summary["malformed_rows"] == 1
-    assert resolved.summary["mined_rows"] == 6
-    assert resolved.summary["journal_rows"] == 2
+    assert resolved.summary["mined_rows"] == 7
+    assert resolved.summary["journal_rows"] == 3
     assert resolved.summary["status_rows"] == 2
     assert resolved.summary["snapshot_rows"] == 2
+    assert resolved.summary["distinct_snapshots"] == 2
 
     # Field presence rates: FuelUsed present in 1/2 FSDJump events; OptionalNull excluded
     fsd = resolved.event_stats["FSDJump"]
@@ -136,17 +143,26 @@ def test_extract_and_resolve_empirical_statistics(tmp_path: Path) -> None:
     assert fsd.field_presence_rates["FuelUsed"] == 0.5
     assert "OptionalNull" not in fsd.field_presence_rates
 
+    # Dual-topic NavRoute must NOT collide between event_stats (journal) and snapshot_stats
+    assert resolved.event_stats["NavRoute"].count == 1
+    assert "Route" not in resolved.event_stats["NavRoute"].field_presence_rates
+    assert resolved.snapshot_stats["NavRoute"].count == 1
+    assert resolved.snapshot_stats["NavRoute"].field_presence_rates["Route"] == 1.0
+
     # Transitions & snapshot triggers
-    assert resolved.transition_pairs == {"FSDJump -> FSDJump": 1}
-    assert resolved.snapshot_triggers == {"FSDJump -> NavRoute": 1}
+    assert resolved.transition_pairs == {
+        "FSDJump -> NavRoute": 1,
+        "NavRoute -> FSDJump": 1,
+    }
+    assert resolved.snapshot_triggers == {"NavRoute -> NavRoute": 1}
 
     # StatusFlags co-occurrence: bit 0 (2), bit 2 (2), bit 4 (1); pairs 0:2 (2), 0:4 (1), 2:4 (1)
     assert resolved.status_flags_cooccurrence.bit_counts == {"0": 2, "2": 2, "4": 1}
     assert resolved.status_flags_cooccurrence.pair_counts == {"0:2": 2, "0:4": 1, "2:4": 1}
 
-    # StatusFlags2 co-occurrence: bit 1 (2), bit 3 (1); pair 1:3 (1)
-    assert resolved.status_flags2_cooccurrence.bit_counts == {"1": 2, "3": 1}
-    assert resolved.status_flags2_cooccurrence.pair_counts == {"1:3": 1}
+    # StatusFlags2 co-occurrence includes bit 21 (> 20-bit old width)
+    assert resolved.status_flags2_cooccurrence.bit_counts == {"1": 2, "3": 1, "21": 1}
+    assert resolved.status_flags2_cooccurrence.pair_counts == {"1:21": 1, "1:3": 1, "3:21": 1}
 
     # Anonymization: sensitive values never appear in resolved samples
     for sample in extracted.samples:

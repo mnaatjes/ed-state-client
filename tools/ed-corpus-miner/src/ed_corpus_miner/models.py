@@ -121,6 +121,7 @@ class ResolvedProfile:
 
     manifest: ValidatedInputManifest
     event_stats: dict[str, EventStat]
+    snapshot_stats: dict[str, EventStat]
     transition_pairs: dict[str, int]
     snapshot_triggers: dict[str, int]
     status_flags_cooccurrence: BitCooccurrence

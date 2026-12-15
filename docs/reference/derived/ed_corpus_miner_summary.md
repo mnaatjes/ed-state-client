@@ -14,7 +14,8 @@ Derived from staged snapshot `corpus_cache_20261215T040554Z_21c8c564` (`sha256:2
 
 | Metric | Value |
 | :--- | ---: |
-| `distinct_events` | 70 |
+| `distinct_events` | 67 |
+| `distinct_snapshots` | 9 |
 | `distinct_transitions` | 185 |
 | `excluded_control_rows` | 1087 |
 | `journal_rows` | 1111 |
@@ -25,7 +26,7 @@ Derived from staged snapshot `corpus_cache_20261215T040554Z_21c8c564` (`sha256:2
 | `status_rows` | 1003 |
 | `total_rows_scanned` | 3271 |
 
-## Top Observed Events (by Count)
+## Top Observed Journal & Status Events (by Count)
 
 | Event | Count | Cadence (/hr) | Median dt (s) | Tracked Fields |
 | :--- | ---: | ---: | ---: | ---: |
@@ -35,11 +36,10 @@ Derived from staged snapshot `corpus_cache_20261215T040554Z_21c8c564` (`sha256:2
 | `Music` | 140 | 6.919367 | 26.684 | 3 |
 | `ReceiveText` | 119 | 5.881462 | 46.005 | 7 |
 | `Scan` | 93 | 4.596437 | 0.0 | 44 |
-| `ShipLocker` | 76 | 3.756228 | 11.739 | 6 |
+| `ShipLocker` | 37 | 1.82869 | 131.961 | 6 |
 | `UnderAttack` | 20 | 0.988481 | 74.196 | 3 |
 | `StartJump` | 14 | 0.691937 | 413.05 | 7 |
 | `SupercruiseExit` | 13 | 0.642513 | 547.219 | 9 |
-| `ModuleInfo` | 12 | 0.593089 | 93.887 | 3 |
 | `SupercruiseDestinationDrop` | 12 | 0.593089 | 631.746 | 6 |
 | `SupercruiseEntry` | 11 | 0.543665 | 709.083 | 6 |
 | `Scanned` | 10 | 0.494241 | 904.594 | 3 |
@@ -49,26 +49,41 @@ Derived from staged snapshot `corpus_cache_20261215T040554Z_21c8c564` (`sha256:2
 | `DockingRequested` | 9 | 0.444816 | 1055.228 | 6 |
 | `RefuelAll` | 9 | 0.444816 | 1131.625 | 4 |
 | `Undocked` | 9 | 0.444816 | 556.446 | 7 |
-| `Cargo` | 8 | 0.395392 | 787.13 | 5 |
-| `NavRouteClear` | 8 | 0.395392 | 305.456 | 3 |
-| `Shipyard` | 8 | 0.395392 | 26.457 | 8 |
 | `BuyAmmo` | 6 | 0.296544 | 2493.196 | 3 |
 | `HeatWarning` | 6 | 0.296544 | 44.607 | 2 |
-| `NavRoute` | 6 | 0.296544 | 0.09 | 3 |
 | `CarrierLocation` | 5 | 0.24712 | 3343.198 | 7 |
 | `FSDTarget` | 5 | 0.24712 | 591.957 | 6 |
+| `ModuleInfo` | 5 | 0.24712 | 1474.901 | 2 |
 | `ReservoirReplenished` | 5 | 0.24712 | 1449.219 | 4 |
 | `CarrierStats` | 4 | 0.197696 | 21.292 | 17 |
 | `Loadout` | 4 | 0.197696 | 8050.477 | 15 |
 | `ScanBaryCentre` | 4 | 0.197696 | 1212.245 | 12 |
+| `Cargo` | 3 | 0.148272 | 24369.53 | 5 |
 | `CommitCrime` | 3 | 0.148272 | 37.677 | 5 |
 | `FSDJump` | 3 | 0.148272 | 604.068 | 25 |
+| `NavRoute` | 3 | 0.148272 | 626.977 | 2 |
+| `NavRouteClear` | 3 | 0.148272 | 603.818 | 2 |
 | `RepairAll` | 3 | 0.148272 | 28245.358 | 3 |
+| `Shipyard` | 3 | 0.148272 | 28010.487 | 5 |
 | `StoredShips` | 3 | 0.148272 | 28010.487 | 7 |
-| `Backpack` | 2 | 0.098848 | 65670.165 | 6 |
 | `Commander` | 2 | 0.098848 | 48751.66 | 4 |
 | `EngineerProgress` | 2 | 0.098848 | 48750.076 | 3 |
 | `FactionKillBond` | 2 | 0.098848 | 49328.533 | 5 |
+| `Fileheader` | 2 | 0.098848 | 48736.556 | 7 |
+
+## Companion Snapshot Stats (`telemetry.snapshot`)
+
+| Snapshot | Count | Cadence (/hr) | Median dt (s) | Tracked Fields |
+| :--- | ---: | ---: | ---: | ---: |
+| `ShipLocker` | 39 | 1.927538 | 146.879 | 6 |
+| `ModuleInfo` | 7 | 0.345968 | 2847.957 | 3 |
+| `Cargo` | 5 | 0.24712 | 8465.726 | 5 |
+| `NavRouteClear` | 5 | 0.24712 | 2821.327 | 3 |
+| `Shipyard` | 5 | 0.24712 | 9001.861 | 8 |
+| `NavRoute` | 3 | 0.148272 | 626.987 | 3 |
+| `Backpack` | 2 | 0.098848 | 65670.165 | 6 |
+| `Market` | 2 | 0.098848 | 65670.094 | 7 |
+| `Outfitting` | 2 | 0.098848 | 65670.407 | 7 |
 
 ## Top Journal Transition Pairs
 
@@ -125,4 +140,4 @@ Derived from staged snapshot `corpus_cache_20261215T040554Z_21c8c564` (`sha256:2
 | Bitmask | Active Bits Observed | Co-occurring Bit Pairs |
 | :--- | ---: | ---: |
 | `StatusFlags` | 15 | 58 |
-| `StatusFlags2` | 1 | 0 |
+| `StatusFlags2` | 3 | 0 |
