@@ -158,6 +158,27 @@ def render_review_report_md(resolved: ResolvedMatrix) -> str:
             "",
             "## Top Multi-Writer Properties (Contested Sources)",
             "",
+            "### Column Definitions",
+            "",
+            "| Column | Plain-Language Meaning | Example |",
+            "| :--- | :--- | :--- |",
+            "| `Property` | Canonical game telemetry field name shared by 2 or more "
+            "events/snapshots. | `Ship`, `StarSystem`, `MarketID` |",
+            "| `Candidates` | Total number of `ed-models` event or snapshot classes "
+            "that declare this field. | `13` (13 different events declare `Ship`) |",
+            "| `Observed` | How many of those candidate models actually appeared at "
+            "least once in the staged gameplay corpus. | `3` (3 of 13 `Ship` writers "
+            "were observed) |",
+            "| `Primary Writer` | The #1 ranked source of truth (chosen by composite "
+            "score or pinned via `[primary_overrides]`). | `ShipTargeted` (math) or "
+            "`Loadout` (override) |",
+            "| `Score` | Deterministic composite fidelity score in `0.0000..1.0000` "
+            "(combining schema strictness, source authority, field presence, and "
+            "effective cadence). | `0.5783` |",
+            "| `Runner-Up` | The #2 highest-scoring fallback writer and its score "
+            "(useful for spotting close calls or needed overrides). | "
+            "`Loadout (0.5388)` |",
+            "",
             "| Property | Candidates | Observed | Primary Writer | Score | Runner-Up |",
             "| :--- | ---: | ---: | :--- | ---: | :--- |",
         ]
