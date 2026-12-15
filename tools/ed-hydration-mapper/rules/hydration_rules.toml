@@ -1,0 +1,124 @@
+[state_slices]
+# Canonical registry of runtime state slice identifiers
+names = [
+    "backpack",
+    "cargo",
+    "combat_target",
+    "fc_materials",
+    "market",
+    "modules",
+    "nav_route",
+    "outfitting",
+    "ship_locker",
+    "shipyard",
+    "station_context",
+    "status",
+]
+
+[snapshots.Status]
+companion_file = "Status.json"
+target_slice = "status"
+hydration_priority = 10
+trigger_events = ["LoadGame", "Location", "FSDJump", "SupercruiseEntry", "SupercruiseExit"]
+
+[snapshots.Cargo]
+companion_file = "Cargo.json"
+target_slice = "cargo"
+hydration_priority = 20
+trigger_events = ["Cargo", "CollectCargo", "EjectCargo", "MarketBuy", "MarketSell", "MiningRefined"]
+
+[snapshots.ModuleInfo]
+companion_file = "ModulesInfo.json"
+target_slice = "modules"
+hydration_priority = 30
+trigger_events = ["ModuleInfo", "Loadout", "ModuleBuy", "ModuleSell", "ModuleSwap", "ShipyardSwap"]
+
+[snapshots.NavRoute]
+companion_file = "NavRoute.json"
+target_slice = "nav_route"
+hydration_priority = 40
+trigger_events = ["NavRoute", "FSDTarget", "NavRouteClear"]
+
+[snapshots.ShipLocker]
+companion_file = "ShipLocker.json"
+target_slice = "ship_locker"
+hydration_priority = 50
+trigger_events = ["ShipLocker", "Loadout", "Location"]
+
+[snapshots.Backpack]
+companion_file = "Backpack.json"
+target_slice = "backpack"
+hydration_priority = 60
+trigger_events = ["Backpack", "BackpackChange", "Disembark", "Embark"]
+
+[snapshots.Market]
+companion_file = "Market.json"
+target_slice = "market"
+hydration_priority = 70
+trigger_events = ["Market", "Docked"]
+
+[snapshots.Outfitting]
+companion_file = "Outfitting.json"
+target_slice = "outfitting"
+hydration_priority = 80
+trigger_events = ["Outfitting", "Docked"]
+
+[snapshots.Shipyard]
+companion_file = "Shipyard.json"
+target_slice = "shipyard"
+hydration_priority = 90
+trigger_events = ["Shipyard", "StoredShips", "Docked"]
+
+[snapshots.FCMaterials]
+companion_file = "FCMaterials.json"
+target_slice = "fc_materials"
+hydration_priority = 100
+trigger_events = ["FCMaterials", "Docked"]
+
+[lifecycle_resets.LoadGame]
+clears_slices = ["combat_target", "fc_materials", "market", "outfitting", "shipyard"]
+rationale = "New game session start invalidates stale station and combat target caches."
+
+[lifecycle_resets.Shutdown]
+clears_slices = ["combat_target", "fc_materials", "market", "outfitting", "shipyard", "station_context"]
+rationale = "Client shutdown closes active station and combat contexts."
+
+[lifecycle_resets.Died]
+clears_slices = ["cargo", "combat_target", "nav_route", "station_context"]
+rationale = "Ship destruction clears cargo hold, active combat target, and plotted route."
+
+[lifecycle_resets.Resurrect]
+clears_slices = ["combat_target", "fc_materials", "market", "outfitting", "shipyard"]
+rationale = "Rebuy/resurrection resets transient combat and station caches."
+
+[lifecycle_resets.ShipyardSwap]
+clears_slices = ["cargo", "combat_target", "modules"]
+rationale = "Swapping active ship invalidates prior ship modules, cargo, and combat target."
+
+[lifecycle_resets.Undocked]
+clears_slices = ["fc_materials", "market", "outfitting", "shipyard", "station_context"]
+rationale = "Leaving station invalidates all docked station service snapshots."
+
+[lifecycle_resets.FSDJump]
+clears_slices = ["combat_target", "fc_materials", "market", "outfitting", "shipyard", "station_context"]
+rationale = "Hyperspace jump leaves current star system and clears combat/station caches."
+
+[lifecycle_resets.NavRouteClear]
+clears_slices = ["nav_route"]
+rationale = "Explicit route cancellation clears plotted navigation route."
+
+[lifecycle_resets.Embark]
+clears_slices = ["combat_target"]
+rationale = "Transitioning from on-foot/SRV back into ship resets transient combat target."
+
+[lifecycle_resets.Disembark]
+clears_slices = ["combat_target"]
+rationale = "Transitioning from ship to on-foot resets ship combat target."
+
+[lifecycle_resets.LaunchSRV]
+clears_slices = ["combat_target"]
+rationale = "Deploying SRV clears ship combat target."
+
+[lifecycle_resets.DockSRV]
+clears_slices = ["combat_target"]
+rationale = "Boarding ship from SRV clears SRV combat target."
