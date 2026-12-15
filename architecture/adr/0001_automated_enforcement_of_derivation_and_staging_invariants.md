@@ -88,7 +88,16 @@ flowchart LR
    - `test_derivation_invariants.py` (INV-BND-01/02, INV-DET-02/03/04/05/06, INV-STG-05)
    - `test_staging_invariants.py` (INV-BND-04, INV-STG-01/04)
    - `test_wheel_isolation.py` (INV-BND-03)
-5. **Layer 5 — `scripts/verify.py` & GitHub Actions (`.github/workflows/ci.yml`):** Orchestrates Layers 2–4, automatically discovers and executes `uv run <tool-cli> check` for every implemented derivation pipeline under `tools/`, and builds a test wheel in CI to verify zero `tools/` or `data/` leakage.
+5. **Layer 5 — Independent GitHub Actions CI Checks (`.github/workflows/ci.yml`) & `scripts/verify.py`:** Locally, `uv run python scripts/verify.py` executes all checks in one command. In GitHub Actions, `.github/workflows/ci.yml` splits verification into **four independent, parallel jobs** so Derivation Pipelines and `ed-data-sync` Staging appear as separate, individually inspectable status checks on every PR.
+
+### 4.1 Independent GitHub Actions Status Checks (`.github/workflows/ci.yml`)
+
+| GitHub Job ID | Display Name in GitHub PR Checks | Scope & Commands Executed | Enforced Invariants |
+| :--- | :--- | :--- | :--- |
+| `hexagonal-core` | **Hexagonal Core & Quality Gates** | `ruff check`, `mypy --strict`, `lint-imports`, and `tests/architecture/test_boundaries.py` + runtime unit tests. | Hexagonal contracts, `INV-BND-01`, `INV-BND-02` |
+| `derivation-pipelines` | **Derivation Pipelines & Drift Gates** | `pytest tests/architecture/test_derivation_invariants.py` + read-only `uv run <tool-cli> check` for every implemented derivation pipeline under `tools/`. | `INV-DET-01`–`INV-DET-06`, `INV-STG-05` |
+| `staging-data-sync` | **Staging (`ed-data-sync`) & Hygiene Gates** | `pytest tests/architecture/test_staging_invariants.py`, `git check-ignore -q .local/data`, zero tracked `.db`/`.sqlite`/`.gz` check, and `tools/ed-data-sync` unit tests (when present). | `INV-BND-04`, `INV-STG-01`–`INV-STG-04` |
+| `wheel-isolation` | **Wheel Packaging Isolation** | `uv build --wheel` + `pytest tests/architecture/test_wheel_isolation.py` inspecting the built `.whl` zip archive for zero `tools/`, `data/derived/`, `.local/`, or dev CLI leakage. | `INV-BND-03` |
 
 ---
 
