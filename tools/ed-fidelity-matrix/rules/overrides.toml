@@ -1,0 +1,10 @@
+[ignored_properties]
+# Universal telemetry envelope keys, not domain state properties
+names = ["event", "timestamp"]
+
+[primary_overrides]
+# Explicit domain-curated primary writers (validated against schema_catalog.json)
+# Example: StarSystem = "Location"
+
+[mapped_state_paths]
+# Populated as src/ed_state_client/ reducers are implemented; absent entries default to "*unmapped*"

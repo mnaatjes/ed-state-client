@@ -1,6 +1,6 @@
 ---
 title: "ADR 0005: Pipeline 3 — Property-to-Event Fidelity Matrix (`tools/ed-fidelity-matrix/`)"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "ed-fidelity-matrix", "derivation-pipeline", "layer-2", "rfc-0001", "rfc-0002"]
 created_at: "2026-12-15"
 last_updated_at: "2026-12-15"

@@ -10,6 +10,7 @@ resolution-markers = [
 members = [
     "ed-corpus-miner",
     "ed-data-sync",
+    "ed-fidelity-matrix",
     "ed-schema-catalog",
     "ed-state-client",
 ]
@@ -225,6 +226,17 @@ requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
 name = "ed-data-sync"
 version = "0.1.0"
 source = { editable = "tools/ed-data-sync" }
+dependencies = [
+    { name = "rich" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
+
+[[package]]
+name = "ed-fidelity-matrix"
+version = "0.1.0"
+source = { editable = "tools/ed-fidelity-matrix" }
 dependencies = [
     { name = "rich" },
 ]
