@@ -7,15 +7,18 @@ repos:
       - id: check-yaml
       - id: check-toml
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.7.3
-    hooks:
-      - id: ruff
-        args: [--fix]
-      - id: ruff-format
-
   - repo: local
     hooks:
+      - id: ruff
+        name: ruff (from uv.lock)
+        entry: uv run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff-format (from uv.lock)
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyi]
       - id: forbid-binary-snapshots
         name: Block .local/ and binary snapshot files (.db/.sqlite/.gz)
         language: pygrep

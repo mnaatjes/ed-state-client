@@ -49,9 +49,9 @@ def test_inv_bnd_03_pyproject_wheel_target_is_strictly_runtime_package() -> None
         .get("wheel", {})
         .get("packages", [])
     )
-    assert packages == [
-        "src/ed_state_client"
-    ], f"Expected wheel packages=['src/ed_state_client'], got {packages!r}"
+    assert packages == ["src/ed_state_client"], (
+        f"Expected wheel packages=['src/ed_state_client'], got {packages!r}"
+    )
 
     root_scripts = set(data.get("project", {}).get("scripts", {}).keys())
     leaked = root_scripts & FORBIDDEN_ROOT_SCRIPTS
@@ -80,6 +80,6 @@ def test_inv_bnd_03_built_wheel_contains_zero_dev_tools_or_data(tmp_path: Path) 
 
     leaked_members = [m for m in members if m.startswith(FORBIDDEN_WHEEL_PREFIXES)]
     assert not leaked_members, f"Forbidden files leaked into wheel: {leaked_members}"
-    assert any(
-        m.startswith("ed_state_client/") for m in members
-    ), "Runtime package missing from wheel"
+    assert any(m.startswith("ed_state_client/") for m in members), (
+        "Runtime package missing from wheel"
+    )
