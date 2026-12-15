@@ -24,3 +24,9 @@ def test_inspector_and_resolver_extract_models_flags_and_writers() -> None:
     star_system_writers = {w.model_name for w in resolved.property_writers["StarSystem"]}
     assert "FSDJump" in star_system_writers
     assert "Location" in star_system_writers
+
+    # Nested sub-item dataclasses must classify as domain_submodel, never journal_event
+    assert resolved.model_categories["CargoInventoryItem"] == "domain_submodel"
+    assert resolved.model_categories["ApproachSettlementStationEconomiesItem"] == "domain_submodel"
+    name_writers = {w.model_name for w in resolved.property_writers["Name"]}
+    assert "CargoInventoryItem" not in name_writers

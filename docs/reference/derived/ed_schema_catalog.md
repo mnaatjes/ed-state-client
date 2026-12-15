@@ -12,15 +12,15 @@ ed_models_version: "0.2.1"
 
 | Metric | Count |
 | :--- | ---: |
-| `domain_submodels` | 22 |
-| `journal_events` | 377 |
-| `shared_properties` | 334 |
+| `domain_submodels` | 137 |
+| `journal_events` | 262 |
+| `shared_properties` | 244 |
 | `snapshot_models` | 9 |
 | `status_flags2_bits` | 20 |
 | `status_flags_bits` | 32 |
 | `status_telemetry_models` | 4 |
 | `total_models` | 412 |
-| `unique_properties` | 877 |
+| `unique_properties` | 558 |
 
 ## `StatusFlags` Bitmask Inventory
 
@@ -88,43 +88,43 @@ ed_models_version: "0.2.1"
 
 | Property | Writer Count | Candidate Models |
 | :--- | ---: | :--- |
-| `Name` | 84 | `ApproachSettlement`, `ApproachSettlementStationEconomiesItem`, `ApproachSettlementStationFaction`, `BackpackItem`, `BuySuit`, `BuyWeapon`, `CargoInventoryItem`, `CarrierJumpFactionsItem`, ... |
-| `MarketID` | 51 | `ApproachSettlement`, `CarrierJump`, `ColonisationConstructionDepot`, `ColonisationContribution`, `DeliverPowerMicroResources`, `Disembark`, `Docked`, `DockingCancelled`, ... |
-| `Name_Localised` | 43 | `ApproachSettlement`, `ApproachSettlementStationEconomiesItem`, `BackpackItem`, `BuySuit`, `BuyWeapon`, `CargoInventoryItem`, `CarrierJumpStationEconomiesItem`, `ChangedBackpackItem`, ... |
-| `Count` | 39 | `BackpackItem`, `BuyDrones`, `Cargo`, `CargoDepot`, `CargoInventoryItem`, `CargoTransferTransfersItem`, `ChangedBackpackItem`, `CollectItems`, ... |
-| `SystemAddress` | 35 | `ApproachBody`, `ApproachSettlement`, `CarrierBuy`, `CarrierJump`, `CarrierJumpRequest`, `CarrierLocation`, `CodexEntry`, `DiscoveryScan`, ... |
-| `StarSystem` | 30 | `ApproachBody`, `CarrierJump`, `CarrierLocation`, `Disembark`, `Docked`, `DropshipDeploy`, `Embark`, `ExtendedMarket`, ... |
-| `BodyID` | 23 | `ApproachBody`, `ApproachSettlement`, `CarrierJump`, `CarrierJumpRequest`, `CarrierLocation`, `CodexEntry`, `Disembark`, `DropshipDeploy`, ... |
-| `Type` | 23 | `BuyDrones`, `CargoTransferTransfersItem`, `ChangedBackpackItem`, `CollectCargo`, `CollectItems`, `DataScanned`, `DropItems`, `EjectCargo`, ... |
-| `CarrierID` | 20 | `CarrierBankTransfer`, `CarrierBuy`, `CarrierCrewServices`, `CarrierDepositFuel`, `CarrierDockingPermission`, `CarrierFinance`, `CarrierJumpCancelled`, `CarrierJumpRequest`, ... |
-| `Cost` | 19 | `BookDropship`, `BookTaxi`, `BuyAmmo`, `BuyExplorationData`, `BuyTradeData`, `CarrierModulePackBuy`, `CarrierShipPackBuy`, `CrewHire`, ... |
-| `StationName` | 19 | `CarrierJump`, `Disembark`, `Docked`, `DockingCancelled`, `DockingDenied`, `DockingGranted`, `DockingRequested`, `DockingTimeout`, ... |
-| `ShipID` | 18 | `FetchRemoteModule`, `LoadGame`, `Loadout`, `MassModuleStore`, `ModuleBuy`, `ModuleBuyAndStore`, `ModuleRetrieve`, `ModuleSell`, ... |
-| `CarrierType` | 17 | `CarrierBankTransfer`, `CarrierBuy`, `CarrierCrewServices`, `CarrierDockingPermission`, `CarrierFinance`, `CarrierJumpCancelled`, `CarrierJumpRequest`, `CarrierLocation`, ... |
+| `Name` | 47 | `ApproachSettlement`, `BackpackItem`, `BuySuit`, `BuyWeapon`, `CarrierNameChange`, `CarrierStats`, `ChangedBackpackItem`, `ClearSavedGame`, ... |
+| `MarketID` | 46 | `ApproachSettlement`, `CarrierJump`, `ColonisationConstructionDepot`, `ColonisationContribution`, `DeliverPowerMicroResources`, `Disembark`, `Docked`, `DockingCancelled`, ... |
+| `SystemAddress` | 31 | `ApproachBody`, `ApproachSettlement`, `CarrierBuy`, `CarrierJump`, `CarrierJumpRequest`, `CarrierLocation`, `CodexEntry`, `DiscoveryScan`, ... |
+| `Count` | 25 | `BackpackItem`, `BuyDrones`, `Cargo`, `CargoDepot`, `ChangedBackpackItem`, `CollectItems`, `DropItems`, `EjectCargo`, ... |
+| `Name_Localised` | 23 | `ApproachSettlement`, `BackpackItem`, `BuySuit`, `BuyWeapon`, `ChangedBackpackItem`, `CodexEntry`, `CollectItems`, `ColonisationConstructionResource`, ... |
+| `StarSystem` | 22 | `ApproachBody`, `CarrierJump`, `CarrierLocation`, `Disembark`, `Docked`, `DropshipDeploy`, `Embark`, `FSDJump`, ... |
+| `BodyID` | 20 | `ApproachBody`, `ApproachSettlement`, `CarrierJump`, `CarrierJumpRequest`, `CarrierLocation`, `CodexEntry`, `Disembark`, `DropshipDeploy`, ... |
+| `Type` | 19 | `BuyDrones`, `ChangedBackpackItem`, `CollectCargo`, `CollectItems`, `DataScanned`, `DropItems`, `EjectCargo`, `EngineerContribution`, ... |
+| `Cost` | 17 | `BookDropship`, `BookTaxi`, `BuyAmmo`, `BuyExplorationData`, `BuyTradeData`, `CrewHire`, `ModuleRetrieve`, `ModuleStore`, ... |
 | `Body` | 16 | `ApproachBody`, `AsteroidCracked`, `CarrierJump`, `CarrierJumpRequest`, `Disembark`, `DropshipDeploy`, `Embark`, `FSDJump`, ... |
-| `Faction` | 15 | `Bounty`, `BountyRewardsItem`, `CommitCrime`, `CrewHire`, `EngineerContribution`, `Interdicted`, `Interdiction`, `MissionAccepted`, ... |
-| `Power` | 15 | `ExtendedModuleInfoModulesItem`, `Interdicted`, `Interdiction`, `Powerplay`, `PowerplayCollect`, `PowerplayDeliver`, `PowerplayFastTrack`, `PowerplayJoin`, ... |
-| `Category` | 13 | `CodexEntry`, `ExtendedMarketItemsItem`, `MaterialCollected`, `MaterialDiscarded`, `MaterialDiscovered`, `MaterialTradePaid`, `MaterialTradeReceived`, `MissionCompletedMaterialsRewardItem`, ... |
-| `MissionID` | 13 | `BackpackItem`, `CargoDepot`, `CargoInventoryItem`, `ChangedBackpackItem`, `CollectCargo`, `Mission`, `MissionAbandoned`, `MissionAccepted`, ... |
+| `ShipID` | 16 | `FetchRemoteModule`, `LoadGame`, `Loadout`, `MassModuleStore`, `ModuleBuy`, `ModuleBuyAndStore`, `ModuleRetrieve`, `ModuleSell`, ... |
+| `StationName` | 16 | `CarrierJump`, `Disembark`, `Docked`, `DockingCancelled`, `DockingDenied`, `DockingGranted`, `DockingRequested`, `DockingTimeout`, ... |
+| `CarrierID` | 15 | `CarrierBankTransfer`, `CarrierBuy`, `CarrierCrewServices`, `CarrierDepositFuel`, `CarrierDockingPermission`, `CarrierFinance`, `CarrierJumpCancelled`, `CarrierJumpRequest`, ... |
+| `Power` | 14 | `Interdicted`, `Interdiction`, `Powerplay`, `PowerplayCollect`, `PowerplayDeliver`, `PowerplayFastTrack`, `PowerplayJoin`, `PowerplayLeave`, ... |
+| `CarrierType` | 13 | `CarrierBankTransfer`, `CarrierBuy`, `CarrierCrewServices`, `CarrierDockingPermission`, `CarrierFinance`, `CarrierJumpCancelled`, `CarrierJumpRequest`, `CarrierLocation`, ... |
 | `Ship` | 13 | `FetchRemoteModule`, `LoadGame`, `Loadout`, `MassModuleStore`, `ModuleBuy`, `ModuleBuyAndStore`, `ModuleRetrieve`, `ModuleSell`, ... |
-| `StationType` | 13 | `CarrierJump`, `Disembark`, `Docked`, `DockingCancelled`, `DockingDenied`, `DockingGranted`, `DockingRequested`, `DockingTimeout`, ... |
-| `System` | 13 | `BuyExplorationData`, `BuyTradeData`, `CodexEntry`, `CommunityGoalDiscard`, `CommunityGoalJoin`, `CommunityGoalReward`, `MissionCompletedFactionEffectsItemInfluenceItem`, `PowerplayVote`, ... |
-| `Type_Localised` | 13 | `CargoTransferTransfersItem`, `CollectCargo`, `DataScanned`, `EjectCargo`, `FSSBodySignalsSignalsItem`, `MarketBuy`, `MarketSell`, `MiningRefined`, ... |
+| `Faction` | 12 | `Bounty`, `CommitCrime`, `CrewHire`, `EngineerContribution`, `Interdicted`, `Interdiction`, `MissionAccepted`, `MissionCompleted`, ... |
 | `Multicrew` | 12 | `CarrierJump`, `Disembark`, `Docked`, `Embark`, `FSDJump`, `Liftoff`, `Location`, `Statistics`, ... |
-| `ShipType` | 12 | `ExtendedShipyardPriceListItem`, `SellShipOnRebuy`, `ShipRedeemed`, `ShipyardBankDeposit`, `ShipyardBuy`, `ShipyardNew`, `ShipyardRedeem`, `ShipyardSell`, ... |
+| `StationType` | 12 | `CarrierJump`, `Disembark`, `Docked`, `DockingCancelled`, `DockingDenied`, `DockingGranted`, `DockingRequested`, `DockingTimeout`, ... |
+| `System` | 12 | `BuyExplorationData`, `BuyTradeData`, `CodexEntry`, `CommunityGoalDiscard`, `CommunityGoalJoin`, `CommunityGoalReward`, `PowerplayVote`, `Screenshot`, ... |
 | `Taxi` | 12 | `CarrierJump`, `Disembark`, `Docked`, `Embark`, `FSDJump`, `Liftoff`, `Location`, `StartJump`, ... |
-| `Amount` | 11 | `CarrierDepositFuel`, `ColonisationContributionResource`, `NpcCrewPaidWage`, `PayBounties`, `PayFines`, `PayLegacyFines`, `PowerplaySalary`, `RedeemVoucher`, ... |
-| `ShipType_Localised` | 11 | `ExtendedShipyardPriceListItem`, `ShipRedeemed`, `ShipyardBankDeposit`, `ShipyardBuy`, `ShipyardNew`, `ShipyardRedeem`, `ShipyardSell`, `ShipyardSwap`, ... |
+| `MissionID` | 11 | `BackpackItem`, `CargoDepot`, `ChangedBackpackItem`, `CollectCargo`, `Mission`, `MissionAbandoned`, `MissionAccepted`, `MissionCompleted`, ... |
+| `Amount` | 10 | `CarrierDepositFuel`, `ColonisationContributionResource`, `NpcCrewPaidWage`, `PayBounties`, `PayFines`, `PayLegacyFines`, `PowerplaySalary`, `RedeemVoucher`, ... |
 | `ID` | 10 | `Disembark`, `DockFighter`, `DockSRV`, `Embark`, `FighterDestroyed`, `FighterRebuilt`, `LaunchFighter`, `LaunchSRV`, ... |
-| `Price` | 10 | `BuySuit`, `BuyWeapon`, `CarrierBuy`, `CarrierTradeOrder`, `ExtendedFCMaterialsItemsItem`, `NewBuyMicroResources`, `OldBuyMicroResources`, `SellMicroResources`, ... |
-| `BodyName` | 9 | `ApproachSettlement`, `FSSBodySignals`, `SAAScanComplete`, `SAASignalsFound`, `ScanBody`, `ScanOther`, `ScanPlanet`, `ScanStar`, ... |
-| `Crew` | 9 | `CarrierStats`, `CarrierStatsSpaceUsage`, `CrewLaunchFighter`, `CrewMemberJoins`, `CrewMemberQuits`, `CrewMemberRoleChange`, `Embark`, `KickCrewMember`, ... |
-| `FactionState` | 9 | `ApproachSettlementStationFaction`, `CarrierJumpFactionsItem`, `CarrierJumpSystemFaction`, `DockedStationFaction`, `FSDJumpFactionsItem`, `FSDJumpSystemFaction`, `LocationFactionsItem`, `LocationStationFaction`, ... |
-| `Reward` | 9 | `Bounty`, `BountyRewardsItem`, `CapShipBond`, `CommunityGoalReward`, `DatalinkVoucher`, `FactionKillBond`, `MissionAccepted`, `MissionCompleted`, ... |
-| `Slot` | 9 | `EngineerCraft`, `EngineerLegacyConvert`, `ExtendedModuleInfoModulesItem`, `LoadoutModulesItem`, `MassModuleStoreItemsItem`, `ModuleBuy`, `ModuleRetrieve`, `ModuleSell`, ... |
+| `Type_Localised` | 10 | `CollectCargo`, `DataScanned`, `EjectCargo`, `MarketBuy`, `MarketSell`, `MiningRefined`, `PowerplayCollect`, `PowerplayDeliver`, ... |
+| `Price` | 9 | `BuySuit`, `BuyWeapon`, `CarrierBuy`, `CarrierTradeOrder`, `NewBuyMicroResources`, `OldBuyMicroResources`, `SellMicroResources`, `SellSuit`, ... |
+| `ShipType` | 9 | `SellShipOnRebuy`, `ShipRedeemed`, `ShipyardBankDeposit`, `ShipyardBuy`, `ShipyardNew`, `ShipyardRedeem`, `ShipyardSell`, `ShipyardSwap`, ... |
 | `SquadronName` | 9 | `AppliedToSquadron`, `InvitedToSquadron`, `JoinedSquadron`, `LeftSquadron`, `SharedBookmarkToSquadron`, `SquadronCreated`, `SquadronDemotion`, `SquadronPromotion`, ... |
-| `State` | 9 | `CarrierJumpFactionsItemActiveStatesItem`, `CarrierJumpFactionsItemPendingStatesItem`, `CarrierJumpFactionsItemRecoveringStatesItem`, `FSDJumpFactionsItemActiveStatesItem`, `FSDJumpFactionsItemPendingStatesItem`, `FSDJumpFactionsItemRecoveringStatesItem`, `LocationFactionsItemActiveStatesItem`, `LocationFactionsItemPendingStatesItem`, ... |
 | `SuitID` | 9 | `BuySuit`, `CreateSuitLoadout`, `DeleteSuitLoadout`, `LoadoutEquipModule`, `RenameSuitLoadout`, `SellSuit`, `SuitLoadout`, `SwitchSuitLoadout`, ... |
-| `Class` | 8 | `BuyWeapon`, `CreateSuitLoadoutModulesItem`, `LoadoutEquipModule`, `SellWeapon`, `SuitLoadoutModulesItem`, `SwitchSuitLoadoutModulesItem`, `UpgradeSuit`, `UpgradeWeapon` |
-| `Engineer` | 8 | `EngineerApply`, `EngineerBase`, `EngineerContribution`, `EngineerCraft`, `EngineerLegacyConvert`, `LoadoutModulesItemEngineering`, `LockedEngineer`, `UnlockedEngineer` |
-| `Items` | 8 | `Backpack`, `ExtendedFCMaterials`, `ExtendedMarket`, `ExtendedOutfitting`, `MassModuleStore`, `Repair`, `ShipLocker`, `StoredModules` |
+| `Crew` | 8 | `CarrierStats`, `CrewLaunchFighter`, `CrewMemberJoins`, `CrewMemberQuits`, `CrewMemberRoleChange`, `Embark`, `KickCrewMember`, `Statistics` |
+| `Reward` | 8 | `Bounty`, `CapShipBond`, `CommunityGoalReward`, `DatalinkVoucher`, `FactionKillBond`, `MissionAccepted`, `MissionCompleted`, `SearchAndRescue` |
+| `ShipType_Localised` | 8 | `ShipRedeemed`, `ShipyardBankDeposit`, `ShipyardBuy`, `ShipyardNew`, `ShipyardRedeem`, `ShipyardSell`, `ShipyardSwap`, `ShipyardTransfer` |
+| `SquadronID` | 8 | `JoinedSquadron`, `LeftSquadron`, `SharedBookmarkToSquadron`, `ShipTargeted`, `SquadronCreated`, `SquadronDemotion`, `SquadronPromotion`, `SquadronStartup` |
+| `Category` | 7 | `CodexEntry`, `MaterialCollected`, `MaterialDiscarded`, `MaterialDiscovered`, `OldBuyMicroResources`, `ScientificResearch`, `TradeMicroResources` |
+| `Latitude` | 7 | `ApproachSettlement`, `CodexEntry`, `Liftoff`, `Location`, `Screenshot`, `Status`, `Touchdown` |
+| `Longitude` | 7 | `ApproachSettlement`, `CodexEntry`, `Liftoff`, `Location`, `Screenshot`, `Status`, `Touchdown` |
+| `BodyName` | 6 | `ApproachSettlement`, `FSSBodySignals`, `SAAScanComplete`, `SAASignalsFound`, `ScanBody`, `Status` |
+| `LoadoutID` | 6 | `CreateSuitLoadout`, `DeleteSuitLoadout`, `LoadoutEquipModule`, `RenameSuitLoadout`, `SuitLoadout`, `SwitchSuitLoadout` |
+| `LoadoutName` | 6 | `CreateSuitLoadout`, `DeleteSuitLoadout`, `LoadoutEquipModule`, `RenameSuitLoadout`, `SuitLoadout`, `SwitchSuitLoadout` |
+| `SellPrice` | 6 | `MarketSell`, `ModuleBuy`, `ModuleSell`, `ModuleSellRemote`, `SellDrones`, `ShipyardBuy` |

@@ -34,8 +34,6 @@ def classify_model(model: ModelInfo) -> str:
         return "snapshot_model"
     if "JournalEvent" in model.bases or model.name == "JournalEvent":
         return "journal_event"
-    if "events" in model.module.split("."):
-        return "journal_event"
     return "domain_submodel"
 
 
