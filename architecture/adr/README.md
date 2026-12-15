@@ -15,3 +15,4 @@ last_updated_at: "2026-12-15"
 | [ADR 0004](0004_ed_corpus_miner_pipeline_architecture.md) | Pipeline 2 — Empirical Gameplay Profiler (`tools/ed-corpus-miner/`) | Accepted | 2026-12-15 |
 | [ADR 0005](0005_ed_fidelity_matrix_pipeline_architecture.md) | Pipeline 3 — Property-to-Event Fidelity Matrix (`tools/ed-fidelity-matrix/`) | Accepted | 2026-12-15 |
 | [ADR 0006](0006_ed_mutex_resolver_pipeline_architecture.md) | Pipeline 4 — Mutual-Exclusivity & Clearing Invariants (`tools/ed-mutex-resolver/`) | Accepted | 2026-12-15 |
+| [ADR 0007](0007_ed_hydration_mapper_pipeline_architecture.md) | Pipeline 5 — Companion Snapshot & Lifecycle Reset Map (`tools/ed-hydration-mapper/`) | Proposed | 2026-12-15 |
