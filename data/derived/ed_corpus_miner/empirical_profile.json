@@ -1,0 +1,1492 @@
+{
+  "input_fingerprints": {
+    "tools/ed-corpus-miner/rules/miner_config.toml": "sha256:f4dc7c55f574f8e8e0eae42696c6fafc6bef357524fa21385c0046c81a7e41d6"
+  },
+  "payload": {
+    "event_stats": {
+      "Bounty": {
+        "cadence_per_hour": 0.444816,
+        "count": 9,
+        "field_presence_rates": {
+          "PilotName": 1.0,
+          "PilotName_Localised": 1.0,
+          "Rewards": 1.0,
+          "Target": 1.0,
+          "Target_Localised": 0.888889,
+          "TotalReward": 1.0,
+          "VictimFaction": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 135.322
+      },
+      "BuyAmmo": {
+        "cadence_per_hour": 0.296544,
+        "count": 6,
+        "field_presence_rates": {
+          "Cost": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 2493.196
+      },
+      "Cargo": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "Count": 1.0,
+          "Inventory": 0.666667,
+          "Vessel": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 24369.53
+      },
+      "CargoTransfer": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Transfers": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "CarrierJump": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Body": 1.0,
+          "BodyID": 1.0,
+          "BodyType": 1.0,
+          "Docked": 1.0,
+          "Factions": 1.0,
+          "MarketID": 1.0,
+          "Multicrew": 1.0,
+          "Population": 1.0,
+          "StarPos": 1.0,
+          "StarSystem": 1.0,
+          "StationEconomies": 1.0,
+          "StationEconomy": 1.0,
+          "StationEconomy_Localised": 1.0,
+          "StationFaction": 1.0,
+          "StationGovernment": 1.0,
+          "StationGovernment_Localised": 1.0,
+          "StationName": 1.0,
+          "StationServices": 1.0,
+          "StationType": 1.0,
+          "SystemAddress": 1.0,
+          "SystemAllegiance": 1.0,
+          "SystemEconomy": 1.0,
+          "SystemEconomy_Localised": 1.0,
+          "SystemFaction": 1.0,
+          "SystemGovernment": 1.0,
+          "SystemGovernment_Localised": 1.0,
+          "SystemSecondEconomy": 1.0,
+          "SystemSecondEconomy_Localised": 1.0,
+          "SystemSecurity": 1.0,
+          "SystemSecurity_Localised": 1.0,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "CarrierJumpRequest": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Body": 1.0,
+          "BodyID": 1.0,
+          "CarrierID": 1.0,
+          "CarrierType": 1.0,
+          "DepartureTime": 1.0,
+          "SystemAddress": 1.0,
+          "SystemName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "CarrierLocation": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "BodyID": 1.0,
+          "CarrierID": 1.0,
+          "CarrierType": 1.0,
+          "StarSystem": 1.0,
+          "SystemAddress": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 3343.198
+      },
+      "CarrierStats": {
+        "cadence_per_hour": 0.197696,
+        "count": 4,
+        "field_presence_rates": {
+          "AllowNotorious": 1.0,
+          "Callsign": 1.0,
+          "CarrierID": 1.0,
+          "CarrierType": 1.0,
+          "Crew": 1.0,
+          "DockingAccess": 1.0,
+          "Finance": 1.0,
+          "FuelLevel": 1.0,
+          "JumpRangeCurr": 1.0,
+          "JumpRangeMax": 1.0,
+          "ModulePacks": 1.0,
+          "Name": 1.0,
+          "PendingDecommission": 1.0,
+          "ShipPacks": 1.0,
+          "SpaceUsage": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 21.292
+      },
+      "Commander": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "FID": 1.0,
+          "Name": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48751.66
+      },
+      "CommitCrime": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "CrimeType": 1.0,
+          "Jurisdictions": 1.0,
+          "Victim": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 37.677
+      },
+      "CrimeBountyPayoff": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Jurisdictions": 1.0,
+          "MaxTierPaidOff": 1.0,
+          "WasGlobalPayoff": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "CrimeConfirm": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Jurisdictions": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "Docked": {
+        "cadence_per_hour": 0.444816,
+        "count": 9,
+        "field_presence_rates": {
+          "DistFromStarLS": 1.0,
+          "LandingPads": 1.0,
+          "MarketID": 1.0,
+          "Multicrew": 1.0,
+          "StarSystem": 1.0,
+          "StationAllegiance": 0.111111,
+          "StationEconomies": 1.0,
+          "StationEconomy": 1.0,
+          "StationEconomy_Localised": 1.0,
+          "StationFaction": 1.0,
+          "StationGovernment": 1.0,
+          "StationGovernment_Localised": 1.0,
+          "StationName": 1.0,
+          "StationServices": 1.0,
+          "StationType": 1.0,
+          "SystemAddress": 1.0,
+          "Taxi": 1.0,
+          "Wanted": 0.111111,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1041.818
+      },
+      "DockingDenied": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "MarketID": 1.0,
+          "Reason": 1.0,
+          "StationName": 1.0,
+          "StationType": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "DockingGranted": {
+        "cadence_per_hour": 0.444816,
+        "count": 9,
+        "field_presence_rates": {
+          "LandingPad": 1.0,
+          "MarketID": 1.0,
+          "StationName": 1.0,
+          "StationType": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1055.491
+      },
+      "DockingRequested": {
+        "cadence_per_hour": 0.444816,
+        "count": 9,
+        "field_presence_rates": {
+          "LandingPads": 1.0,
+          "MarketID": 1.0,
+          "StationName": 1.0,
+          "StationType": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1055.228
+      },
+      "EngineerProgress": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Engineers": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48750.076
+      },
+      "FSDJump": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "Body": 1.0,
+          "BodyID": 1.0,
+          "BodyType": 1.0,
+          "Factions": 1.0,
+          "FuelLevel": 1.0,
+          "FuelUsed": 1.0,
+          "JumpDist": 1.0,
+          "Multicrew": 1.0,
+          "Population": 1.0,
+          "StarPos": 1.0,
+          "StarSystem": 1.0,
+          "SystemAddress": 1.0,
+          "SystemAllegiance": 1.0,
+          "SystemEconomy": 1.0,
+          "SystemEconomy_Localised": 1.0,
+          "SystemFaction": 1.0,
+          "SystemGovernment": 1.0,
+          "SystemGovernment_Localised": 1.0,
+          "SystemSecondEconomy": 1.0,
+          "SystemSecondEconomy_Localised": 1.0,
+          "SystemSecurity": 1.0,
+          "SystemSecurity_Localised": 1.0,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 604.068
+      },
+      "FSDTarget": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "Name": 1.0,
+          "RemainingJumpsInRoute": 0.8,
+          "StarClass": 1.0,
+          "SystemAddress": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 591.957
+      },
+      "FSSSignalDiscovered": {
+        "cadence_per_hour": 15.618,
+        "count": 316,
+        "field_presence_rates": {
+          "IsStation": 0.813291,
+          "SignalName": 1.0,
+          "SignalName_Localised": 0.155063,
+          "SignalType": 1.0,
+          "SystemAddress": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 0.0
+      },
+      "FactionKillBond": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "AwardingFaction": 1.0,
+          "Reward": 1.0,
+          "VictimFaction": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 49328.533
+      },
+      "Fileheader": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Odyssey": 1.0,
+          "build": 1.0,
+          "event": 1.0,
+          "gameversion": 1.0,
+          "language": 1.0,
+          "part": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48736.556
+      },
+      "GameModeChange": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "GameMode": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48751.714
+      },
+      "HeatDamage": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "HeatWarning": {
+        "cadence_per_hour": 0.296544,
+        "count": 6,
+        "field_presence_rates": {
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 44.607
+      },
+      "HullDamage": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Fighter": 1.0,
+          "Health": 1.0,
+          "PlayerPilot": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "LoadGame": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Commander": 1.0,
+          "Credits": 1.0,
+          "FID": 1.0,
+          "FuelCapacity": 1.0,
+          "FuelLevel": 1.0,
+          "GameMode": 1.0,
+          "Horizons": 1.0,
+          "Loan": 1.0,
+          "Odyssey": 1.0,
+          "Ship": 1.0,
+          "ShipID": 1.0,
+          "ShipIdent": 1.0,
+          "ShipName": 1.0,
+          "Ship_Localised": 1.0,
+          "build": 1.0,
+          "event": 1.0,
+          "gameversion": 1.0,
+          "language": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48751.714
+      },
+      "Loadout": {
+        "cadence_per_hour": 0.197696,
+        "count": 4,
+        "field_presence_rates": {
+          "CargoCapacity": 1.0,
+          "FuelCapacity": 1.0,
+          "HullHealth": 1.0,
+          "HullValue": 1.0,
+          "MaxJumpRange": 1.0,
+          "Modules": 1.0,
+          "ModulesValue": 1.0,
+          "Rebuy": 1.0,
+          "Ship": 1.0,
+          "ShipID": 1.0,
+          "ShipIdent": 1.0,
+          "ShipName": 1.0,
+          "UnladenMass": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 8050.477
+      },
+      "Location": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Body": 1.0,
+          "BodyID": 1.0,
+          "BodyType": 1.0,
+          "Conflicts": 1.0,
+          "ControllingPower": 1.0,
+          "DistFromStarLS": 1.0,
+          "Docked": 1.0,
+          "Factions": 1.0,
+          "MarketID": 1.0,
+          "Multicrew": 1.0,
+          "Population": 1.0,
+          "PowerplayState": 1.0,
+          "PowerplayStateControlProgress": 1.0,
+          "PowerplayStateReinforcement": 1.0,
+          "PowerplayStateUndermining": 1.0,
+          "Powers": 1.0,
+          "StarPos": 1.0,
+          "StarSystem": 1.0,
+          "StationEconomies": 1.0,
+          "StationEconomy": 1.0,
+          "StationEconomy_Localised": 1.0,
+          "StationFaction": 1.0,
+          "StationGovernment": 1.0,
+          "StationGovernment_Localised": 1.0,
+          "StationName": 1.0,
+          "StationServices": 1.0,
+          "StationType": 1.0,
+          "SystemAddress": 1.0,
+          "SystemAllegiance": 1.0,
+          "SystemEconomy": 1.0,
+          "SystemEconomy_Localised": 1.0,
+          "SystemFaction": 1.0,
+          "SystemGovernment": 1.0,
+          "SystemGovernment_Localised": 1.0,
+          "SystemSecondEconomy": 1.0,
+          "SystemSecondEconomy_Localised": 1.0,
+          "SystemSecurity": 1.0,
+          "SystemSecurity_Localised": 1.0,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48740.593
+      },
+      "MaterialCollected": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Category": 1.0,
+          "Count": 1.0,
+          "Name": 1.0,
+          "Name_Localised": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 0.543
+      },
+      "Materials": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Encoded": 1.0,
+          "Manufactured": 1.0,
+          "Raw": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48751.66
+      },
+      "MissionAccepted": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "DestinationStation": 1.0,
+          "DestinationSystem": 1.0,
+          "Expiry": 1.0,
+          "Faction": 1.0,
+          "Influence": 1.0,
+          "LocalisedName": 1.0,
+          "MissionID": 1.0,
+          "Name": 1.0,
+          "Reputation": 1.0,
+          "Reward": 1.0,
+          "TargetFaction": 1.0,
+          "Wing": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 4.552
+      },
+      "MissionCompleted": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "DestinationStation": 1.0,
+          "DestinationSystem": 1.0,
+          "Faction": 1.0,
+          "FactionEffects": 1.0,
+          "LocalisedName": 1.0,
+          "MissionID": 1.0,
+          "Name": 1.0,
+          "Reward": 1.0,
+          "TargetFaction": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 380.424
+      },
+      "Missions": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Active": 1.0,
+          "Complete": 1.0,
+          "Failed": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48740.01
+      },
+      "ModuleInfo": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1474.901
+      },
+      "Music": {
+        "cadence_per_hour": 6.919367,
+        "count": 140,
+        "field_presence_rates": {
+          "MusicTrack": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 26.684
+      },
+      "NavBeaconScan": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "NumBodies": 1.0,
+          "SystemAddress": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 57658.532
+      },
+      "NavRoute": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 626.977
+      },
+      "NavRouteClear": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 603.818
+      },
+      "Progress": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "CQC": 1.0,
+          "Combat": 1.0,
+          "Empire": 1.0,
+          "Exobiologist": 1.0,
+          "Explore": 1.0,
+          "Federation": 1.0,
+          "Soldier": 1.0,
+          "Trade": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48750.076
+      },
+      "Rank": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "CQC": 1.0,
+          "Combat": 1.0,
+          "Empire": 1.0,
+          "Exobiologist": 1.0,
+          "Explore": 1.0,
+          "Federation": 1.0,
+          "Soldier": 1.0,
+          "Trade": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48750.076
+      },
+      "ReceiveText": {
+        "cadence_per_hour": 5.881462,
+        "count": 119,
+        "field_presence_rates": {
+          "Channel": 1.0,
+          "From": 1.0,
+          "From_Localised": 0.663866,
+          "Message": 1.0,
+          "Message_Localised": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 46.005
+      },
+      "RedeemVoucher": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Amount": 1.0,
+          "Factions": 1.0,
+          "Type": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "RefuelAll": {
+        "cadence_per_hour": 0.444816,
+        "count": 9,
+        "field_presence_rates": {
+          "Amount": 1.0,
+          "Cost": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1131.625
+      },
+      "Repair": {
+        "cadence_per_hour": 0.049424,
+        "count": 1,
+        "field_presence_rates": {
+          "Cost": 1.0,
+          "Items": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": null
+      },
+      "RepairAll": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "Cost": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 28245.358
+      },
+      "Reputation": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Alliance": 1.0,
+          "Empire": 1.0,
+          "Federation": 1.0,
+          "Independent": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48750.076
+      },
+      "ReservoirReplenished": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "FuelMain": 1.0,
+          "FuelReservoir": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1449.219
+      },
+      "Scan": {
+        "cadence_per_hour": 4.596437,
+        "count": 93,
+        "field_presence_rates": {
+          "AbsoluteMagnitude": 0.064516,
+          "Age_MY": 0.064516,
+          "AscendingNode": 0.55914,
+          "Atmosphere": 0.516129,
+          "AtmosphereComposition": 0.354839,
+          "AtmosphereType": 0.494624,
+          "AxialTilt": 0.580645,
+          "BodyID": 1.0,
+          "BodyName": 1.0,
+          "Composition": 0.494624,
+          "DistanceFromArrivalLS": 1.0,
+          "Eccentricity": 0.55914,
+          "Landable": 0.516129,
+          "Luminosity": 0.064516,
+          "MassEM": 0.516129,
+          "Materials": 0.236559,
+          "MeanAnomaly": 0.55914,
+          "OrbitalInclination": 0.55914,
+          "OrbitalPeriod": 0.55914,
+          "Parents": 0.978495,
+          "Periapsis": 0.55914,
+          "PlanetClass": 0.516129,
+          "Radius": 0.580645,
+          "ReserveLevel": 0.021505,
+          "Rings": 0.075269,
+          "RotationPeriod": 0.580645,
+          "ScanType": 1.0,
+          "SemiMajorAxis": 0.55914,
+          "StarSystem": 1.0,
+          "StarType": 0.064516,
+          "StellarMass": 0.064516,
+          "Subclass": 0.064516,
+          "SurfaceGravity": 0.516129,
+          "SurfacePressure": 0.516129,
+          "SurfaceTemperature": 0.580645,
+          "SystemAddress": 1.0,
+          "TerraformState": 0.516129,
+          "TidalLock": 0.516129,
+          "Volcanism": 0.516129,
+          "WasDiscovered": 1.0,
+          "WasFootfalled": 1.0,
+          "WasMapped": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 0.0
+      },
+      "ScanBaryCentre": {
+        "cadence_per_hour": 0.197696,
+        "count": 4,
+        "field_presence_rates": {
+          "AscendingNode": 1.0,
+          "BodyID": 1.0,
+          "Eccentricity": 1.0,
+          "MeanAnomaly": 1.0,
+          "OrbitalInclination": 1.0,
+          "OrbitalPeriod": 1.0,
+          "Periapsis": 1.0,
+          "SemiMajorAxis": 1.0,
+          "StarSystem": 1.0,
+          "SystemAddress": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 1212.245
+      },
+      "Scanned": {
+        "cadence_per_hour": 0.494241,
+        "count": 10,
+        "field_presence_rates": {
+          "ScanType": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 904.594
+      },
+      "ShieldState": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "ShieldsUp": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 118.613
+      },
+      "ShipLocker": {
+        "cadence_per_hour": 1.82869,
+        "count": 37,
+        "field_presence_rates": {
+          "Components": 0.972973,
+          "Consumables": 0.972973,
+          "Data": 0.972973,
+          "Items": 0.972973,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 131.961
+      },
+      "ShipTargeted": {
+        "cadence_per_hour": 7.512456,
+        "count": 152,
+        "field_presence_rates": {
+          "Faction": 0.776316,
+          "GlobalBounty": 0.394737,
+          "GlobalFine": 0.394737,
+          "HullHealth": 0.756579,
+          "LegalStatus": 0.756579,
+          "LocalUnconfirmedFactionBounty": 0.756579,
+          "LocalUnconfirmedFactionFine": 0.756579,
+          "LocalUnconfirmedPowerBounty": 0.368421,
+          "LocalUnconfirmedPowerFine": 0.368421,
+          "PilotName": 0.486842,
+          "PilotName_Localised": 0.486842,
+          "PilotRank": 0.486842,
+          "ScanStage": 0.776316,
+          "ShieldHealth": 0.756579,
+          "Ship": 0.776316,
+          "Ship_Localised": 0.5,
+          "Subsystem": 0.006579,
+          "SubsystemHealth": 0.006579,
+          "Subsystem_Localised": 0.006579,
+          "TargetLocked": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 3.822
+      },
+      "Shipyard": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "MarketID": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 28010.487
+      },
+      "ShipyardSwap": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "MarketID": 1.0,
+          "ShipID": 1.0,
+          "ShipType": 1.0,
+          "ShipType_Localised": 1.0,
+          "StoreOldShip": 1.0,
+          "StoreShipID": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 55985.41
+      },
+      "Shutdown": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 57489.349
+      },
+      "SquadronStartup": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "CurrentRank": 1.0,
+          "CurrentRankName": 1.0,
+          "SquadronID": 1.0,
+          "SquadronName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48751.655
+      },
+      "StartJump": {
+        "cadence_per_hour": 0.691937,
+        "count": 14,
+        "field_presence_rates": {
+          "JumpType": 1.0,
+          "StarClass": 0.214286,
+          "StarSystem": 0.214286,
+          "SystemAddress": 0.214286,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 413.05
+      },
+      "Statistics": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Bank_Account": 1.0,
+          "Combat": 1.0,
+          "Crafting": 1.0,
+          "Crew": 1.0,
+          "Crime": 1.0,
+          "Exobiology": 1.0,
+          "Exploration": 1.0,
+          "FLEETCARRIER": 1.0,
+          "Material_Trader_Stats": 1.0,
+          "Mining": 1.0,
+          "Multicrew": 1.0,
+          "Passengers": 1.0,
+          "Search_And_Rescue": 1.0,
+          "Smuggling": 1.0,
+          "Squadron": 1.0,
+          "Trading": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 48742.099
+      },
+      "Status": {
+        "cadence_per_hour": 49.572324,
+        "count": 1003,
+        "field_presence_rates": {
+          "Altitude": 0.013958,
+          "Balance": 0.996012,
+          "BodyName": 0.013958,
+          "Cargo": 0.996012,
+          "Destination": 0.928215,
+          "FireGroup": 0.996012,
+          "Flags": 1.0,
+          "Flags2": 0.996012,
+          "Fuel": 0.996012,
+          "GuiFocus": 0.996012,
+          "Heading": 0.013958,
+          "Latitude": 0.013958,
+          "LegalState": 0.996012,
+          "Longitude": 0.013958,
+          "Pips": 0.996012,
+          "PlanetRadius": 0.013958,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 4.063
+      },
+      "StoredShips": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "MarketID": 1.0,
+          "ShipsHere": 1.0,
+          "ShipsRemote": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 28010.487
+      },
+      "SupercruiseDestinationDrop": {
+        "cadence_per_hour": 0.593089,
+        "count": 12,
+        "field_presence_rates": {
+          "MarketID": 0.666667,
+          "Threat": 1.0,
+          "Type": 1.0,
+          "Type_Localised": 0.333333,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 631.746
+      },
+      "SupercruiseEntry": {
+        "cadence_per_hour": 0.543665,
+        "count": 11,
+        "field_presence_rates": {
+          "Multicrew": 1.0,
+          "StarSystem": 1.0,
+          "SystemAddress": 1.0,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 709.083
+      },
+      "SupercruiseExit": {
+        "cadence_per_hour": 0.642513,
+        "count": 13,
+        "field_presence_rates": {
+          "Body": 1.0,
+          "BodyID": 1.0,
+          "BodyType": 1.0,
+          "Multicrew": 1.0,
+          "StarSystem": 1.0,
+          "SystemAddress": 1.0,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 547.219
+      },
+      "UnderAttack": {
+        "cadence_per_hour": 0.988481,
+        "count": 20,
+        "field_presence_rates": {
+          "Target": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 74.196
+      },
+      "Undocked": {
+        "cadence_per_hour": 0.444816,
+        "count": 9,
+        "field_presence_rates": {
+          "MarketID": 1.0,
+          "Multicrew": 1.0,
+          "StationName": 1.0,
+          "StationType": 1.0,
+          "Taxi": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 556.446
+      }
+    },
+    "snapshot_stats": {
+      "Backpack": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Components": 1.0,
+          "Consumables": 1.0,
+          "Data": 1.0,
+          "Items": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 65670.165
+      },
+      "Cargo": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "Count": 1.0,
+          "Inventory": 1.0,
+          "Vessel": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 8465.726
+      },
+      "Market": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Items": 1.0,
+          "MarketID": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "StationType": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 65670.094
+      },
+      "ModuleInfo": {
+        "cadence_per_hour": 0.345968,
+        "count": 7,
+        "field_presence_rates": {
+          "Modules": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 2847.957
+      },
+      "NavRoute": {
+        "cadence_per_hour": 0.148272,
+        "count": 3,
+        "field_presence_rates": {
+          "Route": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 626.987
+      },
+      "NavRouteClear": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "Route": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 2821.327
+      },
+      "Outfitting": {
+        "cadence_per_hour": 0.098848,
+        "count": 2,
+        "field_presence_rates": {
+          "Horizons": 1.0,
+          "Items": 1.0,
+          "MarketID": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 65670.407
+      },
+      "ShipLocker": {
+        "cadence_per_hour": 1.927538,
+        "count": 39,
+        "field_presence_rates": {
+          "Components": 1.0,
+          "Consumables": 1.0,
+          "Data": 1.0,
+          "Items": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 146.879
+      },
+      "Shipyard": {
+        "cadence_per_hour": 0.24712,
+        "count": 5,
+        "field_presence_rates": {
+          "AllowCobraMkIV": 1.0,
+          "Horizons": 1.0,
+          "MarketID": 1.0,
+          "PriceList": 1.0,
+          "StarSystem": 1.0,
+          "StationName": 1.0,
+          "event": 1.0,
+          "timestamp": 1.0
+        },
+        "median_interval_sec": 9001.861
+      }
+    },
+    "snapshot_triggers": {
+      "Cargo -> Cargo": 3,
+      "FSDTarget -> NavRoute": 3,
+      "Loadout -> ShipLocker": 2,
+      "Location -> ShipLocker": 1,
+      "ModuleInfo -> ModuleInfo": 4,
+      "Music -> ShipLocker": 23,
+      "NavRouteClear -> NavRouteClear": 3,
+      "ShipLocker -> ShipLocker": 10,
+      "ShipTargeted -> ShipLocker": 1,
+      "StoredShips -> Shipyard": 3
+    },
+    "status_flags2_cooccurrence": {
+      "bit_counts": {
+        "19": 11,
+        "20": 11,
+        "21": 87
+      },
+      "pair_counts": {}
+    },
+    "status_flags_cooccurrence": {
+      "bit_counts": {
+        "0": 94,
+        "16": 167,
+        "17": 47,
+        "18": 32,
+        "2": 105,
+        "20": 11,
+        "21": 14,
+        "22": 377,
+        "24": 999,
+        "27": 581,
+        "29": 14,
+        "3": 982,
+        "30": 18,
+        "4": 167,
+        "6": 387
+      },
+      "pair_counts": {
+        "0:16": 88,
+        "0:2": 94,
+        "0:24": 94,
+        "0:27": 94,
+        "0:3": 94,
+        "16:22": 2,
+        "16:24": 167,
+        "16:27": 167,
+        "17:22": 8,
+        "17:24": 47,
+        "17:27": 43,
+        "17:30": 18,
+        "18:22": 3,
+        "18:24": 32,
+        "18:27": 28,
+        "20:22": 11,
+        "20:24": 11,
+        "20:27": 3,
+        "21:24": 14,
+        "21:27": 14,
+        "21:29": 14,
+        "22:24": 377,
+        "22:27": 59,
+        "24:27": 581,
+        "24:29": 14,
+        "24:30": 18,
+        "27:29": 14,
+        "27:30": 17,
+        "2:16": 99,
+        "2:24": 105,
+        "2:27": 105,
+        "2:3": 105,
+        "3:16": 167,
+        "3:17": 45,
+        "3:18": 32,
+        "3:20": 11,
+        "3:21": 14,
+        "3:22": 365,
+        "3:24": 982,
+        "3:27": 566,
+        "3:29": 14,
+        "3:30": 17,
+        "3:4": 159,
+        "3:6": 381,
+        "4:17": 5,
+        "4:18": 6,
+        "4:20": 1,
+        "4:21": 14,
+        "4:22": 26,
+        "4:24": 167,
+        "4:27": 157,
+        "4:29": 14,
+        "4:30": 2,
+        "6:18": 4,
+        "6:20": 9,
+        "6:22": 307,
+        "6:24": 387,
+        "6:27": 7
+      }
+    },
+    "summary": {
+      "distinct_events": 67,
+      "distinct_snapshots": 9,
+      "distinct_transitions": 185,
+      "excluded_control_rows": 1087,
+      "journal_rows": 1111,
+      "malformed_rows": 0,
+      "mined_rows": 2184,
+      "observation_span_hours": 20.233064,
+      "snapshot_rows": 70,
+      "status_rows": 1003,
+      "total_rows_scanned": 3271
+    },
+    "transition_pairs": {
+      "Bounty -> ShipTargeted": 9,
+      "BuyAmmo -> Music": 4,
+      "BuyAmmo -> ReceiveText": 1,
+      "BuyAmmo -> Undocked": 1,
+      "Cargo -> ReceiveText": 2,
+      "Cargo -> Shipyard": 1,
+      "CargoTransfer -> Cargo": 1,
+      "CarrierJump -> ShipLocker": 1,
+      "CarrierJumpRequest -> Music": 1,
+      "CarrierLocation -> ShipLocker": 1,
+      "CarrierLocation -> SquadronStartup": 2,
+      "CarrierLocation -> Statistics": 2,
+      "CarrierStats -> Music": 4,
+      "Commander -> Materials": 2,
+      "CommitCrime -> CrimeConfirm": 1,
+      "CommitCrime -> ReceiveText": 1,
+      "CommitCrime -> UnderAttack": 1,
+      "CrimeBountyPayoff -> RedeemVoucher": 1,
+      "CrimeConfirm -> ReceiveText": 1,
+      "Docked -> Music": 8,
+      "Docked -> RefuelAll": 1,
+      "DockingDenied -> ReceiveText": 1,
+      "DockingGranted -> Music": 8,
+      "DockingGranted -> ReceiveText": 1,
+      "DockingRequested -> ReceiveText": 9,
+      "EngineerProgress -> CarrierLocation": 1,
+      "EngineerProgress -> LoadGame": 1,
+      "FSDJump -> ShipLocker": 3,
+      "FSDTarget -> FSSSignalDiscovered": 1,
+      "FSDTarget -> Music": 3,
+      "FSDTarget -> ReceiveText": 1,
+      "FSSSignalDiscovered -> FSDJump": 1,
+      "FSSSignalDiscovered -> FSSSignalDiscovered": 307,
+      "FSSSignalDiscovered -> SupercruiseEntry": 3,
+      "FSSSignalDiscovered -> SupercruiseExit": 5,
+      "FactionKillBond -> ShipTargeted": 2,
+      "Fileheader -> Commander": 2,
+      "GameModeChange -> CarrierLocation": 1,
+      "GameModeChange -> Rank": 1,
+      "HeatDamage -> UnderAttack": 1,
+      "HeatWarning -> HeatDamage": 1,
+      "HeatWarning -> HeatWarning": 1,
+      "HeatWarning -> Music": 1,
+      "HeatWarning -> ReceiveText": 1,
+      "HeatWarning -> SupercruiseExit": 1,
+      "HeatWarning -> UnderAttack": 1,
+      "HullDamage -> ReceiveText": 1,
+      "LoadGame -> GameModeChange": 2,
+      "Loadout -> BuyAmmo": 1,
+      "Loadout -> ModuleInfo": 1,
+      "Loadout -> Music": 2,
+      "Location -> Music": 2,
+      "MaterialCollected -> MaterialCollected": 1,
+      "MaterialCollected -> Scanned": 1,
+      "Materials -> LoadGame": 1,
+      "Materials -> Rank": 1,
+      "MissionAccepted -> BuyAmmo": 1,
+      "MissionAccepted -> MissionAccepted": 1,
+      "MissionCompleted -> Music": 2,
+      "Missions -> Loadout": 2,
+      "ModuleInfo -> CargoTransfer": 1,
+      "ModuleInfo -> Music": 2,
+      "ModuleInfo -> Shutdown": 1,
+      "ModuleInfo -> StartJump": 1,
+      "Music -> Bounty": 1,
+      "Music -> Cargo": 2,
+      "Music -> CarrierJumpRequest": 1,
+      "Music -> CarrierLocation": 1,
+      "Music -> CarrierStats": 4,
+      "Music -> Docked": 5,
+      "Music -> DockingRequested": 1,
+      "Music -> HeatWarning": 2,
+      "Music -> ModuleInfo": 3,
+      "Music -> Music": 41,
+      "Music -> NavBeaconScan": 1,
+      "Music -> NavRoute": 1,
+      "Music -> NavRouteClear": 2,
+      "Music -> ReceiveText": 27,
+      "Music -> RefuelAll": 7,
+      "Music -> Repair": 1,
+      "Music -> ReservoirReplenished": 1,
+      "Music -> Scan": 3,
+      "Music -> Scanned": 1,
+      "Music -> ShipLocker": 2,
+      "Music -> ShipTargeted": 12,
+      "Music -> Shipyard": 1,
+      "Music -> StartJump": 6,
+      "Music -> SupercruiseDestinationDrop": 9,
+      "Music -> UnderAttack": 1,
+      "Music -> Undocked": 4,
+      "NavBeaconScan -> Scan": 2,
+      "NavRoute -> FSDTarget": 3,
+      "NavRouteClear -> ReceiveText": 3,
+      "Progress -> Reputation": 2,
+      "Rank -> Progress": 2,
+      "ReceiveText -> Bounty": 3,
+      "ReceiveText -> CarrierJump": 1,
+      "ReceiveText -> CommitCrime": 1,
+      "ReceiveText -> Docked": 4,
+      "ReceiveText -> DockingDenied": 1,
+      "ReceiveText -> DockingGranted": 9,
+      "ReceiveText -> DockingRequested": 7,
+      "ReceiveText -> FSDJump": 2,
+      "ReceiveText -> FSSSignalDiscovered": 1,
+      "ReceiveText -> Location": 2,
+      "ReceiveText -> Music": 8,
+      "ReceiveText -> ReceiveText": 41,
+      "ReceiveText -> RefuelAll": 1,
+      "ReceiveText -> ReservoirReplenished": 3,
+      "ReceiveText -> Scanned": 6,
+      "ReceiveText -> ShipTargeted": 7,
+      "ReceiveText -> Shutdown": 1,
+      "ReceiveText -> StartJump": 4,
+      "ReceiveText -> SupercruiseEntry": 2,
+      "ReceiveText -> UnderAttack": 12,
+      "ReceiveText -> Undocked": 3,
+      "RedeemVoucher -> Undocked": 1,
+      "RefuelAll -> BuyAmmo": 1,
+      "RefuelAll -> CrimeBountyPayoff": 1,
+      "RefuelAll -> MissionCompleted": 2,
+      "RefuelAll -> Music": 1,
+      "RefuelAll -> RepairAll": 3,
+      "RefuelAll -> Shipyard": 1,
+      "Repair -> BuyAmmo": 1,
+      "RepairAll -> BuyAmmo": 2,
+      "RepairAll -> MissionAccepted": 1,
+      "Reputation -> EngineerProgress": 2,
+      "ReservoirReplenished -> ReceiveText": 2,
+      "ReservoirReplenished -> Scan": 2,
+      "ReservoirReplenished -> Scanned": 1,
+      "Scan -> ReceiveText": 1,
+      "Scan -> ReservoirReplenished": 1,
+      "Scan -> Scan": 82,
+      "Scan -> ScanBaryCentre": 4,
+      "Scan -> ShipTargeted": 2,
+      "Scan -> SupercruiseDestinationDrop": 3,
+      "ScanBaryCentre -> Scan": 4,
+      "Scanned -> ReceiveText": 9,
+      "Scanned -> ShipTargeted": 1,
+      "ShieldState -> HullDamage": 1,
+      "ShieldState -> Music": 1,
+      "ShipLocker -> HeatWarning": 1,
+      "ShipLocker -> Loadout": 2,
+      "ShipLocker -> MaterialCollected": 1,
+      "ShipLocker -> Missions": 2,
+      "ShipLocker -> Music": 29,
+      "ShipLocker -> NavRouteClear": 1,
+      "ShipLocker -> ShieldState": 1,
+      "ShipTargeted -> Bounty": 1,
+      "ShipTargeted -> CommitCrime": 2,
+      "ShipTargeted -> Music": 17,
+      "ShipTargeted -> NavBeaconScan": 1,
+      "ShipTargeted -> ReceiveText": 8,
+      "ShipTargeted -> Scanned": 1,
+      "ShipTargeted -> ShipLocker": 1,
+      "ShipTargeted -> ShipTargeted": 115,
+      "ShipTargeted -> StartJump": 2,
+      "ShipTargeted -> UnderAttack": 4,
+      "Shipyard -> StoredShips": 3,
+      "ShipyardSwap -> ShipLocker": 2,
+      "Shutdown -> Fileheader": 1,
+      "SquadronStartup -> CarrierLocation": 2,
+      "StartJump -> FSDTarget": 1,
+      "StartJump -> FSSSignalDiscovered": 3,
+      "StartJump -> ReceiveText": 1,
+      "StartJump -> ShipLocker": 3,
+      "StartJump -> SupercruiseEntry": 6,
+      "Statistics -> ReceiveText": 2,
+      "StoredShips -> ModuleInfo": 1,
+      "StoredShips -> ShipyardSwap": 2,
+      "SupercruiseDestinationDrop -> FSDTarget": 1,
+      "SupercruiseDestinationDrop -> FSSSignalDiscovered": 4,
+      "SupercruiseDestinationDrop -> SupercruiseExit": 7,
+      "SupercruiseEntry -> ShipLocker": 11,
+      "SupercruiseExit -> ShipLocker": 13,
+      "UnderAttack -> Bounty": 4,
+      "UnderAttack -> FactionKillBond": 2,
+      "UnderAttack -> HeatWarning": 2,
+      "UnderAttack -> ReceiveText": 6,
+      "UnderAttack -> ShieldState": 1,
+      "UnderAttack -> ShipTargeted": 4,
+      "UnderAttack -> StartJump": 1,
+      "Undocked -> DockingRequested": 1,
+      "Undocked -> Music": 6,
+      "Undocked -> NavRoute": 2
+    }
+  },
+  "pipeline_name": "ed_corpus_miner",
+  "schema_version": "1.0",
+  "source_evidence": {
+    "corpus_cache": {
+      "adapter": "sqlite_backup",
+      "format": "sqlite",
+      "max_timestamp_utc": "2026-12-14T22:10:20.774798+00:00",
+      "min_timestamp_utc": "2026-12-14T01:56:21.696943+00:00",
+      "producer_versions": [
+        "1.1.0"
+      ],
+      "row_count": 3271,
+      "sha256": "21c8c5643423b12d26ba2627d49e328cb093dc733b341a8a5f80cf91d96e2dba",
+      "snapshot_id": "corpus_cache_20261215T040554Z_21c8c564",
+      "source": "corpus_cache"
+    }
+  },
+  "upstream_versions": {
+    "telemetry_producer": [
+      "1.1.0"
+    ]
+  }
+}

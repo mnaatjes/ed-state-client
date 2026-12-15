@@ -1,0 +1,4 @@
+[filter]
+source_name = "corpus_cache"
+excluded_topics = ["telemetry.audit", "telemetry.file_delta"]
+snapshot_trigger_window_sec = 5.0
