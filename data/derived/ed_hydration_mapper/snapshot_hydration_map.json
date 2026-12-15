@@ -1,0 +1,342 @@
+{
+  "input_fingerprints": {
+    "data/derived/ed_corpus_miner/empirical_profile.json": "sha256:27dca688cb0b05c003b1fedb3f428a4bc9f13fc1cbd4bac462f9ea0675a9cb72",
+    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
+    "tools/ed-hydration-mapper/rules/hydration_rules.toml": "sha256:db422d1f99785287d2c3dcd412da88717aab734b05c8d2eebb615f40cdd4f9ae"
+  },
+  "payload": {
+    "cold_start_order": [
+      "Status",
+      "Cargo",
+      "ModuleInfo",
+      "NavRoute",
+      "ShipLocker",
+      "Backpack",
+      "Market",
+      "Outfitting",
+      "Shipyard",
+      "FCMaterials"
+    ],
+    "lifecycle_resets": {
+      "Died": {
+        "clears_slices": [
+          "cargo",
+          "combat_target",
+          "nav_route",
+          "station_context"
+        ],
+        "event_name": "Died",
+        "rationale": "Ship destruction clears cargo hold, active combat target, and plotted route."
+      },
+      "Disembark": {
+        "clears_slices": [
+          "combat_target"
+        ],
+        "event_name": "Disembark",
+        "rationale": "Transitioning from ship to on-foot resets ship combat target."
+      },
+      "DockSRV": {
+        "clears_slices": [
+          "combat_target"
+        ],
+        "event_name": "DockSRV",
+        "rationale": "Boarding ship from SRV clears SRV combat target."
+      },
+      "Embark": {
+        "clears_slices": [
+          "combat_target"
+        ],
+        "event_name": "Embark",
+        "rationale": "Transitioning from on-foot/SRV back into ship resets transient combat target."
+      },
+      "FSDJump": {
+        "clears_slices": [
+          "combat_target",
+          "fc_materials",
+          "market",
+          "outfitting",
+          "shipyard",
+          "station_context"
+        ],
+        "event_name": "FSDJump",
+        "rationale": "Hyperspace jump leaves current star system and clears combat/station caches."
+      },
+      "LaunchSRV": {
+        "clears_slices": [
+          "combat_target"
+        ],
+        "event_name": "LaunchSRV",
+        "rationale": "Deploying SRV clears ship combat target."
+      },
+      "LoadGame": {
+        "clears_slices": [
+          "combat_target",
+          "fc_materials",
+          "market",
+          "outfitting",
+          "shipyard"
+        ],
+        "event_name": "LoadGame",
+        "rationale": "New game session start invalidates stale station and combat target caches."
+      },
+      "NavRouteClear": {
+        "clears_slices": [
+          "nav_route"
+        ],
+        "event_name": "NavRouteClear",
+        "rationale": "Explicit route cancellation clears plotted navigation route."
+      },
+      "Resurrect": {
+        "clears_slices": [
+          "combat_target",
+          "fc_materials",
+          "market",
+          "outfitting",
+          "shipyard"
+        ],
+        "event_name": "Resurrect",
+        "rationale": "Rebuy/resurrection resets transient combat and station caches."
+      },
+      "ShipyardSwap": {
+        "clears_slices": [
+          "cargo",
+          "combat_target",
+          "modules"
+        ],
+        "event_name": "ShipyardSwap",
+        "rationale": "Swapping active ship invalidates prior ship modules, cargo, and combat target."
+      },
+      "Shutdown": {
+        "clears_slices": [
+          "combat_target",
+          "fc_materials",
+          "market",
+          "outfitting",
+          "shipyard",
+          "station_context"
+        ],
+        "event_name": "Shutdown",
+        "rationale": "Client shutdown closes active station and combat contexts."
+      },
+      "Undocked": {
+        "clears_slices": [
+          "fc_materials",
+          "market",
+          "outfitting",
+          "shipyard",
+          "station_context"
+        ],
+        "event_name": "Undocked",
+        "rationale": "Leaving station invalidates all docked station service snapshots."
+      }
+    },
+    "snapshots": {
+      "Backpack": {
+        "companion_file": "Backpack.json",
+        "hydration_priority": 60,
+        "model_name": "Backpack",
+        "observed_snapshot_count": 2,
+        "observed_trigger_counts": {},
+        "target_slice": "backpack",
+        "trigger_events": [
+          "Backpack",
+          "BackpackChange",
+          "Disembark",
+          "Embark"
+        ]
+      },
+      "Cargo": {
+        "companion_file": "Cargo.json",
+        "hydration_priority": 20,
+        "model_name": "Cargo",
+        "observed_snapshot_count": 5,
+        "observed_trigger_counts": {
+          "Cargo": 3
+        },
+        "target_slice": "cargo",
+        "trigger_events": [
+          "Cargo",
+          "CollectCargo",
+          "EjectCargo",
+          "MarketBuy",
+          "MarketSell",
+          "MiningRefined"
+        ]
+      },
+      "FCMaterials": {
+        "companion_file": "FCMaterials.json",
+        "hydration_priority": 100,
+        "model_name": "FCMaterials",
+        "observed_snapshot_count": 0,
+        "observed_trigger_counts": {},
+        "target_slice": "fc_materials",
+        "trigger_events": [
+          "FCMaterials",
+          "Docked"
+        ]
+      },
+      "Market": {
+        "companion_file": "Market.json",
+        "hydration_priority": 70,
+        "model_name": "Market",
+        "observed_snapshot_count": 2,
+        "observed_trigger_counts": {},
+        "target_slice": "market",
+        "trigger_events": [
+          "Market",
+          "Docked"
+        ]
+      },
+      "ModuleInfo": {
+        "companion_file": "ModulesInfo.json",
+        "hydration_priority": 30,
+        "model_name": "ModuleInfo",
+        "observed_snapshot_count": 7,
+        "observed_trigger_counts": {
+          "ModuleInfo": 4
+        },
+        "target_slice": "modules",
+        "trigger_events": [
+          "ModuleInfo",
+          "Loadout",
+          "ModuleBuy",
+          "ModuleSell",
+          "ModuleSwap",
+          "ShipyardSwap"
+        ]
+      },
+      "NavRoute": {
+        "companion_file": "NavRoute.json",
+        "hydration_priority": 40,
+        "model_name": "NavRoute",
+        "observed_snapshot_count": 3,
+        "observed_trigger_counts": {
+          "FSDTarget": 3
+        },
+        "target_slice": "nav_route",
+        "trigger_events": [
+          "NavRoute",
+          "FSDTarget",
+          "NavRouteClear"
+        ]
+      },
+      "Outfitting": {
+        "companion_file": "Outfitting.json",
+        "hydration_priority": 80,
+        "model_name": "Outfitting",
+        "observed_snapshot_count": 2,
+        "observed_trigger_counts": {},
+        "target_slice": "outfitting",
+        "trigger_events": [
+          "Outfitting",
+          "Docked"
+        ]
+      },
+      "ShipLocker": {
+        "companion_file": "ShipLocker.json",
+        "hydration_priority": 50,
+        "model_name": "ShipLocker",
+        "observed_snapshot_count": 39,
+        "observed_trigger_counts": {
+          "Loadout": 2,
+          "Location": 1,
+          "ShipLocker": 10
+        },
+        "target_slice": "ship_locker",
+        "trigger_events": [
+          "ShipLocker",
+          "Loadout",
+          "Location"
+        ]
+      },
+      "Shipyard": {
+        "companion_file": "Shipyard.json",
+        "hydration_priority": 90,
+        "model_name": "Shipyard",
+        "observed_snapshot_count": 5,
+        "observed_trigger_counts": {
+          "StoredShips": 3
+        },
+        "target_slice": "shipyard",
+        "trigger_events": [
+          "Shipyard",
+          "StoredShips",
+          "Docked"
+        ]
+      },
+      "Status": {
+        "companion_file": "Status.json",
+        "hydration_priority": 10,
+        "model_name": "Status",
+        "observed_snapshot_count": 1003,
+        "observed_trigger_counts": {},
+        "target_slice": "status",
+        "trigger_events": [
+          "LoadGame",
+          "Location",
+          "FSDJump",
+          "SupercruiseEntry",
+          "SupercruiseExit"
+        ]
+      }
+    },
+    "state_slices": [
+      "backpack",
+      "cargo",
+      "combat_target",
+      "fc_materials",
+      "market",
+      "modules",
+      "nav_route",
+      "outfitting",
+      "ship_locker",
+      "shipyard",
+      "station_context",
+      "status"
+    ],
+    "summary": {
+      "curated_snapshots": 10,
+      "declared_state_slices": 12,
+      "lifecycle_reset_events": 12,
+      "observed_snapshots": 9,
+      "uncurated_empirical_triggers": 2,
+      "unmapped_schema_snapshots": 0
+    },
+    "uncurated_empirical_triggers": [
+      {
+        "journal_event": "Music",
+        "observed_count": 23,
+        "snapshot_event": "ShipLocker"
+      },
+      {
+        "journal_event": "ShipTargeted",
+        "observed_count": 1,
+        "snapshot_event": "ShipLocker"
+      }
+    ],
+    "unmapped_schema_snapshots": []
+  },
+  "pipeline_name": "ed_hydration_mapper",
+  "schema_version": "1.0",
+  "source_evidence": {
+    "corpus_cache": {
+      "adapter": "sqlite_backup",
+      "format": "sqlite",
+      "max_timestamp_utc": "2026-12-14T22:10:20.774798+00:00",
+      "min_timestamp_utc": "2026-12-14T01:56:21.696943+00:00",
+      "producer_versions": [
+        "1.1.0"
+      ],
+      "row_count": 3271,
+      "sha256": "21c8c5643423b12d26ba2627d49e328cb093dc733b341a8a5f80cf91d96e2dba",
+      "snapshot_id": "corpus_cache_20261215T040554Z_21c8c564",
+      "source": "corpus_cache"
+    }
+  },
+  "upstream_versions": {
+    "ed-models": "0.2.1",
+    "telemetry_producer": [
+      "1.1.0"
+    ]
+  }
+}

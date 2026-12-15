@@ -11,6 +11,7 @@ members = [
     "ed-corpus-miner",
     "ed-data-sync",
     "ed-fidelity-matrix",
+    "ed-hydration-mapper",
     "ed-mutex-resolver",
     "ed-schema-catalog",
     "ed-state-client",
@@ -238,6 +239,17 @@ requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
 name = "ed-fidelity-matrix"
 version = "0.1.0"
 source = { editable = "tools/ed-fidelity-matrix" }
+dependencies = [
+    { name = "rich" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
+
+[[package]]
+name = "ed-hydration-mapper"
+version = "0.1.0"
+source = { editable = "tools/ed-hydration-mapper" }
 dependencies = [
     { name = "rich" },
 ]
