@@ -23,6 +23,20 @@ snapshot_id: "corpus_cache_20261215T040554Z_21c8c564"
 | `unmapped_properties` | 537 |
 | `unobserved_only_properties` | 256 |
 
+## Metric Definitions
+
+| Metric | Plain-Language Definition |
+| :--- | :--- |
+| `empirically_backed_properties` | Ranked properties where at least one candidate writer event or snapshot was observed in the staged gameplay corpus. |
+| `ignored_properties` | Non-domain keys excluded via `[ignored_properties]` in `rules/overrides.toml` (for example, `additional_fields`, `event`, `timestamp`). |
+| `mapped_properties` | Ranked properties explicitly bound to a runtime state slice under `[mapped_state_paths]` in `rules/overrides.toml`. |
+| `multi_writer_properties` | Ranked properties written by 2 or more distinct models (contested sources requiring primary vs. fallback ranking). |
+| `overrides_applied` | Ranked properties whose primary writer was explicitly pinned by a human under `[primary_overrides]` in `rules/overrides.toml`. |
+| `single_writer_properties` | Ranked properties written by exactly 1 model (uncontested; no fallback writers needed). |
+| `total_ranked_properties` | Total canonical domain properties ranked after applying `[property_aliases]` and excluding `[ignored_properties]`. |
+| `unmapped_properties` | Ranked properties not yet bound in `[mapped_state_paths]` (tagged `*unmapped*` as the reducer implementation backlog). |
+| `unobserved_only_properties` | Ranked properties whose candidate writers have not yet appeared in the staged gameplay corpus (ranked using schema strictness, source authority, and the neutral `0.50` presence prior). |
+
 ## Top Multi-Writer Properties (Contested Sources)
 
 | Property | Candidates | Observed | Primary Writer | Score | Runner-Up |
