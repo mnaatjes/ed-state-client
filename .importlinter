@@ -53,3 +53,17 @@ source_modules =
     ed_state_client.adapters
 forbidden_modules =
     ed_state_client.bootstrap
+
+[importlinter:contract:runtime_tools_isolation]
+name = runtime_tools_isolation
+type = forbidden
+source_modules =
+    ed_state_client
+forbidden_modules =
+    ed_data_sync
+    ed_schema_catalog
+    ed_corpus_miner
+    ed_fidelity_matrix
+    ed_mutex_resolver
+    ed_hydration_mapper
+    tools

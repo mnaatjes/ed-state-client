@@ -13,3 +13,11 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: forbid-binary-snapshots
+        name: Block .local/ and binary snapshot files (.db/.sqlite/.gz)
+        language: pygrep
+        entry: ""
+        files: '(^\.local/|\.(db|sqlite|sqlite3|json\.gz|jsonl\.gz)$)'
