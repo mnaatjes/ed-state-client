@@ -1,0 +1,30 @@
+[staging]
+data_root = ".local/data"
+manifest_path = ".local/data/manifest.json"
+default_retention_count = 5
+
+[sources.corpus_cache]
+description = "Raw /api/v1/events/query payloads harvested by ed-smoke-harness"
+adapter = "sqlite_backup"
+format = "sqlite"
+default_origin = "../ed-integration-smoke/.local/db/corpus_cache.db"
+origin_env_var = "ED_CORPUS_CACHE_DB"
+required_tables = ["raw_telemetry_events"]
+primary_table = "raw_telemetry_events"
+timestamp_column = "timestamp"
+version_column = "producer_version"
+min_producer_version = "1.1.0"
+enabled = true
+
+[sources.diagnostics]
+description = "Hydrated observations and fallback anomalies from ed-smoke-harness"
+adapter = "sqlite_backup"
+format = "sqlite"
+default_origin = "../ed-integration-smoke/.local/db/diagnostics.db"
+origin_env_var = "ED_DIAGNOSTICS_DB"
+required_tables = ["sessions", "hydrated_observations"]
+primary_table = "hydrated_observations"
+timestamp_column = "observed_at"
+version_column = "telemetry_version"
+min_producer_version = "1.1.0"
+enabled = false

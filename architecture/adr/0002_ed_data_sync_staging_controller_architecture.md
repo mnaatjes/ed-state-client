@@ -1,6 +1,6 @@
 ---
 title: "ADR 0002: Staging & Snapshot Acquisition Controller (`tools/ed-data-sync/`)"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "ed-data-sync", "staging", "manifest", "rfc-0003"]
 created_at: "2026-12-15"
 last_updated_at: "2026-12-15"
