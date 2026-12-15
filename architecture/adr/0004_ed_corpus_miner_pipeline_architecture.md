@@ -1,6 +1,6 @@
 ---
 title: "ADR 0004: Pipeline 2 — Empirical Gameplay Profiler (`tools/ed-corpus-miner/`)"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "ed-corpus-miner", "derivation-pipeline", "empirical", "rfc-0001", "rfc-0002", "rfc-0003"]
 created_at: "2026-12-15"
 last_updated_at: "2026-12-15"

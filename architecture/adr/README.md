@@ -12,4 +12,4 @@ last_updated_at: "2026-12-15"
 | [ADR 0001](0001_automated_enforcement_of_derivation_and_staging_invariants.md) | Automated Enforcement of Derivation Pipeline and Staging Invariants | Accepted | 2026-12-15 |
 | [ADR 0002](0002_ed_data_sync_staging_controller_architecture.md) | Staging & Snapshot Acquisition Controller (`tools/ed-data-sync/`) | Accepted | 2026-12-15 |
 | [ADR 0003](0003_ed_schema_catalog_pipeline_architecture.md) | Pipeline 1 — Static Schema & Structural Catalog (`tools/ed-schema-catalog/`) | Accepted | 2026-12-15 |
-| [ADR 0004](0004_ed_corpus_miner_pipeline_architecture.md) | Pipeline 2 — Empirical Gameplay Profiler (`tools/ed-corpus-miner/`) | Proposed | 2026-12-15 |
+| [ADR 0004](0004_ed_corpus_miner_pipeline_architecture.md) | Pipeline 2 — Empirical Gameplay Profiler (`tools/ed-corpus-miner/`) | Accepted | 2026-12-15 |

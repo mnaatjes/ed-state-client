@@ -70,7 +70,7 @@ snapshot_trigger_window_sec = 5.0
 
 ### Stage 2 — `extractors/corpus_reader.py`
 - Opens the verified snapshot strictly read-only (`sqlite3.connect(f"file:{path}?mode=ro", uri=True)`).
-- Queries `SELECT id, topic, timestamp, payload_json FROM raw_telemetry_events ORDER BY id ASC`.
+- Queries `SELECT rowid, topic, timestamp, payload_json FROM raw_telemetry_events ORDER BY timestamp ASC, rowid ASC`.
 - Counts & skips rows whose `topic` is in `excluded_topics` or whose `payload_json` fails JSON object parsing.
 - For each retained row, extracts only lightweight anonymized metadata (`RawEventSample`): `topic`, `event_name` (`payload.get("event")` or `"Status"` for `telemetry.status`), `timestamp_sec` (parsed UTC epoch float), `present_fields: tuple[str, ...]` (keys with non-`None` values), `flags_int: int | None` (`payload.get("Flags")`), `flags2_int: int | None` (`payload.get("Flags2")`).
 - **Zero raw payloads or personal strings leave Stage 2.**
