@@ -21,3 +21,6 @@ dist/
 # IDEs
 .vscode/
 .idea/
+
+# Local staging & scratch data (RFC 0003)
+.local/
