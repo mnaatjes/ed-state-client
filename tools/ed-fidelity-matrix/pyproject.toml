@@ -1,0 +1,18 @@
+[project]
+name = "ed-fidelity-matrix"
+version = "0.1.0"
+description = "Pipeline 3: Deterministic property-to-event fidelity ranking matrix (ADR 0005)"
+requires-python = ">=3.13"
+dependencies = [
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+ed-fidelity-matrix = "ed_fidelity_matrix.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ed_fidelity_matrix"]

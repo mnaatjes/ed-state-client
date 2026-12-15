@@ -1,0 +1,33 @@
+[ignored_properties]
+# Universal telemetry envelope keys and internal catch-all bags, not domain state properties
+names = ["additional_fields", "event", "timestamp"]
+
+[property_aliases]
+# Normalize StatusTelemetry Python snake_case attributes onto canonical PascalCase ED keys
+altitude = "Altitude"
+body_name = "BodyName"
+cargo = "Cargo"
+firegroup = "FireGroup"
+flags = "Flags"
+flags2 = "Flags2"
+fuel_main = "FuelMain"
+fuel_reservoir = "FuelReservoir"
+gravity = "Gravity"
+gui_focus = "GuiFocus"
+heading = "Heading"
+health = "Health"
+latitude = "Latitude"
+legal_state = "LegalState"
+longitude = "Longitude"
+oxygen = "Oxygen"
+pips = "Pips"
+planet_radius = "PlanetRadius"
+selected_weapon = "SelectedWeapon"
+temperature = "Temperature"
+
+[primary_overrides]
+# Explicit domain-curated primary writers (validated against schema_catalog.json)
+# Example: StarSystem = "Location"
+
+[mapped_state_paths]
+# Populated as src/ed_state_client/ reducers are implemented; absent entries default to "*unmapped*"
