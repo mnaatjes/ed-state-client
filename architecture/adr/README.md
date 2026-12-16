@@ -17,3 +17,4 @@ last_updated_at: "2026-12-15"
 | [ADR 0006](0006_ed_mutex_resolver_pipeline_architecture.md) | Pipeline 4 — Mutual-Exclusivity & Clearing Invariants (`tools/ed-mutex-resolver/`) | Accepted | 2026-12-15 |
 | [ADR 0007](0007_ed_hydration_mapper_pipeline_architecture.md) | Pipeline 5 — Companion Snapshot & Lifecycle Reset Map (`tools/ed-hydration-mapper/`) | Accepted | 2026-12-15 |
 | [ADR 0008](0008_ed_reducer_compiler_and_yaml_registry_architecture.md) | Layer 3 Reducer Compiler & Declarative YAML Registry (`tools/ed-reducer-compiler/`) | Accepted | 2026-12-16 |
+| [ADR 0009](0009_runtime_state_engine_and_facade_architecture.md) | Runtime Hexagonal State Engine, CQRS Ports & `EdStateClient` Facade | Accepted | 2026-12-16 |
