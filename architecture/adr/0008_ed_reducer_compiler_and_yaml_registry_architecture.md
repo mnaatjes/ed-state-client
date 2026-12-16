@@ -1,6 +1,6 @@
 ---
 title: "ADR 0008: Layer 3 Reducer Compiler & Declarative YAML Registry (`tools/ed-reducer-compiler/`)"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "ed-reducer-compiler", "yaml-registry", "code-generation", "invariants", "rfc-0002", "rfc-0005"]
 created_at: "2026-12-16"
 last_updated_at: "2026-12-16"

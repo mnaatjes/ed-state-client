@@ -21,6 +21,7 @@ KNOWN_TOOLS_MODULES: frozenset[str] = frozenset(
         "ed_fidelity_matrix",
         "ed_mutex_resolver",
         "ed_hydration_mapper",
+        "ed_reducer_compiler",
         "tools",
     }
 )

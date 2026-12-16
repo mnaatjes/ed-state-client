@@ -1,0 +1,67 @@
+slice_name: LocationState
+module_name: location
+reducer_name: reduce_location
+description: "Player's current star system, body, and docked station identity."
+
+fields:
+  - name: star_system
+    type: "str | None"
+    default: null
+  - name: system_address
+    type: "int | None"
+    default: null
+  - name: body
+    type: "str | None"
+    default: null
+  - name: body_id
+    type: "int | None"
+    default: null
+  - name: station_name
+    type: "str | None"
+    default: null
+  - name: market_id
+    type: "int | None"
+    default: null
+  - name: docked
+    type: "bool"
+    default: false
+
+handlers:
+  - event: Location
+    role: startup
+    field_map:
+      StarSystem: star_system
+      SystemAddress: system_address
+      Body: body
+      BodyID: body_id
+      Docked: docked
+  - event: FSDJump
+    role: transition
+    field_map:
+      StarSystem: star_system
+      SystemAddress: system_address
+      Body: body
+      BodyID: body_id
+    set_literals:
+      docked: false
+  - event: Docked
+    role: transition
+    field_map:
+      StarSystem: star_system
+      SystemAddress: system_address
+      StationName: station_name
+      MarketID: market_id
+    set_literals:
+      docked: true
+
+resets:
+  - event: Undocked
+    clear_fields: [station_name, market_id]
+    set_literals:
+      docked: false
+  - event: FSDJump
+    clear_fields: [station_name, market_id]
+  - event: Shutdown
+    clear_fields: [station_name, market_id]
+    set_literals:
+      docked: false
