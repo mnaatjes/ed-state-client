@@ -13,6 +13,7 @@ members = [
     "ed-fidelity-matrix",
     "ed-hydration-mapper",
     "ed-mutex-resolver",
+    "ed-reducer-compiler",
     "ed-schema-catalog",
     "ed-state-client",
 ]
@@ -272,6 +273,23 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
+
+[[package]]
+name = "ed-reducer-compiler"
+version = "0.1.0"
+source = { editable = "tools/ed-reducer-compiler" }
+dependencies = [
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "types-pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pyyaml", specifier = ">=6.0.2" },
+    { name = "rich", specifier = ">=13.0.0" },
+    { name = "types-pyyaml", specifier = ">=6.0.12" },
+]
 
 [[package]]
 name = "ed-schema-catalog"
@@ -811,6 +829,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/3c/dd60b73985aa3fbbb6f65f12eb733ed84b27107f8fd0a4af31e2e480084e/ruff-0.17.7-py3-none-win32.whl", hash = "sha256:d2527c1c60390bea5673730609244654bec120c9360071ea1b1669b95302f884", size = 10071245, upload-time = "2026-12-10T16:23:49.226Z" },
     { url = "https://files.pythonhosted.org/packages/bf/cf/b7bba7a55c40b09c01cff8fe0da5ba57a60b6033274f5c667ad29214d009/ruff-0.17.7-py3-none-win_amd64.whl", hash = "sha256:ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a", size = 10498656, upload-time = "2026-12-10T16:23:51.684Z" },
     { url = "https://files.pythonhosted.org/packages/9c/64/e14116aa82a3e2e5feb818f4f7d5cacc368b27b853726528218934ce5c51/ruff-0.17.7-py3-none-win_arm64.whl", hash = "sha256:cc801abca6532236c7786cb54197dad6b173157af6e4da5b48706e25e2693b9d", size = 9991573, upload-time = "2026-12-10T16:23:54.246Z" },
+]
+
+[[package]]
+name = "types-pyyaml"
+version = "6.0.12.20261215"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/a4/c0a6e2fd13cd20dcac26344c4974aa9dc073c9a424b6272fd9100b75a57e/types_pyyaml-6.0.12.20261215.tar.gz", hash = "sha256:fe06f3a00fea10facdcfadf0acbd0ba3fe9c91e24cf1e10a6a92e95f670b563e", size = 19198, upload-time = "2026-12-15T20:56:31.256Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f9/c8/ec5d9d0413c203a52fcfc165cc34a6fed54260d2d7ac9c03d3f9462985f4/types_pyyaml-6.0.12.20261215-py3-none-any.whl", hash = "sha256:164b8caaa810f5381929361f8ae81d8b90324ae42582bd8caa7319a8d5896c3d", size = 21372, upload-time = "2026-12-15T20:56:30.247Z" },
 ]
 
 [[package]]

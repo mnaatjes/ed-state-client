@@ -1,0 +1,67 @@
+slice_name: ShipState
+module_name: ship
+reducer_name: reduce_ship
+description: "Player's active vessel identity, hull health, and live fuel levels."
+
+fields:
+  - name: ship_type
+    type: "str | None"
+    default: null
+  - name: ship_id
+    type: "int | None"
+    default: null
+  - name: ship_name
+    type: "str | None"
+    default: null
+  - name: ship_ident
+    type: "str | None"
+    default: null
+  - name: hull_health
+    type: "float | None"
+    default: null
+  - name: fuel_main
+    type: "float | None"
+    default: null
+  - name: fuel_reservoir
+    type: "float | None"
+    default: null
+
+handlers:
+  - event: LoadGame
+    role: startup
+    field_map:
+      Ship: ship_type
+      ShipID: ship_id
+  - event: Loadout
+    role: startup
+    field_map:
+      Ship: ship_type
+      ShipID: ship_id
+      ShipName: ship_name
+      ShipIdent: ship_ident
+      HullHealth: hull_health
+  - event: SetUserShipName
+    role: transition
+    field_map:
+      Ship: ship_type
+      ShipID: ship_id
+      UserShipName: ship_name
+      UserShipId: ship_ident
+  - event: HullDamage
+    role: transition
+    field_map:
+      Health: hull_health
+  - event: ReservoirReplenished
+    role: transition
+    field_map:
+      FuelMain: fuel_main
+      FuelReservoir: fuel_reservoir
+  - event: StatusTelemetry
+    role: snapshot
+    field_map:
+      fuel_main: fuel_main
+      fuel_reservoir: fuel_reservoir
+
+resets:
+  - event: ShipyardSwap
+    clear_fields: [ship_type, ship_id, ship_name, ship_ident, hull_health, fuel_main, fuel_reservoir]

@@ -1,0 +1,90 @@
+{
+  "input_fingerprints": {
+    "data/derived/ed_hydration_mapper/snapshot_hydration_map.json": "sha256:3e853f3898a3167fe6ae056fa22f577bbe1eb94d279a0e66d6ff707033d2e091",
+    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
+    "tools/ed-reducer-compiler/rules/reducers/location.yaml": "sha256:7bfc8f449bdd2dfb0828acb23c040eb31759b43e35a7536d5a2842da83bc43d7",
+    "tools/ed-reducer-compiler/rules/reducers/ship.yaml": "sha256:58b2ec7269f22e7b3e4140a7265891ef8cb982f261e1fc0eea616d932208219d"
+  },
+  "payload": {
+    "reducers": {
+      "location": {
+        "description": "Player's current star system, body, and docked station identity.",
+        "fields": [
+          "star_system",
+          "system_address",
+          "body",
+          "body_id",
+          "station_name",
+          "market_id",
+          "docked"
+        ],
+        "handled_events": [
+          "Location",
+          "FSDJump",
+          "Docked",
+          "Undocked",
+          "Shutdown"
+        ],
+        "module_name": "location",
+        "output_path": "src/ed_state_client/_generated/reducers/location.py",
+        "reducer_name": "reduce_location",
+        "slice_name": "LocationState",
+        "source_spec": "tools/ed-reducer-compiler/rules/reducers/location.yaml"
+      },
+      "ship": {
+        "description": "Player's active vessel identity, hull health, and live fuel levels.",
+        "fields": [
+          "ship_type",
+          "ship_id",
+          "ship_name",
+          "ship_ident",
+          "hull_health",
+          "fuel_main",
+          "fuel_reservoir"
+        ],
+        "handled_events": [
+          "LoadGame",
+          "Loadout",
+          "SetUserShipName",
+          "HullDamage",
+          "ReservoirReplenished",
+          "StatusTelemetry",
+          "ShipyardSwap"
+        ],
+        "module_name": "ship",
+        "output_path": "src/ed_state_client/_generated/reducers/ship.py",
+        "reducer_name": "reduce_ship",
+        "slice_name": "ShipState",
+        "source_spec": "tools/ed-reducer-compiler/rules/reducers/ship.yaml"
+      }
+    },
+    "summary": {
+      "compiled_reducers": 2,
+      "total_event_branches": 12,
+      "total_slice_fields": 14
+    }
+  },
+  "pipeline_name": "ed_reducer_compiler",
+  "schema_version": "1.0",
+  "source_evidence": {
+    "corpus_cache": {
+      "adapter": "sqlite_backup",
+      "format": "sqlite",
+      "max_timestamp_utc": "2026-12-14T22:10:20.774798+00:00",
+      "min_timestamp_utc": "2026-12-14T01:56:21.696943+00:00",
+      "producer_versions": [
+        "1.1.0"
+      ],
+      "row_count": 3271,
+      "sha256": "21c8c5643423b12d26ba2627d49e328cb093dc733b341a8a5f80cf91d96e2dba",
+      "snapshot_id": "corpus_cache_20261215T040554Z_21c8c564",
+      "source": "corpus_cache"
+    }
+  },
+  "upstream_versions": {
+    "ed-models": "0.2.1",
+    "telemetry_producer": [
+      "1.1.0"
+    ]
+  }
+}
