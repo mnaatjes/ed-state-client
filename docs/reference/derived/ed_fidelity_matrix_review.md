@@ -23,7 +23,32 @@ snapshot_id: "corpus_cache_20261215T040554Z_21c8c564"
 | `unmapped_properties` | 537 |
 | `unobserved_only_properties` | 256 |
 
+## Metric Definitions
+
+| Metric | Plain-Language Definition |
+| :--- | :--- |
+| `empirically_backed_properties` | Ranked properties where at least one candidate writer event or snapshot was observed in the staged gameplay corpus. |
+| `ignored_properties` | Non-domain keys excluded via `[ignored_properties]` in `rules/overrides.toml` (for example, `additional_fields`, `event`, `timestamp`). |
+| `mapped_properties` | Ranked properties explicitly bound to a runtime state slice under `[mapped_state_paths]` in `rules/overrides.toml`. |
+| `multi_writer_properties` | Ranked properties written by 2 or more distinct models (contested sources requiring primary vs. fallback ranking). |
+| `overrides_applied` | Ranked properties whose primary writer was explicitly pinned by a human under `[primary_overrides]` in `rules/overrides.toml`. |
+| `single_writer_properties` | Ranked properties written by exactly 1 model (uncontested; no fallback writers needed). |
+| `total_ranked_properties` | Total canonical domain properties ranked after applying `[property_aliases]` and excluding `[ignored_properties]`. |
+| `unmapped_properties` | Ranked properties not yet bound in `[mapped_state_paths]` (tagged `*unmapped*` as the reducer implementation backlog). |
+| `unobserved_only_properties` | Ranked properties whose candidate writers have not yet appeared in the staged gameplay corpus (ranked using schema strictness, source authority, and the neutral `0.50` presence prior). |
+
 ## Top Multi-Writer Properties (Contested Sources)
+
+### Column Definitions
+
+| Column | Plain-Language Meaning | Example |
+| :--- | :--- | :--- |
+| `Property` | Canonical game telemetry field name shared by 2 or more events/snapshots. | `Ship`, `StarSystem`, `MarketID` |
+| `Candidates` | Total number of `ed-models` event or snapshot classes that declare this field. | `13` (13 different events declare `Ship`) |
+| `Observed` | How many of those candidate models actually appeared at least once in the staged gameplay corpus. | `3` (3 of 13 `Ship` writers were observed) |
+| `Primary Writer` | The #1 ranked source of truth (chosen by composite score or pinned via `[primary_overrides]`). | `ShipTargeted` (math) or `Loadout` (override) |
+| `Score` | Deterministic composite fidelity score in `0.0000..1.0000` (combining schema strictness, source authority, field presence, and effective cadence). | `0.5783` |
+| `Runner-Up` | The #2 highest-scoring fallback writer and its score (useful for spotting close calls or needed overrides). | `Loadout (0.5388)` |
 
 | Property | Candidates | Observed | Primary Writer | Score | Runner-Up |
 | :--- | ---: | ---: | :--- | ---: | :--- |
