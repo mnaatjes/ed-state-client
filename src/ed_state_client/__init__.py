@@ -8,11 +8,14 @@ from .adapters.driving.state_client import EdStateClient
 from .bootstrap.container import Container, create_state_client
 from .core.domain.game_state import GameState
 
+__version__ = "0.1.0"
+
 __all__ = [
     "Container",
     "EdStateClient",
     "GameState",
     "LocationState",
     "ShipState",
+    "__version__",
     "create_state_client",
 ]

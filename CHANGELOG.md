@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-16
+
 ### Added
 
 - [Conversation UUID: `1b7bde21-2f19-4ccc-b45f-5b6f1a7166e5`]

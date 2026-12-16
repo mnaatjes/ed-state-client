@@ -29,6 +29,7 @@ dev = [
 "ruff>=0.7.3",
 "mypy>=1.13.0",
 "pre-commit>=4.0.0",
+"bump-my-version>=0.28.0",
 ]
 
 [tool.ruff]
@@ -47,3 +48,24 @@ members = ["tools/*"]
 [[tool.mypy.overrides]]
 module = ["ed_models", "ed_models.*"]
 ignore_missing_imports = true
+
+[tool.bumpversion]
+current_version = "0.1.0"
+commit = true
+tag = true
+tag_name = "v{new_version}"
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "src/ed_state_client/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "## [Unreleased]"
+replace = "## [Unreleased]\n\n## [{new_version}] - {now:%Y-%m-%d}"
