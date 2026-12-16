@@ -1,6 +1,6 @@
 ---
 title: "ADR 0009: Runtime Hexagonal State Engine, CQRS Ports & `EdStateClient` Facade Architecture"
-status: "Proposed"
+status: "Accepted"
 tags: ["adr", "architecture", "hexagonal", "state-engine", "facade", "cqrs", "runtime"]
 created_at: "2026-12-16"
 last_updated_at: "2026-12-16"
