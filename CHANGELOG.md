@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added immutable `GameProcessSlice` (`state`, `is_running`, `pid`, `process_name`, `exit_reason`) to `GameState`, structural `GameProcessEvent` reduction in `reduce_game_state()`, and top-level `GameProcessSlice` export ([ADR 0010](architecture/adr/0010_game_process_lifecycle_state_slice.md), [SDD 0009](architecture/designs/0009_game_process_state_slice_design.md), `#12`).
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
