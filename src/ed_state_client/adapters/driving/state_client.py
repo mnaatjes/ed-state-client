@@ -40,6 +40,16 @@ class EdStateClient:
         """Returns the current ShipState slice."""
         return self.state.ship
 
+    @property
+    def slices(self) -> dict[str, object]:
+        """Returns all registered state slices keyed by slice name."""
+        st = self.state
+        return {
+            "GameProcessSlice": st.process,
+            "LocationState": st.location,
+            "ShipState": st.ship,
+        }
+
     def apply(self, event: object) -> GameState:
         """Ingests one hydrated event and notifies subscribers if state changed."""
         prev_seq = self._get_game_state.get_game_state().sequence
