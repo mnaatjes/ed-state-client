@@ -176,3 +176,44 @@ def test_ship_reducer_four_rfc_0005_categories() -> None:
     # 4. Lifecycle Reset (ShipyardSwap clears prior vessel state)
     s7 = reduce_ship(s6, ShipyardSwap(timestamp=TS, event="ShipyardSwap"))
     assert s7 == ShipState()
+
+
+def test_location_reducer_updates_body_on_supercruise_exit_and_approach_body() -> None:
+    """SupercruiseExit and ApproachBody update body and body_id on LocationState."""
+    from ed_models.core.domain.events.travel.approach_body import ApproachBody
+    from ed_models.core.domain.events.travel.supercruise_exit import SupercruiseExit
+
+    s0 = LocationState(
+        star_system="Serda",
+        system_address=13865630901721,
+        body="Serda 2 h",
+        body_id=27,
+    )
+
+    s1 = reduce_location(
+        s0,
+        SupercruiseExit(
+            timestamp=TS,
+            event="SupercruiseExit",
+            StarSystem="Serda",
+            SystemAddress=13865630901721,
+            Body="Serda 3 A Ring",
+            BodyID=35,
+        ),
+    )
+    assert s1.body == "Serda 3 A Ring"
+    assert s1.body_id == 35
+
+    s2 = reduce_location(
+        s1,
+        ApproachBody(
+            timestamp=TS,
+            event="ApproachBody",
+            StarSystem="Serda",
+            SystemAddress=13865630901721,
+            Body="Serda 3",
+            BodyID=34,
+        ),
+    )
+    assert s2.body == "Serda 3"
+    assert s2.body_id == 34

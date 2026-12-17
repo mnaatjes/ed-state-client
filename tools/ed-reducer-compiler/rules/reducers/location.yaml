@@ -53,6 +53,20 @@ handlers:
       MarketID: market_id
     set_literals:
       docked: true
+  - event: SupercruiseExit
+    role: transition
+    field_map:
+      StarSystem: star_system
+      SystemAddress: system_address
+      Body: body
+      BodyID: body_id
+  - event: ApproachBody
+    role: transition
+    field_map:
+      StarSystem: star_system
+      SystemAddress: system_address
+      Body: body
+      BodyID: body_id
 
 resets:
   - event: Undocked

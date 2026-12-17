@@ -5,9 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from ed_models.core.domain.events.other.shutdown import Shutdown
+from ed_models.core.domain.events.travel.approach_body import ApproachBody
 from ed_models.core.domain.events.travel.docked import Docked
 from ed_models.core.domain.events.travel.fsd_jump import FSDJump
 from ed_models.core.domain.events.travel.location import Location
+from ed_models.core.domain.events.travel.supercruise_exit import SupercruiseExit
 from ed_models.core.domain.events.travel.undocked import Undocked
 
 
@@ -60,6 +62,26 @@ def reduce_location(
             market_id=event.MarketID if event.MarketID is not None else state.market_id,
             star_system=event.StarSystem if event.StarSystem is not None else state.star_system,
             station_name=event.StationName if event.StationName is not None else state.station_name,
+            system_address=(
+                event.SystemAddress if event.SystemAddress is not None else state.system_address
+            ),
+        )
+    if isinstance(event, SupercruiseExit):
+        return replace(
+            state,
+            body=event.Body if event.Body is not None else state.body,
+            body_id=event.BodyID if event.BodyID is not None else state.body_id,
+            star_system=event.StarSystem if event.StarSystem is not None else state.star_system,
+            system_address=(
+                event.SystemAddress if event.SystemAddress is not None else state.system_address
+            ),
+        )
+    if isinstance(event, ApproachBody):
+        return replace(
+            state,
+            body=event.Body if event.Body is not None else state.body,
+            body_id=event.BodyID if event.BodyID is not None else state.body_id,
+            star_system=event.StarSystem if event.StarSystem is not None else state.star_system,
             system_address=(
                 event.SystemAddress if event.SystemAddress is not None else state.system_address
             ),
