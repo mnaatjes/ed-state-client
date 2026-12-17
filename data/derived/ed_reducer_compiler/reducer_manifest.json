@@ -2,7 +2,7 @@
   "input_fingerprints": {
     "data/derived/ed_hydration_mapper/snapshot_hydration_map.json": "sha256:3e853f3898a3167fe6ae056fa22f577bbe1eb94d279a0e66d6ff707033d2e091",
     "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
-    "tools/ed-reducer-compiler/rules/reducers/location.yaml": "sha256:7bfc8f449bdd2dfb0828acb23c040eb31759b43e35a7536d5a2842da83bc43d7",
+    "tools/ed-reducer-compiler/rules/reducers/location.yaml": "sha256:f50f27a7758e6a9d1c10dcd3b5e1f63059c7b7cb4cc0ada7339ec736b3499513",
     "tools/ed-reducer-compiler/rules/reducers/ship.yaml": "sha256:58b2ec7269f22e7b3e4140a7265891ef8cb982f261e1fc0eea616d932208219d"
   },
   "payload": {
@@ -22,6 +22,8 @@
           "Location",
           "FSDJump",
           "Docked",
+          "SupercruiseExit",
+          "ApproachBody",
           "Undocked",
           "Shutdown"
         ],
@@ -60,7 +62,7 @@
     },
     "summary": {
       "compiled_reducers": 2,
-      "total_event_branches": 12,
+      "total_event_branches": 14,
       "total_slice_fields": 14
     }
   },
