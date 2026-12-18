@@ -83,7 +83,14 @@ def reduce_game_state(state: GameState, event: object) -> GameState:
     new_exploration = reduce_exploration(state.exploration, event)
     new_ship = reduce_ship(state.ship, event)
     new_process = _reduce_game_process(state.process, event)
-    if new_location is state.location and new_ship is state.ship and new_process is state.process:
+    candidate = GameState(
+        location=new_location,
+        ship=new_ship,
+        exploration=new_exploration,
+        process=new_process,
+        sequence=state.sequence,
+    )
+    if candidate == state:
         return state
     return GameState(
         location=new_location,
