@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable
 
+from ..._generated.reducers.exploration import SystemExplorationState
 from ..._generated.reducers.location import LocationState
 from ..._generated.reducers.ship import ShipState
 from ...core.domain.game_state import GameState
@@ -41,6 +42,11 @@ class EdStateClient:
         return self.state.ship
 
     @property
+    def exploration(self) -> SystemExplorationState:
+        """Returns the current SystemExplorationState slice."""
+        return self.state.exploration
+
+    @property
     def slices(self) -> dict[str, object]:
         """Returns all registered state slices keyed by slice name."""
         st = self.state
@@ -48,6 +54,7 @@ class EdStateClient:
             "GameProcessSlice": st.process,
             "LocationState": st.location,
             "ShipState": st.ship,
+            "SystemExplorationState": st.exploration,
         }
 
     def apply(self, event: object) -> GameState:
