@@ -96,3 +96,27 @@ def test_inv_comp_04_every_generated_reducer_is_wired() -> None:
             )
 
     assert not violations, "INV-COMP-04 violated:\n" + "\n".join(violations)
+
+
+def test_inv_comp_05_exploration_slice_advances_game_state() -> None:
+    """INV-COMP-05: FSSDiscoveryScan must mutate GameState.exploration and advance sequence."""
+    from ed_models.core.domain.events.exploration.fss_discovery_scan import FSSDiscoveryScan
+
+    from ed_state_client import create_state_client
+
+    client = create_state_client()
+    initial_seq = client.state.sequence
+    ev = FSSDiscoveryScan(
+        timestamp="2026-12-18T04:47:40Z",
+        event="FSSDiscoveryScan",
+        Progress=0.25,
+        BodyCount=20,
+        NonBodyCount=0,
+        SystemName="Wregoe VP-O b22-0",
+        SystemAddress=123456,
+    )
+    client.apply(ev)
+    assert client.state.sequence == initial_seq + 1
+    assert client.exploration.body_count == 20
+    assert client.exploration.non_body_count == 0
+    assert client.exploration.progress == 0.25
