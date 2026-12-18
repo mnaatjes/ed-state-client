@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ..._generated.reducers.exploration import SystemExplorationState, reduce_exploration
 from ..._generated.reducers.location import LocationState, reduce_location
 from ..._generated.reducers.ship import ShipState, reduce_ship
 from .exceptions import DomainValidationError
@@ -33,6 +34,7 @@ class GameState:
 
     location: LocationState = field(default_factory=LocationState)
     ship: ShipState = field(default_factory=ShipState)
+    exploration: SystemExplorationState = field(default_factory=SystemExplorationState)
     process: GameProcessSlice = field(default_factory=GameProcessSlice)
     sequence: int = 0
 
@@ -78,6 +80,7 @@ def _reduce_game_process(current: GameProcessSlice, event: object) -> GameProces
 def reduce_game_state(state: GameState, event: object) -> GameState:
     """Purely reduces one hydrated event across all registered slice reducers."""
     new_location = reduce_location(state.location, event)
+    new_exploration = reduce_exploration(state.exploration, event)
     new_ship = reduce_ship(state.ship, event)
     new_process = _reduce_game_process(state.process, event)
     if new_location is state.location and new_ship is state.ship and new_process is state.process:
@@ -85,6 +88,7 @@ def reduce_game_state(state: GameState, event: object) -> GameState:
     return GameState(
         location=new_location,
         ship=new_ship,
+        exploration=new_exploration,
         process=new_process,
         sequence=state.sequence + 1,
     )

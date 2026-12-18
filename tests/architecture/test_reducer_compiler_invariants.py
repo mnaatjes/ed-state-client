@@ -70,3 +70,29 @@ def test_inv_comp_01_no_hand_authored_reducers_in_core_domain() -> None:
                 rel = py_file.relative_to(REPO_ROOT).as_posix()
                 violations.append(f"{rel}:{node.lineno} defines {node.name}()")
     assert not violations, "INV-COMP-01 violated:\n" + "\n".join(violations)
+
+
+def test_inv_comp_04_every_generated_reducer_is_wired() -> None:
+    """INV-COMP-04: Every YAML reducer is wired into GameState and StateClient.slices."""
+    import dataclasses
+
+    import yaml
+
+    from ed_state_client import GameState, create_state_client
+
+    gs_fields = {f.name for f in dataclasses.fields(GameState)}
+    client_slices = set(create_state_client().slices.keys())
+    violations: list[str] = []
+
+    for yaml_path in sorted(RULES_DIR.glob("*.yaml")):
+        spec = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+        mod_name = spec.get("module_name")
+        slice_name = spec.get("slice_name")
+        if mod_name not in gs_fields:
+            violations.append(f"{yaml_path.name}: module_name={mod_name!r} missing from GameState")
+        if slice_name not in client_slices:
+            violations.append(
+                f"{yaml_path.name}: slice_name={slice_name!r} missing from StateClient.slices"
+            )
+
+    assert not violations, "INV-COMP-04 violated:\n" + "\n".join(violations)

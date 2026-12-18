@@ -25,6 +25,7 @@ We formalize three enforceable invariants in `tests/architecture/test_reducer_co
 1. **INV-COMP-01 (No Hand-Authored Reducers in `core/domain/`):** `src/ed_state_client/core/domain/` must not define any `reduce_*` function (all reducers must be generated from `rules/*.yaml` into `_generated/reducers/`).
 2. **INV-COMP-02 (No Un-derived Mutable/Collection Fields in State Slices):** Reducer state dataclasses must use scalar/optional primitives (`str | None`, `int | None`, `float | None`, `bool`) rather than `dict` or `list` accumulators.
 3. **INV-COMP-03 (Strict `isinstance` Event Dispatch):** Reducers must dispatch on `ed-models` types via `isinstance`, never `getattr(event, "event", None)` or raw string-keyed `dict` lookups.
+4. **INV-COMP-04 (Generated Reducer Wiring):** Every `*.yaml` reducer spec in `tools/ed-reducer-compiler/rules/reducers/` must have a matching `module_name` field on `GameState` and `slice_name` key in `StateClient.slices`.
 
 ## Enforcement Mechanisms
 
