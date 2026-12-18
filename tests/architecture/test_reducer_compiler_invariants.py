@@ -55,3 +55,18 @@ def test_inv_red_02_and_06_generated_reducers_banners_and_no_orphans() -> None:
     assert not violations, "INV-RED-02 / INV-RED-03 / INV-RED-06 violated:\n" + "\n".join(
         violations
     )
+
+
+def test_inv_comp_01_no_hand_authored_reducers_in_core_domain() -> None:
+    """INV-COMP-01: core/domain/ must not define hand-authored reduce_* functions."""
+    domain_dir = REPO_ROOT / "src" / "ed_state_client" / "core" / "domain"
+    violations: list[str] = []
+    for py_file in sorted(domain_dir.glob("*.py")):
+        if py_file.name == "game_state.py":
+            continue
+        tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("reduce_"):
+                rel = py_file.relative_to(REPO_ROOT).as_posix()
+                violations.append(f"{rel}:{node.lineno} defines {node.name}()")
+    assert not violations, "INV-COMP-01 violated:\n" + "\n".join(violations)
