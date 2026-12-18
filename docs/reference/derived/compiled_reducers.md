@@ -12,13 +12,14 @@ ed_models_version: "0.2.1"
 
 | Metric | Count |
 | :--- | ---: |
-| `compiled_reducers` | 2 |
-| `total_event_branches` | 14 |
-| `total_slice_fields` | 14 |
+| `compiled_reducers` | 3 |
+| `total_event_branches` | 17 |
+| `total_slice_fields` | 18 |
 
 ## Compiled Reducers
 
 | Slice | Reducer | Fields | Handled Events | Source Spec |
 | :--- | :--- | ---: | :--- | :--- |
+| `SystemExplorationState` | `reduce_exploration` | 4 | `Location`, `FSDJump`, `FSSDiscoveryScan` | `tools/ed-reducer-compiler/rules/reducers/exploration.yaml` |
 | `LocationState` | `reduce_location` | 7 | `Location`, `FSDJump`, `Docked`, `SupercruiseExit`, `ApproachBody`, `Undocked`, `Shutdown` | `tools/ed-reducer-compiler/rules/reducers/location.yaml` |
 | `ShipState` | `reduce_ship` | 7 | `LoadGame`, `Loadout`, `SetUserShipName`, `HullDamage`, `ReservoirReplenished`, `StatusTelemetry`, `ShipyardSwap` | `tools/ed-reducer-compiler/rules/reducers/ship.yaml` |

@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from ed_state_client._generated.reducers.exploration import (
+    SystemExplorationState,
+    reduce_exploration,
+)
 from ed_state_client._generated.reducers.location import (
     LocationState,
     reduce_location,
@@ -14,6 +18,8 @@ from ed_state_client._generated.reducers.ship import (
 __all__ = [
     "LocationState",
     "ShipState",
+    "SystemExplorationState",
+    "reduce_exploration",
     "reduce_location",
     "reduce_ship",
 ]

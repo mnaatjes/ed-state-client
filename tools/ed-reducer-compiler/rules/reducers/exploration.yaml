@@ -1,0 +1,38 @@
+slice_name: SystemExplorationState
+module_name: exploration
+reducer_name: reduce_exploration
+description: "Current star system exploration progress from FSDJump, Location, and FSSDiscoveryScan."
+
+fields:
+  - name: star_system
+    type: "str | None"
+    default: null
+  - name: body_count
+    type: "int | None"
+    default: null
+  - name: non_body_count
+    type: "int | None"
+    default: null
+  - name: progress
+    type: "float | None"
+    default: null
+
+handlers:
+  - event: Location
+    role: startup
+    field_map:
+      StarSystem: star_system
+  - event: FSDJump
+    role: transition
+    field_map:
+      StarSystem: star_system
+    reset_fields:
+      body_count: null
+      non_body_count: null
+      progress: null
+  - event: FSSDiscoveryScan
+    role: transition
+    field_map:
+      BodyCount: body_count
+      NonBodyCount: non_body_count
+      Progress: progress
