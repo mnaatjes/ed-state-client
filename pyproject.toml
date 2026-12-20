@@ -1,6 +1,6 @@
 [project]
 name = "ed-state-client"
-version = "0.2.3"
+version = "0.2.4"
 description = "Deterministic reactive state projection client for Elite Dangerous telemetry"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -50,7 +50,7 @@ module = ["ed_models", "ed_models.*"]
 ignore_missing_imports = true
 
 [tool.bumpversion]
-current_version = "0.2.3"
+current_version = "0.2.4"
 commit = true
 tag = true
 tag_name = "v{new_version}"
@@ -69,8 +69,3 @@ replace = '__version__ = "{new_version}"'
 filename = "CHANGELOG.md"
 search = "## [Unreleased]"
 replace = "## [Unreleased]\n\n## [{new_version}] - {now:%Y-%m-%d}"
-
-[[tool.bumpversion.files]]
-filename = "uv.lock"
-search = 'name = "ed-state-client"\nversion = "{current_version}"'
-replace = 'name = "ed-state-client"\nversion = "{new_version}"'
