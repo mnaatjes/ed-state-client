@@ -67,4 +67,5 @@ forbidden_modules =
     ed_mutex_resolver
     ed_hydration_mapper
     ed_reducer_compiler
+    ed_coverage_auditor
     tools

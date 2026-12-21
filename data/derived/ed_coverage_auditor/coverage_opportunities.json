@@ -1,0 +1,466 @@
+{
+  "input_fingerprints": {
+    "diagnostics_snapshot": "sha256:480d8b8edfd89a558326bbc7ae11d8e45ebe2f8c3b0256b5000009f524e7883e"
+  },
+  "payload": {
+    "opportunities": [
+      {
+        "count": 8947,
+        "event_name": "Scan",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 8947,
+        "event_name": "Scan",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 8947,
+        "event_name": "Scan",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 3698,
+        "event_name": "Scan",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 990,
+        "event_name": "FSSBodySignals",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 990,
+        "event_name": "FSSBodySignals",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 832,
+        "event_name": "FSDJump",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 832,
+        "event_name": "FSDJump",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 832,
+        "event_name": "FSDJump",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 832,
+        "event_name": "FSDJump",
+        "property_name": "body",
+        "reducer_name": "LocationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 682,
+        "event_name": "FSDJump",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 493,
+        "event_name": "FSSDiscoveryScan",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 478,
+        "event_name": "Scan",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 478,
+        "event_name": "Scan",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 478,
+        "event_name": "Scan",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 478,
+        "event_name": "Scan",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 375,
+        "event_name": "FSDJump",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 242,
+        "event_name": "FSSDiscoveryScan",
+        "property_name": "body_count",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 194,
+        "event_name": "Location",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 194,
+        "event_name": "Location",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 194,
+        "event_name": "Location",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 194,
+        "event_name": "Location",
+        "property_name": "body",
+        "reducer_name": "LocationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 193,
+        "event_name": "FSSDiscoveryScan",
+        "property_name": "non_body_count",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 193,
+        "event_name": "FSSDiscoveryScan",
+        "property_name": "progress",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 147,
+        "event_name": "Location",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 130,
+        "event_name": "Location",
+        "property_name": "docked",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 130,
+        "event_name": "Location",
+        "property_name": "market_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 130,
+        "event_name": "Location",
+        "property_name": "station_name",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "docked",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "market_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "station_name",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 117,
+        "event_name": "CarrierJump",
+        "property_name": "body",
+        "reducer_name": "LocationState",
+        "variance_type": "unmapped_key_match"
+      },
+      {
+        "count": 99,
+        "event_name": "SAASignalsFound",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 99,
+        "event_name": "SAASignalsFound",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 92,
+        "event_name": "CarrierJump",
+        "property_name": "star_system",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 74,
+        "event_name": "Location",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 51,
+        "event_name": "FSSBodySignals",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 51,
+        "event_name": "FSSBodySignals",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 47,
+        "event_name": "CarrierJump",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "candidate_missed_update"
+      },
+      {
+        "count": 38,
+        "event_name": "FSDJump",
+        "property_name": "body",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 38,
+        "event_name": "FSDJump",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 38,
+        "event_name": "FSDJump",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 38,
+        "event_name": "FSDJump",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 17,
+        "event_name": "FSSDiscoveryScan",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 17,
+        "event_name": "FSSDiscoveryScan",
+        "property_name": "body_count",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 12,
+        "event_name": "Location",
+        "property_name": "body",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 12,
+        "event_name": "Location",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 12,
+        "event_name": "Location",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 12,
+        "event_name": "Location",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 8,
+        "event_name": "Location",
+        "property_name": "docked",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 8,
+        "event_name": "Location",
+        "property_name": "market_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 8,
+        "event_name": "Location",
+        "property_name": "station_name",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "body",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "docked",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "market_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "station_name",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 7,
+        "event_name": "CarrierJump",
+        "property_name": "star_system",
+        "reducer_name": "SystemExplorationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 4,
+        "event_name": "SAASignalsFound",
+        "property_name": "body_id",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      },
+      {
+        "count": 4,
+        "event_name": "SAASignalsFound",
+        "property_name": "system_address",
+        "reducer_name": "LocationState",
+        "variance_type": "missed_update"
+      }
+    ],
+    "total_variances": 42965
+  },
+  "pipeline_name": "ed_coverage_auditor",
+  "schema_version": "1.0",
+  "source_evidence": {
+    "diagnostics_snapshot_id": "diagnostics_20261221T000600Z_480d8b8e"
+  },
+  "upstream_versions": {
+    "diagnostics_source": "ed-integration-smoke"
+  }
+}
