@@ -365,7 +365,7 @@ requires-dist = [
 
 [[package]]
 name = "ed-state-client"
-version = "0.2.4"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "ed-models" },

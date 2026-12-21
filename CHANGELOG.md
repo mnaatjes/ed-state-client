@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- Authored [RFC 0006](architecture/rfcs/0006_ci_governance_reducer_compiler_and_telemetry_feedback_loop.md), [ADR 0013](architecture/adr/0013_ci_governance_reducer_compiler_and_telemetry_feedback.md), and [SDD 010](architecture/designs/0010_ci_governance_and_reducer_compiler_hardening_sdd.md) for CI governance hardening, declarative reducer compiler, and telemetry feedback (`#22`, `#23`).
+- Implemented `tools/ed-coverage-auditor/` (`ed-coverage-audit` CLI) generating `coverage_opportunities.json` and `docs/reference/derived/coverage_opportunities.md` from staged `diagnostics` snapshots (`#22`).
+- Added `docs/reference/hitl_touchpoints.md` cataloging all curated HITL rule files (`#23`).
+- Expanded `.github/workflows/ci.yml` with `tools/*/src/` `ruff` + `mypy --strict`, `--cov=ed_state_client`, `--junitxml=reports/junit.xml`, `bandit` (SARIF), and `pip-audit` (`#23`).
+
+### Fixed
+
+- Enforced strict YAML key allowlists and `snapshot_hydration_map.json` version lock in `ed-reducer-compiler` `gate.py`, and removed dead `custom_hook` plumbing (`#23`).
+- Migrated `exploration.yaml` `reset_fields` to `resets:` (`clear_fields`) and added `CarrierJump` to `location.yaml` and `exploration.yaml` (`#23`).
+- Synced `uv.lock` with `pyproject.toml` and enforced `uv sync --locked` in CI (`#21`).
+
 ## [0.1.2] - 2026-12-17
 
 ### Fixed
