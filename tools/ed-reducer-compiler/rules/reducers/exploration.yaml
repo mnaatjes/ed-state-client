@@ -26,13 +26,19 @@ handlers:
     role: transition
     field_map:
       StarSystem: star_system
-    reset_fields:
-      body_count: null
-      non_body_count: null
-      progress: null
+  - event: CarrierJump
+    role: transition
+    field_map:
+      StarSystem: star_system
   - event: FSSDiscoveryScan
     role: transition
     field_map:
       BodyCount: body_count
       NonBodyCount: non_body_count
       Progress: progress
+
+resets:
+  - event: FSDJump
+    clear_fields: [body_count, non_body_count, progress]
+  - event: CarrierJump
+    clear_fields: [body_count, non_body_count, progress]

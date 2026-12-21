@@ -50,7 +50,6 @@ class ReducerSpec:
     handlers: tuple[HandlerSpec, ...]
     resets: tuple[ResetSpec, ...]
     source_rel_path: str
-    custom_hook: str | None = None
 
 
 @dataclass(frozen=True)

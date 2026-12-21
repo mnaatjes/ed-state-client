@@ -44,6 +44,15 @@ handlers:
       BodyID: body_id
     set_literals:
       docked: false
+  - event: CarrierJump
+    role: transition
+    field_map:
+      StarSystem: star_system
+      SystemAddress: system_address
+      Body: body
+      BodyID: body_id
+    set_literals:
+      docked: false
   - event: Docked
     role: transition
     field_map:
@@ -74,6 +83,8 @@ resets:
     set_literals:
       docked: false
   - event: FSDJump
+    clear_fields: [station_name, market_id]
+  - event: CarrierJump
     clear_fields: [station_name, market_id]
   - event: Shutdown
     clear_fields: [station_name, market_id]

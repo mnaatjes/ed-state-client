@@ -124,7 +124,6 @@ def resolve_reducers(extracted: ExtractedRegistry) -> CompiledSuite:
                 source_rel_path=spec.source_rel_path,
                 fields=spec.fields,
                 branches=tuple(branches),
-                custom_hook=spec.custom_hook,
             )
         )
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
+from ed_models.core.domain.events.carrier.carrier_jump import CarrierJump
 from ed_models.core.domain.events.exploration.fss_discovery_scan import FSSDiscoveryScan
 from ed_models.core.domain.events.travel.fsd_jump import FSDJump
 from ed_models.core.domain.events.travel.location import Location
@@ -32,6 +33,17 @@ def reduce_exploration(
     if isinstance(event, FSDJump):
         return replace(
             state,
+            body_count=None,
+            non_body_count=None,
+            progress=None,
+            star_system=event.StarSystem if event.StarSystem is not None else state.star_system,
+        )
+    if isinstance(event, CarrierJump):
+        return replace(
+            state,
+            body_count=None,
+            non_body_count=None,
+            progress=None,
             star_system=event.StarSystem if event.StarSystem is not None else state.star_system,
         )
     if isinstance(event, FSSDiscoveryScan):

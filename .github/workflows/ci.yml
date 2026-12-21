@@ -27,21 +27,38 @@ jobs:
 
       - name: Ruff Lint & Format Check
         run: |
-          uv run ruff check src/ tests/ scripts/
-          uv run ruff format --check src/ tests/ scripts/
+          uv run ruff check src/ tests/ scripts/ tools/*/src/
+          uv run ruff format --check src/ tests/ scripts/ tools/*/src/
 
       - name: Import-Linter Boundary Contracts
         run: uv run lint-imports
 
       - name: MyPy Strict Static Typing
-        run: uv run mypy --strict src/ tests/architecture/
+        run: uv run mypy --strict src/ tests/architecture/ tools/*/src/
 
       - name: Hexagonal Boundary & Core Unit Tests
         run: >
+          mkdir -p reports &&
           uv run pytest tests/
+          --cov=ed_state_client
+          --junitxml=reports/junit.xml
           --ignore=tests/architecture/test_derivation_invariants.py
           --ignore=tests/architecture/test_staging_invariants.py
           --ignore=tests/architecture/test_wheel_isolation.py
+
+      - name: SAST & SCA Security Checks (Advisory)
+        continue-on-error: true
+        run: |
+          mkdir -p reports
+          uvx bandit -r src/ tools/ -f sarif -o reports/bandit.sarif
+          uvx pip-audit
+
+      - name: Upload Test & Security Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: reports/
 
   derivation-pipelines:
     name: Derivation Pipelines & Drift Gates
