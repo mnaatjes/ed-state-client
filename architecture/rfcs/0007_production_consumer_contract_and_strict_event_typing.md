@@ -3,7 +3,7 @@ title: "RFC 0007: Production Consumer Contract & Strict Event Typing"
 tags: ["rfc", "architecture", "consumer-contract", "typing", "ed-models", "validation"]
 created_at: "2026-12-21"
 last_updated_at: "2026-12-21"
-status: "draft"
+status: "accepted"
 traceability:
   rfcs:
     - "0005_reducer_authoring_recipe_and_shape_selection_protocol.md"
