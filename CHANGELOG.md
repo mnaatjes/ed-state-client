@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
+### Added
+
+- Authored [RFC 0007](architecture/rfcs/0007_production_consumer_contract_and_strict_event_typing.md), [ADR 0014](architecture/adr/0014_production_consumer_contract_and_strict_event_typing.md), and [SDD 011](architecture/designs/0011_production_consumer_contract_and_strict_event_typing_sdd.md) defining the production consumer contract and strict event typing (`#24`).
+- Enforced `DomainValidationError` in `ProcessEventUseCase.apply_event()` when raw `dict`, `str`, `bytes`, or `list` inputs are passed instead of hydrated `ed_models` / `GameProcessEvent` instances (`#24`).
+- Added Diátaxis consumer contract reference (`docs/reference/consumer_contract.md`) and `ed-event-client` integration guide (`docs/how-to/integrate_ed_event_client.md`) (`#24`).
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
