@@ -2,8 +2,8 @@
 title: "RFC 0006: CI Governance Hardening, Reducer Compiler Fixes, and Telemetry Feedback Loop"
 tags: ["rfc", "architecture", "ci", "governance", "ed-reducer-compiler", "telemetry", "invariants"]
 created_at: "2026-12-20"
-last_updated_at: "2026-12-20"
-status: "draft"
+last_updated_at: "2026-12-21"
+status: "accepted"
 traceability:
   rfcs:
     - "0001_ed_state_client_deterministic_derivation_architecture.md"
@@ -64,19 +64,20 @@ A cross-repository audit of `ed-state-client` against `.gemini/rules/ci_pipeline
 
 ### 4.1 `ed-reducer-compiler` & Reducer Specs
 
-1. **Strict YAML Schema Validation (`gate.py`):** Reject unknown keys on top-level, `fields`, `handlers`, and `resets` entries; either support `reset_fields` on `handlers` or require `resets:` and migrate `exploration.yaml`.
-2. **Clean Up `custom_hook`:** Either implement `custom_hook` emission in `synthesizer.py` or remove the dead field from `gate.py` / `models.py` / `spec_validator.py`.
-3. **Add `CarrierJump`:** Add `CarrierJump` handlers/resets to `location.yaml` and `exploration.yaml`, and evaluate `Scan` mapping for `SystemExplorationState`.
+1. **Strict YAML Schema Validation (`gate.py`):** Reject unknown keys on top-level, `fields`, `handlers`, and `resets` entries (`extra="forbid"`); migrate `exploration.yaml` `reset_fields` to `resets:` (`clear_fields`).
+2. **Remove `custom_hook`:** Remove `custom_hook` from `gate.py`, `models.py`, and `spec_validator.py` to keep `ed-reducer-compiler` strictly declarative.
+3. **Add `CarrierJump`:** Add `CarrierJump` handlers/resets to `location.yaml` and `exploration.yaml`.
 4. **Type-Safe `apply()` Guard:** Log or raise a clear `DomainValidationError` when `EdStateClient.apply()` receives a raw `dict` instead of a hydrated `ed_models` / `GameProcessEvent` object.
+5. **HITL Documentation:** Document all Human-in-the-Loop (HITL) touchpoints in `docs/` (Diátaxis) when implementing the follow-on ADR.
 
 ### 4.2 CI Pipeline & Architecture Gates
 
 1. **Expand `ruff` & `mypy --strict`:** Include `tools/*/src/` in `.github/workflows/ci.yml`.
-2. **Add SAST & SCA:** Add `bandit` (SAST) and `pip-audit` (SCA) steps with SARIF/JSON reporting (advisory first, then blocking).
-3. **Coverage & Structured Reporting:** Enable `--cov=ed_state_client --junitxml=reports/junit.xml` in `hexagonal-core`.
-4. **Complete `INV-BND-03` & `INV-DET-04`:** Add `ed_reducer_compiler/` to `FORBIDDEN_WHEEL_PREFIXES` in `test_wheel_isolation.py`, and verify `snapshot_hydration_map.json` `ed-models` version in `gate.py`.
+2. **Add SAST & SCA:** Implement `bandit` (SAST) and `pip-audit` (SCA) in `.github/workflows/ci.yml` as a follow-up CI PR.
+3. **Coverage & Structured Reporting:** Enable `--cov=ed_state_client` regression floors, `--junitxml=reports/junit.xml`, and SARIF uploads in `hexagonal-core`.
+4. **Complete `INV-BND-03` & `INV-DET-04`:** Verify `snapshot_hydration_map.json` `ed-models` version in `gate.py` (and keep `test_wheel_isolation.py` updated for all `tools/*` packages).
 
 ### 4.3 `ed-integration-smoke` Telemetry Feedback Loop
 
-1. **Fix `reducer_audit_worker.py`:** Hydrate raw `corpus_cache.db` JSON payloads into `ed_models` instances before calling `client.apply()`.
-2. **Variance-to-Spec Triage:** Periodically export top `unmapped_key_match` and `missed_update` events from `diagnostics.db` to inform `rules/reducers/*.yaml` updates.
+1. **Deterministic Coverage Auditor (Implemented):** `tools/ed-coverage-auditor/` (`ed-coverage-audit`) reads staged `diagnostics` snapshots via `ed-data-sync` and emits `data/derived/ed_coverage_auditor/coverage_opportunities.json` and `docs/reference/derived/coverage_opportunities.md`.
+2. **Hydrate `reducer_audit_worker.py`:** Tracked in `ed-integration-smoke` RFC 0008 (PR #38) to pass hydrated `ed_models` instances instead of raw `dict`s.
