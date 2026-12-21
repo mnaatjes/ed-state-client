@@ -111,3 +111,11 @@ def test_state_client_hydrate_apply_subscribe_and_homonym_isolation() -> None:
 def test_game_state_validates_non_negative_sequence() -> None:
     with pytest.raises(DomainValidationError, match="negative"):
         GameState(sequence=-1)
+
+
+@pytest.mark.parametrize("raw_payload", [{"event": "Location"}, '{"event": "Location"}', b"{}", []])
+def test_state_client_rejects_raw_unhydrated_inputs(raw_payload: object) -> None:
+    """SDD-011: EdStateClient.apply() must raise DomainValidationError on raw unhydrated inputs."""
+    client = create_state_client()
+    with pytest.raises(DomainValidationError, match="hydrated"):
+        client.apply(raw_payload)
