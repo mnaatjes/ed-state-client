@@ -23,6 +23,8 @@ FORBIDDEN_WHEEL_PREFIXES: tuple[str, ...] = (
     "ed_fidelity_matrix/",
     "ed_mutex_resolver/",
     "ed_hydration_mapper/",
+    "ed_reducer_compiler/",
+    "ed_coverage_auditor/",
 )
 
 FORBIDDEN_ROOT_SCRIPTS: frozenset[str] = frozenset(
@@ -34,6 +36,7 @@ FORBIDDEN_ROOT_SCRIPTS: frozenset[str] = frozenset(
         "ed-mutex-resolve",
         "ed-hydration-map",
         "ed-state-derive",
+        "ed-coverage-audit",
     }
 )
 

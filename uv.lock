@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "ed-corpus-miner",
+    "ed-coverage-auditor",
     "ed-data-sync",
     "ed-fidelity-matrix",
     "ed-hydration-mapper",
@@ -275,6 +276,11 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
+
+[[package]]
+name = "ed-coverage-auditor"
+version = "0.1.0"
+source = { editable = "tools/ed-coverage-auditor" }
 
 [[package]]
 name = "ed-data-sync"
