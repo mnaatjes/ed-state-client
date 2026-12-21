@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
+from ed_models.core.domain.events.carrier.carrier_jump import CarrierJump
 from ed_models.core.domain.events.other.shutdown import Shutdown
 from ed_models.core.domain.events.travel.approach_body import ApproachBody
 from ed_models.core.domain.events.travel.docked import Docked
@@ -43,6 +44,19 @@ def reduce_location(
             ),
         )
     if isinstance(event, FSDJump):
+        return replace(
+            state,
+            body=event.Body if event.Body is not None else state.body,
+            body_id=event.BodyID if event.BodyID is not None else state.body_id,
+            docked=False,
+            market_id=None,
+            star_system=event.StarSystem if event.StarSystem is not None else state.star_system,
+            station_name=None,
+            system_address=(
+                event.SystemAddress if event.SystemAddress is not None else state.system_address
+            ),
+        )
+    if isinstance(event, CarrierJump):
         return replace(
             state,
             body=event.Body if event.Body is not None else state.body,

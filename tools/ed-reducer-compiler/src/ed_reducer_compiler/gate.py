@@ -23,6 +23,12 @@ SCHEMA_CATALOG_REL = "data/derived/ed_schema_catalog/schema_catalog.json"
 HYDRATION_MAP_REL = "data/derived/ed_hydration_mapper/snapshot_hydration_map.json"
 REDUCERS_DIR_REL = "tools/ed-reducer-compiler/rules/reducers"
 VALID_ROLES: frozenset[str] = frozenset({"startup", "transition", "snapshot"})
+ALLOWED_TOP_KEYS: frozenset[str] = frozenset(
+    {"slice_name", "module_name", "reducer_name", "description", "fields", "handlers", "resets"}
+)
+ALLOWED_FIELD_KEYS: frozenset[str] = frozenset({"name", "type", "default"})
+ALLOWED_HANDLER_KEYS: frozenset[str] = frozenset({"event", "role", "field_map", "set_literals"})
+ALLOWED_RESET_KEYS: frozenset[str] = frozenset({"event", "clear_fields", "set_literals"})
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -70,6 +76,9 @@ def _parse_single_yaml_spec(yaml_path: Path, rel_path: str) -> tuple[ReducerSpec
 
     if not isinstance(parsed, dict):
         raise ReducerCompileError(f"{rel_path} root must be a YAML mapping.")
+    unknown_top = set(parsed.keys()) - ALLOWED_TOP_KEYS
+    if unknown_top:
+        raise ReducerCompileError(f"{rel_path}: unknown top-level key(s): {sorted(unknown_top)}")
 
     slice_name = parsed.get("slice_name")
     module_name = parsed.get("module_name")
@@ -97,6 +106,9 @@ def _parse_single_yaml_spec(yaml_path: Path, rel_path: str) -> tuple[ReducerSpec
     for item in raw_fields:
         if not isinstance(item, dict):
             raise ReducerCompileError(f"{rel_path}: each field entry must be a mapping.")
+        unknown_f = set(item.keys()) - ALLOWED_FIELD_KEYS
+        if unknown_f:
+            raise ReducerCompileError(f"{rel_path}: unknown field key(s): {sorted(unknown_f)}")
         fname = item.get("name")
         ftype = item.get("type")
         if not isinstance(fname, str) or not fname.isidentifier():
@@ -112,6 +124,9 @@ def _parse_single_yaml_spec(yaml_path: Path, rel_path: str) -> tuple[ReducerSpec
     for h in raw_handlers:
         if not isinstance(h, dict):
             raise ReducerCompileError(f"{rel_path}: each handler entry must be a mapping.")
+        unknown_h = set(h.keys()) - ALLOWED_HANDLER_KEYS
+        if unknown_h:
+            raise ReducerCompileError(f"{rel_path}: unknown handler key(s): {sorted(unknown_h)}")
         ev = h.get("event")
         role = h.get("role", "transition")
         fmap = h.get("field_map", {})
@@ -145,6 +160,9 @@ def _parse_single_yaml_spec(yaml_path: Path, rel_path: str) -> tuple[ReducerSpec
     for r in raw_resets:
         if not isinstance(r, dict):
             raise ReducerCompileError(f"{rel_path}: each reset entry must be a mapping.")
+        unknown_r = set(r.keys()) - ALLOWED_RESET_KEYS
+        if unknown_r:
+            raise ReducerCompileError(f"{rel_path}: unknown reset key(s): {sorted(unknown_r)}")
         ev = r.get("event")
         clears = r.get("clear_fields", [])
         lits = r.get("set_literals", {})
@@ -162,10 +180,6 @@ def _parse_single_yaml_spec(yaml_path: Path, rel_path: str) -> tuple[ReducerSpec
             )
         )
 
-    custom_hook = parsed.get("custom_hook")
-    if custom_hook is not None and (not isinstance(custom_hook, str) or not custom_hook.strip()):
-        raise ReducerCompileError(f"{rel_path}: invalid custom_hook={custom_hook!r}")
-
     return (
         ReducerSpec(
             slice_name=slice_name,
@@ -176,7 +190,6 @@ def _parse_single_yaml_spec(yaml_path: Path, rel_path: str) -> tuple[ReducerSpec
             handlers=tuple(handlers),
             resets=tuple(resets),
             source_rel_path=rel_path,
-            custom_hook=custom_hook.strip() if isinstance(custom_hook, str) else None,
         ),
         digest,
     )
@@ -196,6 +209,12 @@ def validate_inputs(*, repo_root: Path) -> ValidatedInputs:
         raise ReducerCompileError(
             f"Version skew: root pyproject.toml pins ed-models=={pinned_ver}, "
             f"but {SCHEMA_CATALOG_REL} was built for ed-models=={schema_ver!r}."
+        )
+    hydration_ver = hydration_env.get("upstream_versions", {}).get("ed-models")
+    if hydration_ver != pinned_ver:
+        raise ReducerCompileError(
+            f"Version skew: root pyproject.toml pins ed-models=={pinned_ver}, "
+            f"but {HYDRATION_MAP_REL} was built for ed-models=={hydration_ver!r}."
         )
 
     reducers_dir = repo_root / REDUCERS_DIR_REL

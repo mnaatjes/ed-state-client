@@ -2,8 +2,8 @@
   "input_fingerprints": {
     "data/derived/ed_hydration_mapper/snapshot_hydration_map.json": "sha256:3e853f3898a3167fe6ae056fa22f577bbe1eb94d279a0e66d6ff707033d2e091",
     "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
-    "tools/ed-reducer-compiler/rules/reducers/exploration.yaml": "sha256:68513d6cdfa3c2d3aac27f0dc90483a9e6881dcb5c8475f6ab9510fced8e84f2",
-    "tools/ed-reducer-compiler/rules/reducers/location.yaml": "sha256:f50f27a7758e6a9d1c10dcd3b5e1f63059c7b7cb4cc0ada7339ec736b3499513",
+    "tools/ed-reducer-compiler/rules/reducers/exploration.yaml": "sha256:73a47db273831560ad1b20aad2b61819462a39a6354943bd19be5d996ea0ca49",
+    "tools/ed-reducer-compiler/rules/reducers/location.yaml": "sha256:f01ec35dc260a776752ad349117dc11afcdd2e86dab9d32fa3944eea2a1ab25d",
     "tools/ed-reducer-compiler/rules/reducers/ship.yaml": "sha256:58b2ec7269f22e7b3e4140a7265891ef8cb982f261e1fc0eea616d932208219d"
   },
   "payload": {
@@ -19,6 +19,7 @@
         "handled_events": [
           "Location",
           "FSDJump",
+          "CarrierJump",
           "FSSDiscoveryScan"
         ],
         "module_name": "exploration",
@@ -41,6 +42,7 @@
         "handled_events": [
           "Location",
           "FSDJump",
+          "CarrierJump",
           "Docked",
           "SupercruiseExit",
           "ApproachBody",
@@ -82,7 +84,7 @@
     },
     "summary": {
       "compiled_reducers": 3,
-      "total_event_branches": 17,
+      "total_event_branches": 19,
       "total_slice_fields": 18
     }
   },
