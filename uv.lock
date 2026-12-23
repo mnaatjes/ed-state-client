@@ -349,6 +349,11 @@ requires-dist = [
 ]
 
 [[package]]
+name = "ed-rules"
+version = "0.2.0"
+source = { git = "https://github.com/mnaatjes/ed-rules.git?tag=v0.2.0#0c6aa65e453be5384db2692383de95e7013c14a3" }
+
+[[package]]
 name = "ed-schema-catalog"
 version = "0.1.0"
 source = { editable = "tools/ed-schema-catalog" }
@@ -369,6 +374,7 @@ version = "0.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "ed-models" },
+    { name = "ed-rules" },
 ]
 
 [package.optional-dependencies]
@@ -387,6 +393,7 @@ dev = [
 requires-dist = [
     { name = "bump-my-version", marker = "extra == 'dev'", specifier = ">=0.28.0" },
     { name = "ed-models", git = "https://github.com/mnaatjes/ed-models.git?rev=v0.2.1" },
+    { name = "ed-rules", git = "https://github.com/mnaatjes/ed-rules.git?tag=v0.2.0" },
     { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.1" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.0" },
