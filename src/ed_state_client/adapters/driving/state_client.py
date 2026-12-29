@@ -21,11 +21,9 @@ class EdStateClient:
         *,
         apply_event: ApplyEventPort,
         get_game_state: GetGameStatePort,
-        observer: object | None = None,
     ) -> None:
         self._apply_event = apply_event
         self._get_game_state = get_game_state
-        self._observer = observer
         self._subscribers: list[StateCallback] = []
 
     @property
@@ -64,17 +62,6 @@ class EdStateClient:
         prev_state = self._get_game_state.get_game_state()
         prev_seq = prev_state.sequence
         updated = self._apply_event.apply_event(event)
-        if self._observer is not None:
-            from ed_rules import DecisionObserver, evaluate_rules
-
-            from ed_state_client.core.domain.policies import (
-                STATE_CLIENT_RULES,
-                StateTransitionContext,
-            )
-
-            if isinstance(self._observer, DecisionObserver):
-                ctx = StateTransitionContext(current=prev_state, updated=updated, prev_seq=prev_seq)
-                evaluate_rules(ctx, STATE_CLIENT_RULES, observer=self._observer)
         if updated.sequence != prev_seq:
             for callback in tuple(self._subscribers):
                 callback(updated)
