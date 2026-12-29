@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-29
+
+### Removed
+
+- Authored [SDD 012](architecture/designs/0012_remove_ed_rules_dependency_sdd.md) and removed `ed-rules` dependency from `pyproject.toml`, `uv.lock`, and mypy overrides (`#26`, `#27`).
+- Deleted `src/ed_state_client/core/domain/policies.py` and `tests/unit/test_state_client_rules.py`, and unwired `DecisionObserver` / `evaluate_rules` hooks from `ProcessEventUseCase` and `EdStateClient` (`#27`).
+
 ## [0.4.0] - 2026-12-21
 
 ### Added
