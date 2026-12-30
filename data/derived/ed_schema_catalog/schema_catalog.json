@@ -32564,6 +32564,6 @@
   "schema_version": "1.0",
   "source_evidence": {},
   "upstream_versions": {
-    "ed-models": "0.2.1"
+    "ed-models": "0.2.2"
   }
 }
