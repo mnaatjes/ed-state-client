@@ -156,7 +156,7 @@ jobs:
         uses: astral-sh/setup-uv@v3
 
       - name: Sync Environment
-        run: uv sync --all-extras --locked
+        run: uv sync --all-extras --locked --all-packages
 
       - name: Build Wheel & Verify Zero Dev Tooling Leakage
         run: uv run pytest tests/architecture/test_wheel_isolation.py
