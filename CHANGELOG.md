@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-30
+
+### Added
+
+- Exported `SystemExplorationState` in `ed_state_client.__all__` (`FAC-04`, `#28`).
+- Added `tests/architecture/test_facade_invariants.py` (`FAC-01`, dynamic `FAC-04` across `EdStateClient.slices`, `FAC-10`, `#28`).
+- Added 4-step slice wiring checklist to `docs/reference/hitl_touchpoints.md` (`#28`).
+
+### Changed
+
+- Bumped `ed-models` dependency to `v0.2.2` and rebuilt derivation pipeline artifacts (`#28`).
+
+### Removed
+
+- Deleted unused `src/ed_state_client/adapters/driving/cli_health.py` stub and `Container.build_cli_health_adapter()` (`FAC-10`, `#28`).
+
 ## [0.6.0] - 2026-12-29
 
 ### Removed
