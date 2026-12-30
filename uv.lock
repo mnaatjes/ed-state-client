@@ -317,8 +317,8 @@ requires-dist = [{ name = "rich", specifier = ">=13.0.0" }]
 
 [[package]]
 name = "ed-models"
-version = "0.2.2"
-source = { git = "https://github.com/mnaatjes/ed-models.git?tag=v0.2.2#e155ae89173608e84d1bcfa54ca126de5c902d08" }
+version = "0.2.3"
+source = { git = "https://github.com/mnaatjes/ed-models.git?tag=v0.2.3#ec1424aa414b0d08d9a6826d2db45dc9ac0486d0" }
 
 [[package]]
 name = "ed-mutex-resolver"
@@ -359,13 +359,13 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ed-models", git = "https://github.com/mnaatjes/ed-models.git?tag=v0.2.2" },
+    { name = "ed-models", git = "https://github.com/mnaatjes/ed-models.git?tag=v0.2.3" },
     { name = "rich", specifier = ">=13.0.0" },
 ]
 
 [[package]]
 name = "ed-state-client"
-version = "0.7.0"
+version = "0.7.1"
 source = { editable = "." }
 dependencies = [
     { name = "ed-models" },
@@ -386,7 +386,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "bump-my-version", marker = "extra == 'dev'", specifier = ">=0.28.0" },
-    { name = "ed-models", git = "https://github.com/mnaatjes/ed-models.git?tag=v0.2.2" },
+    { name = "ed-models", git = "https://github.com/mnaatjes/ed-models.git?tag=v0.2.3" },
     { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.1" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.0" },
