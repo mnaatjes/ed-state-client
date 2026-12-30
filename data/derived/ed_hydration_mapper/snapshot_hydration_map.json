@@ -1,7 +1,7 @@
 {
   "input_fingerprints": {
     "data/derived/ed_corpus_miner/empirical_profile.json": "sha256:27dca688cb0b05c003b1fedb3f428a4bc9f13fc1cbd4bac462f9ea0675a9cb72",
-    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
+    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:5f5fc7ae196c16827eb7f75375e9d55e392b6197b55b604620048b9e759692d4",
     "tools/ed-hydration-mapper/rules/hydration_rules.toml": "sha256:db422d1f99785287d2c3dcd412da88717aab734b05c8d2eebb615f40cdd4f9ae"
   },
   "payload": {
@@ -334,7 +334,7 @@
     }
   },
   "upstream_versions": {
-    "ed-models": "0.2.1",
+    "ed-models": "0.2.2",
     "telemetry_producer": [
       "1.1.0"
     ]

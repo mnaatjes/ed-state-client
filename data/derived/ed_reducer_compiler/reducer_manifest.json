@@ -1,7 +1,7 @@
 {
   "input_fingerprints": {
-    "data/derived/ed_hydration_mapper/snapshot_hydration_map.json": "sha256:3e853f3898a3167fe6ae056fa22f577bbe1eb94d279a0e66d6ff707033d2e091",
-    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:96d9146c3936c917ac330e571227622aeb97b577289b28e7c921ab7c1831ba95",
+    "data/derived/ed_hydration_mapper/snapshot_hydration_map.json": "sha256:6e32ff55fd96ca519051a9b1dc086092930d9953bb4c0379007417f12586c721",
+    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:5f5fc7ae196c16827eb7f75375e9d55e392b6197b55b604620048b9e759692d4",
     "tools/ed-reducer-compiler/rules/reducers/exploration.yaml": "sha256:73a47db273831560ad1b20aad2b61819462a39a6354943bd19be5d996ea0ca49",
     "tools/ed-reducer-compiler/rules/reducers/location.yaml": "sha256:f01ec35dc260a776752ad349117dc11afcdd2e86dab9d32fa3944eea2a1ab25d",
     "tools/ed-reducer-compiler/rules/reducers/ship.yaml": "sha256:58b2ec7269f22e7b3e4140a7265891ef8cb982f261e1fc0eea616d932208219d"
@@ -106,7 +106,7 @@
     }
   },
   "upstream_versions": {
-    "ed-models": "0.2.1",
+    "ed-models": "0.2.2",
     "telemetry_producer": [
       "1.1.0"
     ]

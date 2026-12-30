@@ -17,3 +17,10 @@ All semantic decisions in `ed-state-client` are isolated to schema-validated, ve
 | `ed-mutex-resolver` | `tools/ed-mutex-resolver/rules/mutex_specs.toml` | Defines mutually exclusive state flag groups. |
 | `ed-hydration-mapper` | `tools/ed-hydration-mapper/rules/hydration_rules.toml` | Maps startup/snapshot hydration triggers and resets. |
 | `ed-reducer-compiler` | `tools/ed-reducer-compiler/rules/reducers/*.yaml` | Declares state slice fields, event handlers, and resets. |
+
+## Adding a New State Slice Checklist
+
+1. Declare `tools/ed-reducer-compiler/rules/reducers/<slice>.yaml` and compile to `_generated/reducers/<slice>.py`.
+2. Add the slice field to `GameState` in `src/ed_state_client/core/domain/game_state.py`.
+3. Expose the slice property and `slices` entry on `EdStateClient` in `src/ed_state_client/adapters/driving/state_client.py`.
+4. Export the new slice class in `src/ed_state_client/__init__.py` (`__all__`), enforced by `tests/architecture/test_facade_invariants.py`.

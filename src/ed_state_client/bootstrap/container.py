@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from ..adapters.driven.in_memory_state_store import InMemoryStateStoreAdapter
 from ..adapters.driven.system_probe import OsSystemProbeAdapter
-from ..adapters.driving.cli_health import CliHealthAdapter
 from ..adapters.driving.state_client import EdStateClient
 from ..core.domain.game_state import GameState
 from ..core.ports.driven.probe_port import SystemProbePort
@@ -37,11 +36,6 @@ class Container:
         use_case = CheckHealthUseCase(probe=probe, service_name=self.service_name)
         assert isinstance(use_case, GetHealthPort), "Use case must satisfy GetHealthPort"
         return use_case
-
-    def build_cli_health_adapter(self) -> CliHealthAdapter:
-        """Instantiates driving adapter with injected use case."""
-        use_case = self.build_health_use_case()
-        return CliHealthAdapter(health_service=use_case)
 
     def build_state_client(self, initial_state: GameState | None = None) -> EdStateClient:
         """Wires InMemoryStateStoreAdapter and CQRS use cases into an EdStateClient facade."""
