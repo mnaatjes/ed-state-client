@@ -1,7 +1,7 @@
 {
   "input_fingerprints": {
     "data/derived/ed_corpus_miner/empirical_profile.json": "sha256:27dca688cb0b05c003b1fedb3f428a4bc9f13fc1cbd4bac462f9ea0675a9cb72",
-    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:5f5fc7ae196c16827eb7f75375e9d55e392b6197b55b604620048b9e759692d4",
+    "data/derived/ed_schema_catalog/schema_catalog.json": "sha256:d910501497a6a42d0ff95ceecef6d5d8cefe00130576368be72b1e40fb16b39d",
     "tools/ed-fidelity-matrix/rules/overrides.toml": "sha256:9918091bf24dcadda0ca8f9672091b60b001a8862afd969bc87500b326499a31"
   },
   "payload": {
@@ -26919,7 +26919,7 @@
     }
   },
   "upstream_versions": {
-    "ed-models": "0.2.2",
+    "ed-models": "0.2.3",
     "telemetry_producer": [
       "1.1.0"
     ]
