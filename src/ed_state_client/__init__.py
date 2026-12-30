@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ._generated.reducers.exploration import SystemExplorationState
 from ._generated.reducers.location import LocationState
 from ._generated.reducers.ship import ShipState
 from .adapters.driving.state_client import EdStateClient
@@ -17,6 +18,7 @@ __all__ = [
     "GameState",
     "LocationState",
     "ShipState",
+    "SystemExplorationState",
     "__version__",
     "create_state_client",
 ]
