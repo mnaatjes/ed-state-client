@@ -35,6 +35,8 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="ed-data-sync",
         description="Staging and snapshot acquisition controller for ed-state-client (RFC 0003).",
     )
+    parser.add_argument("-V", "--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     parser.add_argument(
         "--sources",
         type=Path,

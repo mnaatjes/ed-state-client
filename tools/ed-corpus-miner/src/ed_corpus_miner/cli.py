@@ -61,6 +61,8 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="ed-corpus-mine",
         description="Pipeline 2: Empirical gameplay telemetry profiler over staged snapshots.",
     )
+    parser.add_argument("-V", "--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     build_p = sub.add_parser("build", help="Mine staged snapshot into empirical_profile.json.")
@@ -75,14 +77,17 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Override INV-UNI-06 non-main branch guard (not recommended).",
     )
-    sub.add_parser(
+    build_p.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    chk_p = sub.add_parser(
         "check",
         help="Read-only CI/local drift gate verifying committed artifacts (offline-capable).",
     )
-    sub.add_parser(
+    chk_p.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    st_p = sub.add_parser(
         "status",
         help="Display committed profile provenance, summary counts, and local snapshot status.",
     )
+    st_p.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     return parser
 
 

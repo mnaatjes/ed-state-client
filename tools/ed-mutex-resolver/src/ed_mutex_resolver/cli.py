@@ -55,6 +55,8 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="ed-mutex-resolve",
         description="Pipeline 4: Mutual-exclusivity and bitmask clearing invariant resolver.",
     )
+    parser.add_argument("-V", "--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     build_p = sub.add_parser(

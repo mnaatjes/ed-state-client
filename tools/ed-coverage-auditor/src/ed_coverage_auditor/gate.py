@@ -10,7 +10,6 @@ from ed_coverage_auditor.models import CoverageAuditSuite, CoverageOpportunity
 
 MANIFEST_REL = ".local/data/manifest.json"
 JSON_OUT_REL = "data/derived/ed_coverage_auditor/coverage_opportunities.json"
-MD_OUT_REL = "docs/reference/derived/coverage_opportunities.md"
 
 
 def load_suite_from_staged_snapshot(repo_root: Path) -> CoverageAuditSuite:
