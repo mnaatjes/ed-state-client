@@ -83,6 +83,7 @@ The core `ed-data-sync` controller is **100% format-agnostic** — it owns `.git
 ```python
 class AcquisitionAdapter(Protocol):
     name: str
+
     def acquire(self, source: SourceSpec, dest_tmp: Path) -> AdapterMetadata: ...
 ```
 
