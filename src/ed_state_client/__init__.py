@@ -9,7 +9,7 @@ from .adapters.driving.state_client import EdStateClient
 from .bootstrap.container import Container, create_state_client
 from .core.domain.game_state import GameProcessSlice, GameState
 
-__version__ = "0.7.2"
+__version__ = "0.7.3"
 
 __all__ = [
     "Container",
